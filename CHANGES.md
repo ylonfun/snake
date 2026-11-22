@@ -334,3 +334,35 @@ python -m venv .venv
 - **新瓶颈**：碰撞 90~132/局（速度快 + 转向只控根节点）；身体仍无主动控制（关节开环正弦）；`evolve` 每代覆盖 `best_genome.npz`、不保存全局最优（本次第 11 代曾评出 56.4 步但未保留）。
 - 产物：`artifacts/evolution_mouse_fast/`（20 代重训）、`artifacts/pursuit_fast_report.json`（新物理 10 局）、`artifacts/pursuit_ablations.json` 新增 `physics` 前后对照；`webapp` 默认基因切换为 fast；实时演示已用新物理重启。
 - 文档：`SNAKE3D_PURSUIT.md` 第 13 节（诊断/修正/结果/新瓶颈/下一步）、看板新增「物理修正」区块；README 第九节同步。
+
+## 21. 身体主动控制：从开环正弦改为沿头部轨迹跟随（2026-11-22 22:40）
+
+用户反馈「转向后尾巴仍朝原方向甩，像链条第、不像蛇」。实测确认：直线行进时各节横向速度均值 **2.083 m/s**（头部前进 1.66），峰値 6.132；松舵后朝向还被尾巴推着继续转 **118.4°**。
+
+根因两层：7 个 `<joint>` 没有 `damping`（默认 0），位置伺服 kp 20 / 力矩 ±10 N·m 属欠阻尼；且关节只喂开环正弦，策略无法决定身体姿态。
+
+改动：
+
+- `snake3d/env.py`：新增 `_head_path`（每物理子步记一次头部位姿，deque 512）、`_spine_targets()`（沿轨迹按弧长取各节目标点，相邻节段方向差即关节目标角）、`_record_head_path()`；`_set_physics_controls` 删除正弦，改为写轨迹跟随目标；`reset` 清空轨迹。
+- `snake3d/model.py`：7 个 `joint_i` 加 `damping="0.5"`；`steer` 速度伺服 `kv` 10 → 20。
+- `snake3d/config.py`：`max_episode_steps` 默认 2000 → **0（不限时长）**，`__post_init__` 只校验非负；`env.step` 仅在 `> 0` 时截断。
+- `snake3d/train_ppo.py`：训练默认窗口显式设 2000（PPO 需要可结束的回合）。
+- `snake3d/webapp.py`：默认基因切到 `artifacts/evolution_mouse_spine/`。
+- `artifacts/pursuit_ablations.json`：新增 `body.before/after` 与说明；`snake3d/report.py` 新增「身体控制」区块并切换数据源到 `pursuit_spine_report.json`。
+
+效果（10 局 / 400 步窗口）：
+
+| | 修正前 | 修正后 |
+| --- | --- | --- |
+| 直线各节横向速度 | 2.083 m/s | **0.000** |
+| 直线头速 | 1.66 m/s | **1.80**（指令 100%） |
+| 松舵后朝向漂移 | 118.4° | **0°** |
+| 本能首次捕获 | 63.0 | **51.4** |
+| 进化基因首次捕获 | 76.2 | **44.9**（成功率 1.0） |
+
+**两个坑**：
+
+1. 身体贴死后，头部顶住障碍会因转向力矩不足（9 N·m）锁死：100 步只转 0.33 rad、头速 0.00，2/10 局永久卡死。`kv` 提到 20 解锁（0/20），25/30 震荡，40 直接 QACC NaN。
+2. `velocity` 执行器的阻尼系数在 `biasprm[2]`，`position` 执行器才在 `biasprm[1]`。之前一轮按 `biasprm[1]` 扫 `steer kv` 得到的数据作废。
+
+新产物：`artifacts/evolution_mouse_spine/`、`artifacts/pursuit_spine_report.json`；重训的 `evolution_mouse_spine2` 末代 106 步、更差且出现数值发散警告，**不作为默认**。文档新增 `SNAKE3D_PURSUIT.md` 第 14 节。所有改动仍未提交 git 前的旧提交链见看板 footer。

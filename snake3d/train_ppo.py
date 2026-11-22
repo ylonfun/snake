@@ -23,7 +23,9 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", default="auto", help="PyTorch device, for example cpu, cuda, or auto")
     parser.add_argument("--n-segments", type=int, default=defaults.n_segments)
-    parser.add_argument("--max-episode-steps", type=int, default=defaults.max_episode_steps)
+    # 环境本身不限时长（0=无上限）；PPO 的 rollout 需要一个可结束的回合，
+    # 所以训练时显式给一个窗口。
+    parser.add_argument("--max-episode-steps", type=int, default=2000)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
     parser.add_argument("--n-steps", type=int, default=2048)
     parser.add_argument("--batch-size", type=int, default=64)

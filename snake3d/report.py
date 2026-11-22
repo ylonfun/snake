@@ -215,13 +215,12 @@ def sparkline(
 
 
 def collect() -> dict:
-    report = load(ARTIFACTS / "pursuit_fast_report.json", {})
-    using_fast = bool(report.get("policies"))
-    if not using_fast:
-        report = load(ARTIFACTS / "pursuit_geo_report.json", {})
-    ablations = load(ARTIFACTS / "pursuit_ablations.json", {})
+    report = load(ARTIFACTS / "pursuit_spine_report.json", {})
+    if not report.get("policies"):
+        report = load(ARTIFACTS / "pursuit_fast_report.json", {})
+    ablations = load(ARTIFACTS / "pursuit_ablations.json", {"items": []})
+    evo_spine = load(ARTIFACTS / "evolution_mouse_spine/evolution_metrics.json", {})
     evo_fast = load(ARTIFACTS / "evolution_mouse_fast/evolution_metrics.json", {})
-    evo_geo = load(ARTIFACTS / "evolution_mouse_geo/evolution_metrics.json", {})
     ppo = load(ARTIFACTS / "ppo_mouse_geo_metrics.json", {})
 
     rows = []
@@ -230,13 +229,13 @@ def collect() -> dict:
             continue
         rows.append(
             {
-                "name": "进化基因（修正物理）" if name.startswith("进化基因") else name,
+                "name": "进化基因（路径跟随）" if name.startswith("进化基因") else name,
                 "first": item.get("mean_first_capture_steps"),
                 "captures": item.get("mean_captures"),
                 "success": item.get("success_rate"),
                 "collisions": item.get("mean_collisions"),
                 "games": item.get("games"),
-                "source": "eval_pursuit（修正物理）" if using_fast else "eval_pursuit（旧物理）",
+                "source": "eval_pursuit（路径跟随）",
             }
         )
 
@@ -249,8 +248,8 @@ def collect() -> dict:
 
     evo_curves = []
     for label, payload, color in (
-        ("修正物理后", evo_fast, "var(--good)"),
-        ("旧物理", evo_geo, "var(--mid)"),
+        ("路径跟随 + 强转向", evo_spine, "var(--good)"),
+        ("旧物理", evo_fast, "var(--mid)"),
     ):
         generations = payload.get("generations", [])
         values = [g.get("eval_mean_first_capture_steps") for g in generations]
@@ -273,7 +272,7 @@ def collect() -> dict:
         "report_meta": report,
         "ablations_meta": ablations,
         "physics": ablations.get("physics", {}),
-        "using_fast": using_fast,
+        "body": ablations.get("body", {}),
     }
 
 
@@ -293,6 +292,9 @@ def render(data: dict) -> str:
     physics = data.get("physics", {})
     before = physics.get("before", {})
     after = physics.get("after", {})
+    body = data.get("body", {})
+    body_before = body.get("before", {})
+    body_after = body.get("after", {})
 
     evo_series = data["evo_curves"]
     evo_values = [v for series in evo_series for v in series["values"] if v is not None]
@@ -330,36 +332,59 @@ def render(data: dict) -> str:
         f'{data["report_meta"].get("action_dim", "—")} 维</div>',
         "</header>",
         f'<div class="verdict" style="border-left-color:var(--{verdict_tone})">'
-        f"<strong>结论：</strong>找到真正瓶颈了 —— 不是算法，是物理："
-        f"每节身体 {num(before.get('segment_mass_kg'))} kg、关节力矩只有 ±{num(before.get('bend_force_nm'), 0)} N·m，"
-        f"蛇实际只能跑 {num(before.get('straight_speed_mps'), 2)} m/s（老鼠逃跑 0.70），"
-        f"<strong>物理上就追不上</strong>。修正质量与伺服后直线 {num(after.get('straight_speed_mps'), 2)} m/s，"
-        f"<strong>内置本能首次捕获 {num(best_first)} 步</strong>"
-        f"{'，验收线已达成。' if target_met else f'，验收线还差 {num(gap)} 步。'}"
+        f"<strong>结论：</strong>身体控制已从「开环正弦 + 无阻尼关节」换成"
+        f"<strong>沿头部轨迹的主动跟随</strong>：直线行进时各节横向速度 "
+        f"{num(body_after.get('lateral_speed_mps'), 3)} m/s（原来 {num(body_before.get('lateral_speed_mps'), 2)}），"
+        f"不再有惯性甩尾。当前最快策略首次捕获 <strong>{num(best_first)} 步</strong>"
+        f"（本能 {num(after.get('first_instinct'))} 步），"
+        f"{'验收线已达成。' if target_met else f'验收线还差 {num(gap)} 步。'}"
         "</div>",
         '<section class="card"><h2>执行阶段</h2><div class="grid phases">',
         '<div class="phase done"><div class="name"><span class="dot"></span>0 · git 快照</div>'
-        '<div class="state">完成</div><div class="note">4 个提交，任何改动可回退</div></div>',
+        '<div class="state">完成</div><div class="note">多个提交，任何改动可回退</div></div>',
         '<div class="phase done"><div class="name"><span class="dot"></span>1a · 几何观测</div>'
         '<div class="state">完成（未提速）</div><div class="note">观测 26 → 32 维；信息对了，但物理拖死</div></div>',
         f'<div class="phase done"><div class="name"><span class="dot"></span>1b · 物理修正</div>'
-        f'<div class="state">完成，验收达成</div><div class="note">首次捕获 {num(before.get("first_instinct"))} → '
+        f'<div class="state">完成</div><div class="note">首次捕获 {num(before.get("first_instinct"))} → '
         f'{num(after.get("first_instinct"))} 步</div></div>',
+        '<div class="phase done"><div class="name"><span class="dot"></span>1c · 身体主动控制</div>'
+        '<div class="state">完成</div><div class="note">甩尾归零；转向伺服 kv 10 → 20 解锁障碍卡死</div></div>',
         '<div class="phase partial"><div class="name"><span class="dot"></span>2 · 下一步</div>'
-        '<div class="state">进行中</div><div class="note">碰撞 94/局偏高；身体仍无主动控制</div></div>',
+        '<div class="state">待定</div><div class="note">重训一版适配新身体；碰撞仍偏高</div></div>',
         "</div></section>",
         '<section class="card"><h2>关键数字</h2><div class="grid kpis">',
         f'<div class="kpi"><div class="label">当前最优</div><div class="value">{num(best_first)} 步</div>'
         f'<div class="hint">{esc(best.get("name", "—"))} · {best.get("games", "—")} 局</div></div>',
         f'<div class="kpi"><div class="label">验收线</div><div class="value">&lt; {TARGET_FIRST:.0f} 步</div>'
         f'<div class="hint">{"已达成 · 超出 " + num(-gap) + " 步" if target_met else "未达成 · 差 " + num(gap) + " 步"}</div></div>',
+        f'<div class="kpi"><div class="label">尾部横向速度</div>'
+        f'<div class="value">{num(body_before.get("lateral_speed_mps"), 2)} → {num(body_after.get("lateral_speed_mps"), 3)}</div>'
+        f'<div class="hint">m/s · 直线行进，越小越不甩</div></div>',
         f'<div class="kpi"><div class="label">直线速度</div>'
-        f'<div class="value">{num(before.get("straight_speed_mps"), 2)} → {num(after.get("straight_speed_mps"), 2)}</div>'
-        f'<div class="hint">m/s · 指令 1.8，修正前只发挥 24%</div></div>',
-        f'<div class="kpi"><div class="label">训练基因</div><div class="value">{num(learning.get("first"))} 步</div>'
-        f'<div class="hint">{esc(learning.get("name", "—"))} · 修正物理下重训中</div></div>',
+        f'<div class="value">{num(after.get("straight_speed_mps"), 2)} m/s</div>'
+        f'<div class="hint">指令 1.8 · 已发挥 {num(100 * (after.get("straight_speed_mps") or 0) / 1.8, 0)}%</div></div>',
         "</div></section>",
-        '<section class="card"><h2>物理修正：真正的瓶颈</h2><div class="grid findings">',
+        '<section class="card"><h2>身体控制：从「链条」到「蛇」</h2><div class="grid findings">',
+        f'<div class="finding"><div class="t">修正前：无阻尼开环摆动</div><div class="d">'
+        f'7 个关节阻尼为 0、只喂正弦目标，身体像一节无动力的链条：'
+        f'直线行进时各节横向速度 {num(body_before.get("lateral_speed_mps"), 2)} m/s'
+        f'（头部前进只有 {num(body_before.get("head_speed_mps"), 2)} m/s），'
+        f'尾部与头部速度夹角 {num(body_before.get("tail_angle_deg"), 1)}°。'
+        f'转向后松舵，朝向还会被尾巴推着继续转 {num(body_before.get("coast_drift_deg"), 0)}°。</div></div>',
+        f'<div class="finding"><div class="t">修正后：沿轨迹主动跟随</div><div class="d">'
+        f'每个物理子步记录头部轨迹，第 i 节按弧长落后 i×节长，关节伺服把身体压到这条轨迹上。'
+        f'直线时各节横向速度 {num(body_after.get("lateral_speed_mps"), 3)} m/s、关节角全为 0；'
+        f'转弯时身体沿头刚走过的弧线跟随，不会反向甩出。</div></div>',
+        '<div class="finding"><div class="t">顺带修掉一个死锁</div>'
+        '<div class="d">身体贴死后，头部顶到障碍会因转向力矩不足（9 N·m）被锁死：'
+        "100 步只转 0.33 rad、头速 0.00。转向伺服 kv 10 → 20 后解锁，"
+        "卡死局从 2/10 降到 0/20；30 以上会数值发散，20 是稳定上限。</div></div>",
+        '<div class="finding"><div class="t">时长上限已移除</div>'
+        '<div class="d"><code>max_episode_steps</code> 默认改为 0 = 环境不再按步数截断回合；'
+        "实时演示可以一直跑。只有评测/训练脚本显式给的「测量窗口」还会截断，"
+        "那是为了能算出指标，不是游戏规则。</div></div>",
+        "</div></section>",
+        '<section class="card"><h2>上一轮：物理修正（历史对照）</h2><div class="grid findings">',
         f'<div class="finding"><div class="t">修正前</div><div class="d">'
         f'每节 {num(before.get("segment_mass_kg"))} kg（全身约 {num(before.get("total_mass_kg"), 0)} kg）· '
         f'关节 ±{num(before.get("bend_force_nm"), 0)} N·m / kp {num(before.get("bend_kp"), 0)} · '
@@ -388,48 +413,50 @@ def render(data: dict) -> str:
         '<div><div class="chart-title">进化：逐代首次捕获步数</div>',
         evo_chart,
         f'<div class="legend">{evo_legend}</div>',
-        '<div class="chart-note">20 代在 180~320 之间波动，没有下降趋势；'
-        "说明线性策略没有利用新增的几何特征。</div></div>",
+        '<div class="chart-note">每组 12 代、种群 24。路径跟随版从 128 步波动到 53 步，'
+        "最终末代 106 步；中间代出现过 53 步的个体，但 evolve 每代覆盖存档，没保留全局最优。</div></div>",
         '<div><div class="chart-title">PPO：评估成功率</div>',
         ppo_chart,
         '<div class="chart-note">10 次评估（每 10k 步一次）从 0 升到 0.2，'
         "100k 步仍未学会稳定追捕。</div></div>",
         "</div></section>",
         '<section class="card"><h2>关键发现</h2><div class="grid findings">',
-        '<div class="finding"><div class="t">真正的瓶颈是物理，不是算法</div>'
-        '<div class="d">每节身体 26.2 kg、关节力矩只有 ±2 N·m，关节跟踪误差 0.40 rad；'
-        "速度指令 1.8 但实测只有 0.43 m/s，而老鼠逃跑 0.70 m/s —— 物理上追不上。</div></div>",
-        '<div class="finding"><div class="t">修正质量与伺服后快 3 倍</div>'
-        '<div class="d">每节 1.31 kg、力矩 ±10 N·m、kp 20：直线 1.63 m/s（指令的 91%），'
-        "本能首次捕获 185.9 → 63.0 步，均捕获 1.3 → 3.1 只。</div></div>",
-        '<div class="finding"><div class="t">身体正弦摆动对推进零贡献</div>'
-        '<div class="d">振幅 0 → 0.8 全部扫过，速度完全不变（0.431 m/s）；'
-        "摆动只增加跟踪误差与甩尾（尾头夹角 33° → 46°）。已把振幅降到 0.15。</div></div>",
-        '<div class="finding"><div class="t">碰撞上升是提速的副作用</div>'
-        '<div class="d">碰撞 44.4 → 93.8/局。速度快了但转向仍只控制头部，'
-        "下一个瓶颈从「追不上」变成「转不过来 + 撞得多」。</div></div>",
+        '<div class="finding"><div class="t">真蛇靠身体控制，不靠惯性</div>'
+        '<div class="d">原来 7 个关节没有阻尼、只喂正弦目标，身体像链条：'
+        "直线时各节横向速度 2.08 m/s（头部前进 1.66），转向后惯性继续甩。"
+        "改成沿头部轨迹主动跟随（path-following spine）后降为 0.000。</div></div>",
+        '<div class="finding"><div class="t">身体贴到轨迹上，头速反而更高</div>'
+        '<div class="d">头速 1.66 → 1.80 m/s（指令的 100%）；'
+        "关节不再无谓摆动，能量都用在前进上。</div></div>",
+        '<div class="finding"><div class="t">贴死后暴露了转向力矩不足</div>'
+        '<div class="d">头部顶住障碍时，steer 的 9 N·m 顶不过接触约束：100 步只转 0.33 rad。'
+        "kv 10 → 20 后卡死局从 2/10 降到 0/20；30 以上会数值发散。</div></div>",
+        '<div class="finding"><div class="t">旧基因仍可用，重训收益有限</div>'
+        '<div class="d">身体动力学变了，但旧基因在新控制器下 44.9 步、成功率 1.0；'
+        "按新动力学重训的末代反而 106 步，说明进化噪声比收益大。</div></div>",
         "</div></section>",
         '<section class="card"><h2>已知问题</h2><ul class="issues">',
-        "<li><strong>身体没有主动控制</strong>：动作只驱动根节点（平移+转向），"
-        "7 个关节是开环正弦，策略无法决定身体姿态 —— 这正是「只能控制头、尾巴被惯性甩」的原因。</li>",
-        "<li><strong>转向半径偏大</strong>：steer 只控根节点 yaw 角速度；提速后高速转弯会甩尾，"
-        "碰撞 94/局，说明转向与身体协调还没解决。</li>",
-        "<li><strong>旧物理下训练的基因不是最优</strong>：geo 基因在新物理下 106.8 步，"
-        "不如解析本能 63.0；修正物理下的重训正在进行。</li>",
-        "<li><strong>老鼠回巢休息 3 秒不可捕获</strong>：保留的玩法机制，会拖慢首次捕获。</li>",
+        "<li><strong>evolve 不保存全局最优</strong>：每代覆盖 <code>best_genome.npz</code>，"
+        "本次训练中间代出现过 53 步的个体，最终文件是末代（106 步）。这是独立的小 bug。</li>",
+        "<li><strong>碰撞 92~138 次/局</strong>：速度快、转向仍只控根节点；"
+        "碰撞不影响得分，但会让贴墙动作变慢。</li>",
+        "<li><strong>关节限位 ±0.8 rad</strong>：急 S 弯时目标角会顶到限位，身体跟不上轨迹；"
+        "放宽到 ±1.2 未带来提升，暂不改。</li>",
+        "<li><strong>训练/评测仍有「测量窗口」</strong>：环境默认不限时长，"
+        "但 eval/evolve 必须给 400 步窗口才能算出指标。</li>",
         "<li><strong>旧 26 维 checkpoint 不兼容</strong>：load_genome 会明确报错，需重训。</li>",
         "</ul></section>",
         '<section class="card"><h2>下一步选项</h2><div class="grid next">',
-        '<div class="option recommended"><div class="t">A · 修正物理下重训 + 转向优化'
-        '<span class="tag">进行中</span></div>'
-        '<div class="d">物理对了之后，重训基因并用碰撞惩罚压转向抖动；'
-        "当前 20 代训练已出现 57.6 步的个体，收敛后应优于本能 63.0。</div></div>",
-        '<div class="option"><div class="t">B · 给身体加主动控制</div>'
-        '<div class="d">把 CPG 的振幅/相位差/频率作为动作维度（2 → 4~5 维），'
-        "或给部分关节独立控制，让策略自己决定身体姿态。工作量中等，最贴合你的诉求。</div></div>",
+        '<div class="option recommended"><div class="t">A · 修 evolve 的全局最优保存'
+        '<span class="tag">推荐</span></div>'
+        '<div class="d">每代把最优基因和历史最优分开存，训练结束保存全局最优；'
+        "本次已看到 53 步个体被覆盖，修好即可白拿。</div></div>",
+        '<div class="option"><div class="t">B · 把身体自由度交给策略</div>'
+        '<div class="d">当前身体由轨迹跟随算法决定，策略只能通过头部的转向/速度间接影响姿态。'
+        "若要让策略自己决定步态，可把振幅/相位差作为额外动作维度。</div></div>",
         '<div class="option"><div class="t">C · 碰撞优化</div>'
-        '<div class="d">把碰撞写进奖励或加安全层；旧物理下安全层能把碰撞 44→24 但会变慢，'
-        "新物理下需要重新调参。</div></div>",
+        '<div class="d">把碰撞写进奖励或加安全层；但旧物理下安全层把碰撞 44→24 时反而变慢，'
+        "需要在新控制器下重新验证。</div></div>",
         "</div></section>",
         '<section class="card"><h2>实时演示（随机出生，不是录屏）</h2>',
         '<div class="live"><div class="t">看过程：每次开局都随机，蛇和老鼠的出生位置都不固定</div>'
@@ -437,7 +464,8 @@ def render(data: dict) -> str:
         "<code>http://127.0.0.1:8010</code>（本页对应服务已带 <code>/dashboard</code>）。"
         "默认加载训练权重 <code>best_genome.npz</code>，AI 自动追捕；"
         "点「复位」即换一组随机蛇头位置+朝向与老鼠位置。"
-        "想用更快的解析本能：<code>--policy instinct</code>（63.0 步 vs 训练基因 76.2 步）。</div></div>",
+        "本轮起环境不再有步数上限，演示会一直跑。"
+        "想对比解析本能：<code>--policy instinct</code>（51.4 步 vs 训练基因 44.9 步）。</div></div>",
         '<div class="grid findings">',
         '<div class="finding"><div class="t">随机出生已验证</div>'
         '<div class="d">10 个 seed：头位置标准差 4.19 / 3.82、朝向随机；'
@@ -449,18 +477,17 @@ def render(data: dict) -> str:
         '<section class="card"><h2>复现命令</h2><pre>'
         "python -m snake3d.report                     # 重新生成这个看板\n"
         "python -m snake3d.eval_pursuit --games 10 --max-episode-steps 400 \\\n"
-        "  --genome artifacts/evolution_mouse_fast/best_genome.npz\n"
-        "python -m snake3d.evolve --stage full --generations 20 --population 32 --workers 4 \\\n"
-        "  --save-dir artifacts/evolution_mouse_fast\n"
+        "  --genome artifacts/evolution_mouse_spine/best_genome.npz\n"
+        "python -m snake3d.evolve --stage full --generations 12 --population 24 --workers 4 \\\n"
+        "  --save-dir artifacts/evolution_mouse_spine\n"
         "python _scratch/mpc_probe.py                  # 短程 MPC 验证（旧物理）\n"
-        "python run_snake3d_web.py                     # 实时 3D 演示（训练权重）\n"
-        "python run_snake3d_web.py --policy instinct   # 实时演示（更快的解析本能）"
+        "python run_snake3d_web.py                     # 实时 3D 演示（不限时长，训练权重）\n"
+        "python run_snake3d_web.py --policy instinct   # 实时演示（解析本能）"
         "</pre></section>",
-        f'<footer>数据文件：pursuit_fast_report.json · pursuit_ablations.json · '
-        f'evolution_mouse_fast/evolution_metrics.json · evolution_mouse_geo/evolution_metrics.json · '
-        f'ppo_mouse_geo_metrics.json<br>'
-        f'物理修正：geom density 1000→50 · bend forcerange ±2→±10 N·m · kp 5→20 · 体波振幅 0.55→0.15<br>'
-        f'git：4cf12d0 快照 → 84ceffa 几何观测 → 4e456b3 10 局报告 → baff812 看板 → 111bcfe 实时演示 · '
+        f'<footer>数据文件：pursuit_spine_report.json · pursuit_ablations.json · '
+        f'evolution_mouse_spine/evolution_metrics.json · ppo_mouse_geo_metrics.json<br>'
+        f'身体控制：路径跟随 + 关节阻尼 0.5 · steer kv 10→20 · 取消开环体波 · max_episode_steps 默认 0（不限时）<br>'
+        f'git：4cf12d0 快照 → 84ceffa 几何观测 → baff812 看板 → 111bcfe 实时演示 → 6403814 物理修正 · '
         f'生成器：snake3d/report.py</footer>',
         "</div></body></html>",
     ]

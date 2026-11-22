@@ -28,7 +28,9 @@ class Snake3DConfig:
     arena_half_size: float = 8.0
     timestep: float = 0.02
     frame_skip: int = 5
-    max_episode_steps: int = 2000
+    # 0 = 不限时长：环境本身不会因为步数把回合截断（只有评测/训练脚本
+    # 为了能算出指标才显式给一个测量窗口）。
+    max_episode_steps: int = 0
     segment_length: float = 0.42
     segment_radius: float = 0.12
     max_turn_rate: float = 1.8
@@ -65,7 +67,6 @@ class Snake3DConfig:
         positive_fields = (
             "arena_half_size",
             "timestep",
-            "max_episode_steps",
             "segment_length",
             "segment_radius",
             "max_turn_rate",
@@ -87,6 +88,8 @@ class Snake3DConfig:
 
         if not math.isfinite(self.mouse_reaction_time) or self.mouse_reaction_time < 0:
             raise ValueError("mouse_reaction_time must be a finite non-negative number")
+        if self.max_episode_steps < 0:
+            raise ValueError("max_episode_steps must be non-negative (0 = unlimited)")
         try:
             valid_nest_center = len(self.mouse_nest_center) == 2 and all(
                 math.isfinite(value) for value in self.mouse_nest_center

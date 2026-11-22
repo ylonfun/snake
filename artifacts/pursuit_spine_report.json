@@ -1,0 +1,142 @@
+{
+  "prey_type": "mouse",
+  "stage": "full",
+  "seed": 2000,
+  "max_episode_steps": 400,
+  "observation_dim": 32,
+  "action_dim": 2,
+  "policies": {
+    "oracle 解析追击": {
+      "games": 10,
+      "success_rate": 1.0,
+      "mean_captures": 3.6,
+      "total_captures": 36,
+      "mean_first_capture_steps": 47.0,
+      "mean_capture_steps": 72.11111111111111,
+      "mean_collisions": 150.0,
+      "captures": [
+        1,
+        3,
+        1,
+        3,
+        4,
+        6,
+        4,
+        3,
+        7,
+        4
+      ],
+      "first_capture_steps": [
+        29,
+        57,
+        63,
+        54,
+        62,
+        25,
+        42,
+        30,
+        47,
+        61
+      ]
+    },
+    "内置追食本能": {
+      "games": 10,
+      "success_rate": 1.0,
+      "mean_captures": 3.8,
+      "total_captures": 38,
+      "mean_first_capture_steps": 51.4,
+      "mean_capture_steps": 73.71052631578948,
+      "mean_collisions": 120.6,
+      "captures": [
+        3,
+        6,
+        2,
+        1,
+        2,
+        4,
+        5,
+        6,
+        5,
+        4
+      ],
+      "first_capture_steps": [
+        34,
+        57,
+        72,
+        58,
+        62,
+        26,
+        48,
+        34,
+        55,
+        68
+      ]
+    },
+    "随机动作": {
+      "games": 10,
+      "success_rate": 0.0,
+      "mean_captures": 0.0,
+      "total_captures": 0,
+      "mean_first_capture_steps": 400.0,
+      "mean_capture_steps": null,
+      "mean_collisions": 131.3,
+      "captures": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_capture_steps": [
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    "进化基因 best_genome.npz": {
+      "games": 10,
+      "success_rate": 1.0,
+      "mean_captures": 3.8,
+      "total_captures": 38,
+      "mean_first_capture_steps": 44.9,
+      "mean_capture_steps": 70.39473684210526,
+      "mean_collisions": 138.5,
+      "captures": [
+        1,
+        6,
+        2,
+        3,
+        2,
+        4,
+        4,
+        4,
+        6,
+        6
+      ],
+      "first_capture_steps": [
+        29,
+        46,
+        62,
+        52,
+        57,
+        23,
+        43,
+        32,
+        44,
+        61
+      ]
+    }
+  }
+}

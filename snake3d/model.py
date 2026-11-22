@@ -60,7 +60,8 @@ def build_mujoco_xml(config: Snake3DConfig) -> str:
             lines.append(f'{child_indent}<joint name="root_yaw" type="hinge" axis="0 0 1"/>')
         else:
             lines.append(
-                f'{child_indent}<joint name="joint_{index}" type="hinge" axis="0 0 1" range="-0.8 0.8"/>'
+                f'{child_indent}<joint name="joint_{index}" type="hinge" axis="0 0 1" '
+                'range="-0.8 0.8" damping="0.5"/>'
             )
         lines.append(
             f'{child_indent}<geom name="segment_{index}_geom" type="capsule" '
@@ -82,7 +83,9 @@ def build_mujoco_xml(config: Snake3DConfig) -> str:
             '  <actuator>',
             f'    <velocity name="drive_x" joint="root_x" kv="40" ctrlrange="{-config.max_speed} {config.max_speed}"/>',
             f'    <velocity name="drive_y" joint="root_y" kv="40" ctrlrange="{-config.max_speed} {config.max_speed}"/>',
-            f'    <velocity name="steer" joint="root_yaw" kv="10" ctrlrange="{-config.max_turn_rate} {config.max_turn_rate}"/>',
+            # kv=10 时头部顶到障碍就转不动（9 N·m 顶不过接触约束），
+            # 会卡死在障碍前；20 能解锁且数值稳定，30 以上会震荡发散。
+            f'    <velocity name="steer" joint="root_yaw" kv="20" ctrlrange="{-config.max_turn_rate} {config.max_turn_rate}"/>',
         ]
     )
     for index in range(1, config.n_segments):

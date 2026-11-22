@@ -27,6 +27,28 @@
     "change": "geom density 1000→50（每节 26.2→1.31 kg）；bend forcerange ±2→±10 N·m；kp 5→20；体波振幅 0.55→0.15（实测对推进无贡献）",
     "note": "速度指令 1.8 m/s，修正前实测 0.43 m/s（24%），修正后 1.63 m/s（91%）；老鼠逃跑速度 0.70 m/s，所以修正前物理上追不上。"
   },
+  "body": {
+    "before": {
+      "mode": "开环正弦 amp=0.15 + 关节阻尼 0",
+      "lateral_speed_mps": 2.083,
+      "lateral_peak_mps": 6.132,
+      "head_speed_mps": 1.66,
+      "tail_angle_deg": 38.6,
+      "coast_drift_deg": 118.4,
+      "first_instinct": 63.0
+    },
+    "after": {
+      "mode": "头部轨迹跟随 + 关节阻尼 0.5 + steer kv 20",
+      "lateral_speed_mps": 0.0,
+      "lateral_peak_mps": 0.0,
+      "head_speed_mps": 1.80,
+      "tail_angle_deg": 0.0,
+      "coast_drift_deg": 0.0,
+      "first_instinct": 51.4
+    },
+    "change": "取消开环体波；每个物理子步记录头部轨迹，第 i 节按弧长落后 i×节长并伺服跟随；关节加 0.5 阻尼；steer kv 10→20（10 会在障碍前锁死、30 数值发散）",
+    "note": "直线 30 步实测：各节横向速度 2.083 → 0.000 m/s，头速 1.66 → 1.80 m/s；旧版松舵后朝向仍被尾巴推着转 118°，新版为 0°。"
+  },
   "items": [
     {
       "name": "旧物理 · 本能",

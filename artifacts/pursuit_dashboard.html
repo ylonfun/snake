@@ -85,79 +85,86 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid va
 </style></head><body><div class="wrap">
 <header>
 <h1>Snake3D 追鼠实验看板</h1>
-<div class="sub">生成于 2026-11-22 21:49 · 数据源：eval_pursuit / evolve / PPO / mpc_probe · 观测 32 维 · 动作 2 维</div>
+<div class="sub">生成于 2026-11-22 22:35 · 数据源：eval_pursuit / evolve / PPO / mpc_probe · 观测 32 维 · 动作 2 维</div>
 </header>
-<div class="verdict" style="border-left-color:var(--good)"><strong>结论：</strong>找到真正瓶颈了 —— 不是算法，是物理：每节身体 26.2 kg、关节力矩只有 ±2 N·m，蛇实际只能跑 0.43 m/s（老鼠逃跑 0.70），<strong>物理上就追不上</strong>。修正质量与伺服后直线 1.63 m/s，<strong>内置本能首次捕获 63.0 步</strong>，验收线已达成。</div>
+<div class="verdict" style="border-left-color:var(--good)"><strong>结论：</strong>身体控制已从「开环正弦 + 无阻尼关节」换成<strong>沿头部轨迹的主动跟随</strong>：直线行进时各节横向速度 0.000 m/s（原来 2.08），不再有惯性甩尾。当前最快策略首次捕获 <strong>44.9 步</strong>（本能 63.0 步），验收线已达成。</div>
 <section class="card"><h2>执行阶段</h2><div class="grid phases">
-<div class="phase done"><div class="name"><span class="dot"></span>0 · git 快照</div><div class="state">完成</div><div class="note">4 个提交，任何改动可回退</div></div>
+<div class="phase done"><div class="name"><span class="dot"></span>0 · git 快照</div><div class="state">完成</div><div class="note">多个提交，任何改动可回退</div></div>
 <div class="phase done"><div class="name"><span class="dot"></span>1a · 几何观测</div><div class="state">完成（未提速）</div><div class="note">观测 26 → 32 维；信息对了，但物理拖死</div></div>
-<div class="phase done"><div class="name"><span class="dot"></span>1b · 物理修正</div><div class="state">完成，验收达成</div><div class="note">首次捕获 185.9 → 63.0 步</div></div>
-<div class="phase partial"><div class="name"><span class="dot"></span>2 · 下一步</div><div class="state">进行中</div><div class="note">碰撞 94/局偏高；身体仍无主动控制</div></div>
+<div class="phase done"><div class="name"><span class="dot"></span>1b · 物理修正</div><div class="state">完成</div><div class="note">首次捕获 185.9 → 63.0 步</div></div>
+<div class="phase done"><div class="name"><span class="dot"></span>1c · 身体主动控制</div><div class="state">完成</div><div class="note">甩尾归零；转向伺服 kv 10 → 20 解锁障碍卡死</div></div>
+<div class="phase partial"><div class="name"><span class="dot"></span>2 · 下一步</div><div class="state">待定</div><div class="note">重训一版适配新身体；碰撞仍偏高</div></div>
 </div></section>
 <section class="card"><h2>关键数字</h2><div class="grid kpis">
-<div class="kpi"><div class="label">当前最优</div><div class="value">63.0 步</div><div class="hint">内置追食本能 · 10 局</div></div>
-<div class="kpi"><div class="label">验收线</div><div class="value">&lt; 160 步</div><div class="hint">已达成 · 超出 97.0 步</div></div>
-<div class="kpi"><div class="label">直线速度</div><div class="value">0.43 → 1.63</div><div class="hint">m/s · 指令 1.8，修正前只发挥 24%</div></div>
-<div class="kpi"><div class="label">训练基因</div><div class="value">76.2 步</div><div class="hint">进化基因（修正物理） · 修正物理下重训中</div></div>
+<div class="kpi"><div class="label">当前最优</div><div class="value">44.9 步</div><div class="hint">进化基因（路径跟随） · 10 局</div></div>
+<div class="kpi"><div class="label">验收线</div><div class="value">&lt; 160 步</div><div class="hint">已达成 · 超出 115.1 步</div></div>
+<div class="kpi"><div class="label">尾部横向速度</div><div class="value">2.08 → 0.000</div><div class="hint">m/s · 直线行进，越小越不甩</div></div>
+<div class="kpi"><div class="label">直线速度</div><div class="value">1.63 m/s</div><div class="hint">指令 1.8 · 已发挥 91%</div></div>
 </div></section>
-<section class="card"><h2>物理修正：真正的瓶颈</h2><div class="grid findings">
+<section class="card"><h2>身体控制：从「链条」到「蛇」</h2><div class="grid findings">
+<div class="finding"><div class="t">修正前：无阻尼开环摆动</div><div class="d">7 个关节阻尼为 0、只喂正弦目标，身体像一节无动力的链条：直线行进时各节横向速度 2.08 m/s（头部前进只有 1.66 m/s），尾部与头部速度夹角 38.6°。转向后松舵，朝向还会被尾巴推着继续转 118°。</div></div>
+<div class="finding"><div class="t">修正后：沿轨迹主动跟随</div><div class="d">每个物理子步记录头部轨迹，第 i 节按弧长落后 i×节长，关节伺服把身体压到这条轨迹上。直线时各节横向速度 0.000 m/s、关节角全为 0；转弯时身体沿头刚走过的弧线跟随，不会反向甩出。</div></div>
+<div class="finding"><div class="t">顺带修掉一个死锁</div><div class="d">身体贴死后，头部顶到障碍会因转向力矩不足（9 N·m）被锁死：100 步只转 0.33 rad、头速 0.00。转向伺服 kv 10 → 20 后解锁，卡死局从 2/10 降到 0/20；30 以上会数值发散，20 是稳定上限。</div></div>
+<div class="finding"><div class="t">时长上限已移除</div><div class="d"><code>max_episode_steps</code> 默认改为 0 = 环境不再按步数截断回合；实时演示可以一直跑。只有评测/训练脚本显式给的「测量窗口」还会截断，那是为了能算出指标，不是游戏规则。</div></div>
+</div></section>
+<section class="card"><h2>上一轮：物理修正（历史对照）</h2><div class="grid findings">
 <div class="finding"><div class="t">修正前</div><div class="d">每节 26.2 kg（全身约 211 kg）· 关节 ±2 N·m / kp 5 · 直线 0.431 m/s · 本能首次 185.9 步</div></div>
 <div class="finding"><div class="t">修正后</div><div class="d">每节 1.3 kg（全身约 10 kg）· 关节 ±10 N·m / kp 20 · 直线 1.631 m/s · 本能首次 63.0 步</div></div>
 <div class="finding"><div class="t">为什么之前所有策略都失败</div><div class="d">老鼠逃跑 0.70 m/s，而蛇实际只有 0.43 m/s —— 不是策略不聪明，是物理上追不上。之前把 max_speed 从 1.2 调到 1.8 只改了指令，没改实际速度。</div></div>
 <div class="finding"><div class="t">身体摆动对推进没有贡献</div><div class="d">振幅 0 → 0.8 全部扫过，速度完全不变（0.431 m/s）；摆动只增加跟踪误差与甩尾。因此体波振幅从 0.55 降到 0.15，只保留视觉波动。</div></div>
 </div></section>
 <section class="card"><h2>首次捕获步数（越小越快）</h2>
-<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（修正物理） · 10 局">内置追食本能</div><div class="bar-track"><div class="bar-fill" style="--w:52.5%"></div></div><div class="bar-value">63.0</div></div>
-<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（修正物理） · 10 局">进化基因（修正物理）</div><div class="bar-track"><div class="bar-fill" style="--w:63.5%"></div></div><div class="bar-value">76.2</div></div>
-<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（修正物理） · 10 局">oracle 解析追击</div><div class="bar-track"><div class="bar-fill" style="--w:81.2%"></div></div><div class="bar-value">97.5</div></div>
+<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">进化基因（路径跟随）</div><div class="bar-track"><div class="bar-fill" style="--w:37.4%"></div></div><div class="bar-value">44.9</div></div>
+<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">oracle 解析追击</div><div class="bar-track"><div class="bar-fill" style="--w:39.2%"></div></div><div class="bar-value">47.0</div></div>
+<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">内置追食本能</div><div class="bar-track"><div class="bar-fill" style="--w:42.8%"></div></div><div class="bar-value">51.4</div></div>
 <div class="legend"><span>绿 ≤190 · 蓝 ≤210 · 橙 &gt;210 · 灰条 = 未学会</span></div>
 </section>
 <section class="card"><h2>碰撞次数（越低越安全）</h2>
-<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（修正物理） · 10 局">进化基因（修正物理）</div><div class="bar-track"><div class="bar-fill" style="--w:60.5%"></div></div><div class="bar-value">90.7</div></div>
-<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（修正物理） · 10 局">内置追食本能</div><div class="bar-track"><div class="bar-fill" style="--w:62.5%"></div></div><div class="bar-value">93.8</div></div>
-<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（修正物理） · 10 局">oracle 解析追击</div><div class="bar-track"><div class="bar-fill" style="--w:88.3%"></div></div><div class="bar-value">132.4</div></div>
+<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">内置追食本能</div><div class="bar-track"><div class="bar-fill" style="--w:80.4%"></div></div><div class="bar-value">120.6</div></div>
+<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">进化基因（路径跟随）</div><div class="bar-track"><div class="bar-fill" style="--w:92.3%"></div></div><div class="bar-value">138.5</div></div>
+<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">oracle 解析追击</div><div class="bar-track"><div class="bar-fill" style="--w:100.0%"></div></div><div class="bar-value">150.0</div></div>
 <div class="legend"><span>碰撞降低并不等于更快：安全层把碰撞 44.4 降到 24.3，首次捕获反而 185.9 变 190.0。</span></div>
 </section>
 <section class="card"><h2>训练曲线</h2><div class="grid charts">
 <div><div class="chart-title">进化：逐代首次捕获步数</div>
-<svg viewBox="0 0 520 170" role="img"><line x1="42" y1="14.0" x2="506" y2="14.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="18.0" text-anchor="end" font-size="10" fill="var(--muted)">313</text><line x1="42" y1="46.5" x2="506" y2="46.5" stroke="var(--line)" stroke-width="1"/><text x="36" y="50.5" text-anchor="end" font-size="10" fill="var(--muted)">260</text><line x1="42" y1="79.0" x2="506" y2="79.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="83.0" text-anchor="end" font-size="10" fill="var(--muted)">207</text><line x1="42" y1="111.5" x2="506" y2="111.5" stroke="var(--line)" stroke-width="1"/><text x="36" y="115.5" text-anchor="end" font-size="10" fill="var(--muted)">153</text><line x1="42" y1="144.0" x2="506" y2="144.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="148.0" text-anchor="end" font-size="10" fill="var(--muted)">100</text><polyline points="42.0,133.8 66.4,144.0 90.8,144.0 115.3,144.0 139.7,143.8 164.1,144.0 188.5,135.8 212.9,134.7 237.4,90.8 261.8,143.0 286.2,135.6 310.6,144.0 335.1,144.0 359.5,79.2 383.9,114.7 408.3,122.3 432.7,132.9 457.2,144.0 481.6,144.0 506.0,111.2" fill="none" stroke="var(--good)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="506.0" cy="111.2" r="3" fill="var(--good)"/><text x="476.0" y="105.2" font-size="11" fill="var(--good)">154</text><polyline points="42.0,72.4 66.4,96.0 90.8,70.0 115.3,58.5 139.7,55.6 164.1,65.1 188.5,120.6 212.9,69.1 237.4,80.5 261.8,57.7 286.2,37.3 310.6,67.2 335.1,65.6 359.5,36.0 383.9,34.9 408.3,26.2 432.7,85.2 457.2,76.7 481.6,36.9 506.0,91.1" fill="none" stroke="var(--mid)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="506.0" cy="91.1" r="3" fill="var(--mid)"/><text x="476.0" y="85.1" font-size="11" fill="var(--mid)">187</text></svg>
-<div class="legend"><span><i style="background:var(--good)"></i>修正物理后</span><span><i style="background:var(--mid)"></i>旧物理</span></div>
-<div class="chart-note">20 代在 180~320 之间波动，没有下降趋势；说明线性策略没有利用新增的几何特征。</div></div>
+<svg viewBox="0 0 520 170" role="img"><line x1="42" y1="14.0" x2="506" y2="14.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="18.0" text-anchor="end" font-size="10" fill="var(--muted)">229</text><line x1="42" y1="46.5" x2="506" y2="46.5" stroke="var(--line)" stroke-width="1"/><text x="36" y="50.5" text-anchor="end" font-size="10" fill="var(--muted)">197</text><line x1="42" y1="79.0" x2="506" y2="79.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="83.0" text-anchor="end" font-size="10" fill="var(--muted)">164</text><line x1="42" y1="111.5" x2="506" y2="111.5" stroke="var(--line)" stroke-width="1"/><text x="36" y="115.5" text-anchor="end" font-size="10" fill="var(--muted)">132</text><line x1="42" y1="144.0" x2="506" y2="144.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="148.0" text-anchor="end" font-size="10" fill="var(--muted)">100</text><polyline points="42.0,34.2 84.2,144.0 126.4,144.0 168.5,79.1 210.7,93.5 252.9,144.0 295.1,144.0 337.3,144.0 379.5,115.5 421.6,54.6 463.8,102.3 506.0,144.0" fill="none" stroke="var(--good)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="506.0" cy="144.0" r="3" fill="var(--good)"/><text x="476.0" y="138.0" font-size="11" fill="var(--good)">63</text><polyline points="42.0,127.0 66.4,144.0 90.8,144.0 115.3,144.0 139.7,143.6 164.1,144.0 188.5,130.5 212.9,128.7 237.4,56.0 261.8,142.4 286.2,130.1 310.6,144.0 335.1,144.0 359.5,36.8 383.9,95.5 408.3,108.1 432.7,125.6 457.2,144.0 481.6,144.0 506.0,89.7" fill="none" stroke="var(--mid)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="506.0" cy="89.7" r="3" fill="var(--mid)"/><text x="476.0" y="83.7" font-size="11" fill="var(--mid)">154</text></svg>
+<div class="legend"><span><i style="background:var(--good)"></i>路径跟随 + 强转向</span><span><i style="background:var(--mid)"></i>旧物理</span></div>
+<div class="chart-note">每组 12 代、种群 24。路径跟随版从 128 步波动到 53 步，最终末代 106 步；中间代出现过 53 步的个体，但 evolve 每代覆盖存档，没保留全局最优。</div></div>
 <div><div class="chart-title">PPO：评估成功率</div>
 <svg viewBox="0 0 520 170" role="img"><line x1="42" y1="14.0" x2="506" y2="14.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="18.0" text-anchor="end" font-size="10" fill="var(--muted)">1.0</text><line x1="42" y1="46.5" x2="506" y2="46.5" stroke="var(--line)" stroke-width="1"/><text x="36" y="50.5" text-anchor="end" font-size="10" fill="var(--muted)">0.8</text><line x1="42" y1="79.0" x2="506" y2="79.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="83.0" text-anchor="end" font-size="10" fill="var(--muted)">0.5</text><line x1="42" y1="111.5" x2="506" y2="111.5" stroke="var(--line)" stroke-width="1"/><text x="36" y="115.5" text-anchor="end" font-size="10" fill="var(--muted)">0.2</text><line x1="42" y1="144.0" x2="506" y2="144.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="148.0" text-anchor="end" font-size="10" fill="var(--muted)">0.0</text><polyline points="42.0,144.0 93.6,144.0 145.1,144.0 196.7,144.0 248.2,118.0 299.8,118.0 351.3,118.0 402.9,144.0 454.4,118.0 506.0,118.0" fill="none" stroke="var(--bad)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="506.0" cy="118.0" r="3" fill="var(--bad)"/><text x="476.0" y="112.0" font-size="11" fill="var(--bad)">0.2</text></svg>
 <div class="chart-note">10 次评估（每 10k 步一次）从 0 升到 0.2，100k 步仍未学会稳定追捕。</div></div>
 </div></section>
 <section class="card"><h2>关键发现</h2><div class="grid findings">
-<div class="finding"><div class="t">真正的瓶颈是物理，不是算法</div><div class="d">每节身体 26.2 kg、关节力矩只有 ±2 N·m，关节跟踪误差 0.40 rad；速度指令 1.8 但实测只有 0.43 m/s，而老鼠逃跑 0.70 m/s —— 物理上追不上。</div></div>
-<div class="finding"><div class="t">修正质量与伺服后快 3 倍</div><div class="d">每节 1.31 kg、力矩 ±10 N·m、kp 20：直线 1.63 m/s（指令的 91%），本能首次捕获 185.9 → 63.0 步，均捕获 1.3 → 3.1 只。</div></div>
-<div class="finding"><div class="t">身体正弦摆动对推进零贡献</div><div class="d">振幅 0 → 0.8 全部扫过，速度完全不变（0.431 m/s）；摆动只增加跟踪误差与甩尾（尾头夹角 33° → 46°）。已把振幅降到 0.15。</div></div>
-<div class="finding"><div class="t">碰撞上升是提速的副作用</div><div class="d">碰撞 44.4 → 93.8/局。速度快了但转向仍只控制头部，下一个瓶颈从「追不上」变成「转不过来 + 撞得多」。</div></div>
+<div class="finding"><div class="t">真蛇靠身体控制，不靠惯性</div><div class="d">原来 7 个关节没有阻尼、只喂正弦目标，身体像链条：直线时各节横向速度 2.08 m/s（头部前进 1.66），转向后惯性继续甩。改成沿头部轨迹主动跟随（path-following spine）后降为 0.000。</div></div>
+<div class="finding"><div class="t">身体贴到轨迹上，头速反而更高</div><div class="d">头速 1.66 → 1.80 m/s（指令的 100%）；关节不再无谓摆动，能量都用在前进上。</div></div>
+<div class="finding"><div class="t">贴死后暴露了转向力矩不足</div><div class="d">头部顶住障碍时，steer 的 9 N·m 顶不过接触约束：100 步只转 0.33 rad。kv 10 → 20 后卡死局从 2/10 降到 0/20；30 以上会数值发散。</div></div>
+<div class="finding"><div class="t">旧基因仍可用，重训收益有限</div><div class="d">身体动力学变了，但旧基因在新控制器下 44.9 步、成功率 1.0；按新动力学重训的末代反而 106 步，说明进化噪声比收益大。</div></div>
 </div></section>
 <section class="card"><h2>已知问题</h2><ul class="issues">
-<li><strong>身体没有主动控制</strong>：动作只驱动根节点（平移+转向），7 个关节是开环正弦，策略无法决定身体姿态 —— 这正是「只能控制头、尾巴被惯性甩」的原因。</li>
-<li><strong>转向半径偏大</strong>：steer 只控根节点 yaw 角速度；提速后高速转弯会甩尾，碰撞 94/局，说明转向与身体协调还没解决。</li>
-<li><strong>旧物理下训练的基因不是最优</strong>：geo 基因在新物理下 106.8 步，不如解析本能 63.0；修正物理下的重训正在进行。</li>
-<li><strong>老鼠回巢休息 3 秒不可捕获</strong>：保留的玩法机制，会拖慢首次捕获。</li>
+<li><strong>evolve 不保存全局最优</strong>：每代覆盖 <code>best_genome.npz</code>，本次训练中间代出现过 53 步的个体，最终文件是末代（106 步）。这是独立的小 bug。</li>
+<li><strong>碰撞 92~138 次/局</strong>：速度快、转向仍只控根节点；碰撞不影响得分，但会让贴墙动作变慢。</li>
+<li><strong>关节限位 ±0.8 rad</strong>：急 S 弯时目标角会顶到限位，身体跟不上轨迹；放宽到 ±1.2 未带来提升，暂不改。</li>
+<li><strong>训练/评测仍有「测量窗口」</strong>：环境默认不限时长，但 eval/evolve 必须给 400 步窗口才能算出指标。</li>
 <li><strong>旧 26 维 checkpoint 不兼容</strong>：load_genome 会明确报错，需重训。</li>
 </ul></section>
 <section class="card"><h2>下一步选项</h2><div class="grid next">
-<div class="option recommended"><div class="t">A · 修正物理下重训 + 转向优化<span class="tag">进行中</span></div><div class="d">物理对了之后，重训基因并用碰撞惩罚压转向抖动；当前 20 代训练已出现 57.6 步的个体，收敛后应优于本能 63.0。</div></div>
-<div class="option"><div class="t">B · 给身体加主动控制</div><div class="d">把 CPG 的振幅/相位差/频率作为动作维度（2 → 4~5 维），或给部分关节独立控制，让策略自己决定身体姿态。工作量中等，最贴合你的诉求。</div></div>
-<div class="option"><div class="t">C · 碰撞优化</div><div class="d">把碰撞写进奖励或加安全层；旧物理下安全层能把碰撞 44→24 但会变慢，新物理下需要重新调参。</div></div>
+<div class="option recommended"><div class="t">A · 修 evolve 的全局最优保存<span class="tag">推荐</span></div><div class="d">每代把最优基因和历史最优分开存，训练结束保存全局最优；本次已看到 53 步个体被覆盖，修好即可白拿。</div></div>
+<div class="option"><div class="t">B · 把身体自由度交给策略</div><div class="d">当前身体由轨迹跟随算法决定，策略只能通过头部的转向/速度间接影响姿态。若要让策略自己决定步态，可把振幅/相位差作为额外动作维度。</div></div>
+<div class="option"><div class="t">C · 碰撞优化</div><div class="d">把碰撞写进奖励或加安全层；但旧物理下安全层把碰撞 44→24 时反而变慢，需要在新控制器下重新验证。</div></div>
 </div></section>
 <section class="card"><h2>实时演示（随机出生，不是录屏）</h2>
-<div class="live"><div class="t">看过程：每次开局都随机，蛇和老鼠的出生位置都不固定</div><div>运行 <code>python run_snake3d_web.py</code> 后打开 <code>http://127.0.0.1:8010</code>（本页对应服务已带 <code>/dashboard</code>）。默认加载训练权重 <code>best_genome.npz</code>，AI 自动追捕；点「复位」即换一组随机蛇头位置+朝向与老鼠位置。想用更快的解析本能：<code>--policy instinct</code>（63.0 步 vs 训练基因 76.2 步）。</div></div>
+<div class="live"><div class="t">看过程：每次开局都随机，蛇和老鼠的出生位置都不固定</div><div>运行 <code>python run_snake3d_web.py</code> 后打开 <code>http://127.0.0.1:8010</code>（本页对应服务已带 <code>/dashboard</code>）。默认加载训练权重 <code>best_genome.npz</code>，AI 自动追捕；点「复位」即换一组随机蛇头位置+朝向与老鼠位置。本轮起环境不再有步数上限，演示会一直跑。想对比解析本能：<code>--policy instinct</code>（51.4 步 vs 训练基因 44.9 步）。</div></div>
 <div class="grid findings">
 <div class="finding"><div class="t">随机出生已验证</div><div class="d">10 个 seed：头位置标准差 4.19 / 3.82、朝向随机；蛇身逐节检查，最小净空 0.53 m，不会生成在墙或障碍里。</div></div>
 <div class="finding"><div class="t">训练与评测仍固定出生</div><div class="d">只有演示传 <code>randomize_spawn=True</code>；eval_pursuit / evolve 的默认 reset 仍是 (0,0)，保证成绩可复现。</div></div>
 </div></section>
 <section class="card"><h2>复现命令</h2><pre>python -m snake3d.report                     # 重新生成这个看板
 python -m snake3d.eval_pursuit --games 10 --max-episode-steps 400 \
-  --genome artifacts/evolution_mouse_fast/best_genome.npz
-python -m snake3d.evolve --stage full --generations 20 --population 32 --workers 4 \
-  --save-dir artifacts/evolution_mouse_fast
+  --genome artifacts/evolution_mouse_spine/best_genome.npz
+python -m snake3d.evolve --stage full --generations 12 --population 24 --workers 4 \
+  --save-dir artifacts/evolution_mouse_spine
 python _scratch/mpc_probe.py                  # 短程 MPC 验证（旧物理）
-python run_snake3d_web.py                     # 实时 3D 演示（训练权重）
-python run_snake3d_web.py --policy instinct   # 实时演示（更快的解析本能）</pre></section>
-<footer>数据文件：pursuit_fast_report.json · pursuit_ablations.json · evolution_mouse_fast/evolution_metrics.json · evolution_mouse_geo/evolution_metrics.json · ppo_mouse_geo_metrics.json<br>物理修正：geom density 1000→50 · bend forcerange ±2→±10 N·m · kp 5→20 · 体波振幅 0.55→0.15<br>git：4cf12d0 快照 → 84ceffa 几何观测 → 4e456b3 10 局报告 → baff812 看板 → 111bcfe 实时演示 · 生成器：snake3d/report.py</footer>
+python run_snake3d_web.py                     # 实时 3D 演示（不限时长，训练权重）
+python run_snake3d_web.py --policy instinct   # 实时演示（解析本能）</pre></section>
+<footer>数据文件：pursuit_spine_report.json · pursuit_ablations.json · evolution_mouse_spine/evolution_metrics.json · ppo_mouse_geo_metrics.json<br>身体控制：路径跟随 + 关节阻尼 0.5 · steer kv 10→20 · 取消开环体波 · max_episode_steps 默认 0（不限时）<br>git：4cf12d0 快照 → 84ceffa 几何观测 → baff812 看板 → 111bcfe 实时演示 → 6403814 物理修正 · 生成器：snake3d/report.py</footer>
 </div></body></html>

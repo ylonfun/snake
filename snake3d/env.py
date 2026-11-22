@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from collections import deque
 
 import gymnasium
 import mujoco
@@ -96,6 +97,9 @@ class Snake3DEnv(gymnasium.Env):
         self._last_action = np.zeros(2, dtype=np.float32)
         self._prey_velocity = np.zeros(2, dtype=np.float64)
         self._prey_heading = 0.0
+        # 头部轨迹缓存：身体各节按弧长贴在这条轨迹上（见 _spine_targets）。
+        # 每物理子步最多记一个点，体长 8×0.42=3.4 m，512 点足够回溯十几米。
+        self._head_path: deque[np.ndarray] = deque(maxlen=512)
         mujoco.mj_forward(self.model, self.data)
 
     def _joint_id(self, name: str) -> int:
@@ -336,7 +340,87 @@ class Snake3DEnv(gymnasium.Env):
     def _apply_action(self, action: np.ndarray) -> None:
         self._last_action = action.copy()
 
+    def _record_head_path(self) -> np.ndarray:
+        """把当前头部位置追加到轨迹缓存（子步级别），返回该位置。"""
+        head = self._head_position()
+        if not self._head_path or float(np.linalg.norm(head - self._head_path[-1])) > 1e-4:
+            self._head_path.append(head)
+        return head
+
+    def _spine_targets(self, head: np.ndarray) -> list[float]:
+        """把身体各节摆到「头部已经走过的轨迹」上，返回各关节目标角。
+
+        这是主动的身体控制：第 i 节沿弧长落后头部 i×节长，关节伺服把身体
+        压到这条轨迹上。身体因此跟着头走，而不是像一节无动力的链条在光滑
+        地面上被惯性甩来甩去——转向时尾巴会沿头部刚走过的弧线跟随，不会
+        反向甩出。
+        """
+        length = self.config.segment_length
+        count = self.config.n_segments - 1
+        targets = [index * length for index in range(1, count + 1)]
+
+        # 轨迹不足（刚 reset）时沿最早一段的方向向后直伸，保证初始是直的。
+        if len(self._head_path) >= 2:
+            fallback = self._head_path[-1] - self._head_path[0]
+        else:
+            yaw = float(self.data.qpos[self._root_yaw])
+            fallback = np.array([math.cos(yaw), math.sin(yaw)], dtype=np.float64)
+        norm = float(np.linalg.norm(fallback))
+        if norm < 1e-9:
+            yaw = float(self.data.qpos[self._root_yaw])
+            fallback = np.array([math.cos(yaw), math.sin(yaw)], dtype=np.float64)
+            norm = 1.0
+        fallback = fallback / norm
+
+        chain = [head]
+        cursor = len(self._head_path) - 1
+        prev = head
+        covered = 0.0
+        index = 0
+        while index < count:
+            if cursor <= 0:
+                while index < count:
+                    chain.append(prev - fallback * (targets[index] - covered))
+                    index += 1
+                break
+            nxt = self._head_path[cursor - 1]
+            delta = prev - nxt
+            span = float(np.linalg.norm(delta))
+            if span <= 1e-12:
+                cursor -= 1
+                continue
+            if covered + span >= targets[index]:
+                ratio = (targets[index] - covered) / span
+                point = prev - delta * ratio
+                chain.append(point)
+                prev = point
+                covered = targets[index]
+                index += 1
+            else:
+                covered += span
+                prev = nxt
+                cursor -= 1
+
+        # 关节角 = 相邻节段方向之差；第一节相对头部朝向（局部 -x 为后方）。
+        angles: list[float] = []
+        for index in range(1, len(chain)):
+            link = chain[index] - chain[index - 1]
+            direction = math.atan2(float(link[1]), float(link[0]))
+            if index == 1:
+                reference = float(self.data.qpos[self._root_yaw]) + math.pi
+            else:
+                previous = chain[index - 1] - chain[index - 2]
+                reference = math.atan2(float(previous[1]), float(previous[0]))
+            angle = direction - reference
+            while angle > math.pi:
+                angle -= 2.0 * math.pi
+            while angle < -math.pi:
+                angle += 2.0 * math.pi
+            angles.append(angle)
+        return angles
+
     def _set_physics_controls(self, phase: float) -> None:
+        del phase  # 体波已取消：身体由轨迹跟随控制，不再叠加开环正弦摆动
         turn, speed = (float(value) for value in self._last_action)
         target_speed = speed * self.config.max_speed
         target_turn = turn * self.config.max_turn_rate
@@ -345,11 +429,10 @@ class Snake3DEnv(gymnasium.Env):
         self._set_control(self._drive_x, target_speed * math.cos(yaw))
         self._set_control(self._drive_y, target_speed * math.sin(yaw))
         self._set_control(self._steer, target_turn)
-        # 0.15 的振幅只保留轻微体波（视觉需要），不再用 0.55：
-        # 实测振幅 0→0.8 对推进速度没有贡献，只会增加跟踪误差与甩尾。
-        for index, actuator_id in enumerate(self._bend_actuators):
-            bend = 0.15 * speed * math.sin(phase - 0.75 * index)
-            self._set_control(actuator_id, bend)
+
+        head = self._record_head_path()
+        for actuator_id, angle in zip(self._bend_actuators, self._spine_targets(head)):
+            self._set_control(actuator_id, angle)
 
     @staticmethod
     def _normalize_signed(value: float, scale: float) -> float:
@@ -459,6 +542,8 @@ class Snake3DEnv(gymnasium.Env):
             self._spawn_randomized = self._randomize_spawn()
         self._relocate_prey()
         mujoco.mj_forward(self.model, self.data)
+        self._head_path.clear()
+        self._head_path.append(self._head_position())
         return self._get_observation(), self._get_info()
 
     def step(self, action: np.ndarray) -> tuple[np.ndarray, float, bool, bool, dict]:
@@ -502,10 +587,11 @@ class Snake3DEnv(gymnasium.Env):
             )
             reward += self.config.progress_shaping * (previous_distance - new_distance)
 
-        # 没有死亡终止：回合只在达到步数上限时截断。
+        # 没有死亡终止，也没有时长上限：只有评测/训练脚本显式给窗口时才截断。
         terminated = False
-        truncated = self._steps >= self.config.max_episode_steps
-        self._episode_done = truncated
+        limit = self.config.max_episode_steps
+        truncated = limit > 0 and self._steps >= limit
+        self._episode_done = bool(truncated)
         return (
             self._get_observation(),
             float(reward),
