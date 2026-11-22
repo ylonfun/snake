@@ -1,0 +1,102 @@
+{
+  "prey_type": "mouse",
+  "stage": "full",
+  "seed": 2000,
+  "max_episode_steps": 400,
+  "observation_dim": 32,
+  "action_dim": 2,
+  "policies": {
+    "oracle 解析追击": {
+      "games": 5,
+      "success_rate": 0.8,
+      "mean_captures": 1.2,
+      "total_captures": 6,
+      "mean_first_capture_steps": 232.4,
+      "mean_capture_steps": 206.16666666666666,
+      "mean_collisions": 45.2,
+      "captures": [
+        2,
+        0,
+        2,
+        1,
+        1
+      ],
+      "first_capture_steps": [
+        93,
+        400,
+        106,
+        176,
+        387
+      ]
+    },
+    "内置追食本能": {
+      "games": 5,
+      "success_rate": 1.0,
+      "mean_captures": 1.4,
+      "total_captures": 7,
+      "mean_first_capture_steps": 206.4,
+      "mean_capture_steps": 192.28571428571428,
+      "mean_collisions": 44.4,
+      "captures": [
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "first_capture_steps": [
+        314,
+        226,
+        113,
+        190,
+        189
+      ]
+    },
+    "随机动作": {
+      "games": 5,
+      "success_rate": 0.0,
+      "mean_captures": 0.0,
+      "total_captures": 0,
+      "mean_first_capture_steps": 400.0,
+      "mean_capture_steps": null,
+      "mean_collisions": 66.2,
+      "captures": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_capture_steps": [
+        400,
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    "进化基因 best_genome.npz": {
+      "games": 5,
+      "success_rate": 0.8,
+      "mean_captures": 1.0,
+      "total_captures": 5,
+      "mean_first_capture_steps": 213.2,
+      "mean_capture_steps": 146.0,
+      "mean_collisions": 63.8,
+      "captures": [
+        1,
+        0,
+        1,
+        1,
+        2
+      ],
+      "first_capture_steps": [
+        96,
+        400,
+        109,
+        179,
+        282
+      ]
+    }
+  }
+}

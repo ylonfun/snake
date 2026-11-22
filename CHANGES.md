@@ -271,3 +271,26 @@ python -m venv .venv
 - 明确不做：世界模型 RSSM / 在线想象、two-hot 奖励头、2D 继续加算法、补回区域与生理、手势温湿度、CUDA 版 torch。
 - 盘点附带发现：README/CHANGES 的「36/37 个 .py」已过时（实为 48）；`successful_replay.npz` / `ppo*.zip` / `world_model*.pt` 只写不读；`termination_head` 目标恒 0；6 份 `.codeartsdoer/plans/*/task.md` 无状态字段。
 - **本轮无代码改动、无新训练产物**，全部改动仍未提交 git。
+
+---
+
+## 17. 执行：git 快照 + 几何观测（2026-11-22 21:40，含负结果）
+
+- **第 0 步已完成**：提交 `4cf12d0`「快照：2D 实验平台收尾 + 3D 追鼠精简版」，127 files / +10850 / -120，覆盖 2D 与 3D 两条线、全部文档与 `artifacts/` 产物。此后所有改动都有可回退点。
+- **第 1 步已执行**：`env._get_observation()` 末尾追加 6 维几何净空（前/左/右 × 墙距/障碍净空，4 m 探测），`observation_dim` **26 → 32**；新增 `_collect_obstacle_shapes()` / `_ray_clearance()`。数值验证：贴北墙前向净空 0.12、正对障碍 0.10，与解析值一致。
+- `evolve._run_episode` 适应度加入 `-0.05 × collisions`，返回值改为四元组；`eval_mean_collisions` 进入逐代指标；`evaluate_genome` 输出 `mean_collisions`；`webapp` 默认基因路径改到 `artifacts/evolution_mouse_geo/`。
+- **负结果（如实记录）**：三次学习尝试都没超过内置解析本能（full / mouse / 400 步 / 10 局同口径）：
+
+| 策略 | 成功率 | 均捕获 | 首次捕获步数 | 碰撞 |
+| --- | --- | --- | --- | --- |
+| **内置追食本能** | **1.00** | **1.30** | **185.9** | 44.4 |
+| oracle 解析追击 | 0.90 | 1.10 | 203.9 | 61.0 |
+| 进化 20 代（32 维） | 0.90 | 1.20 | 200.3 | 55.9 |
+| 进化 20 代（32 维 + 碰撞惩罚） | 1.00 | 1.40 | 205.2 | 58.4 |
+| PPO 100k 步（32 维，2000 步 episode） | 0.20 | 0.40 | — | — |
+
+- **推断修正**：上一轮「78% 碰撞来自障碍 → 补几何观测就能更快」只对了一半。障碍确实让捕获变慢（164.2 → 193.6），但主动避障拿不回时间：本能 + 安全层把碰撞 44.4 → **24.3**，首次却 185.9 → **190.0**；更强安全层碰撞 16.3、首次退化到 **250.5**。**碰撞次数不是有效瓶颈指标。**
+- **MPC 也不行**：新增 `_scratch/mpc_probe.py`（MuJoCo `mj_getState/mj_setState` 克隆 + 10 候选 × 5 步前瞻），5 局首次 **243.2**、捕获 1.20、碰撞 **8.0** —— 碰撞极低但太保守。
+- **当前结论**：3D 线最优策略是内置追食本能 185.9 步 / 1.30 捕获；不建议继续在「提分」上投入。32 维观测与碰撞惩罚保留（基础设施正确，且干净证伪了「看不见几何」假设）。若还要提升，只剩「多步动作序列搜索 + 老鼠运动模型」或「课程学习」两条重活。
+- 产物：`artifacts/evolution_mouse_geo/`、`artifacts/evolution_mouse_geo_pen/`、`artifacts/ppo_mouse_geo.zip`、`artifacts/pursuit_geo_report.json`、`_scratch/mpc_probe.py`；`SNAKE3D_PURSUIT.md` 新增第 11 节（完整结果与建议）；README / WORLD_MODEL_RESEARCH / 3D化提示词的 26 维表述同步改为 32 维。
+- 旧 26 维基因（`evolution_mouse_slim/` 等）已不兼容，`load_genome` 明确报错；Web 默认路径已切到兼容的新基因，加载失败时仍自动回退内置本能。

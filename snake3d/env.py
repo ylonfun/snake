@@ -11,12 +11,17 @@ from .config import PREY_BODY_NAME, Snake3DConfig, observation_dim
 from .model import build_mujoco_xml
 from .prey import ScriptedMouse
 
+# 几何探测：前 / 左 / 右三个方向，最大探测距离 4 米。
+_PROBE_RANGE = 4.0
+_PROBE_OFFSETS = (0.0, math.pi / 3.0, -math.pi / 3.0)
+
 
 class Snake3DEnv(gymnasium.Env):
     """基于 MuJoCo 的蛇形机器人追捕环境。
 
     专注三件事：控制多节身体、尽快接近猎物、把猎物吃掉。
     动作只有 [转向, 速度]；没有区域、健康/能量/疲劳，也没有死亡终止。
+    观测除本体姿态与猎物信息外，还包含前/左/右三个方向的墙距与障碍净空。
     """
 
     def __init__(self, config: Snake3DConfig | None = None):
@@ -75,6 +80,7 @@ class Snake3DEnv(gymnasium.Env):
             if (mujoco.mj_id2name(self.model, mujoco.mjtObj.mjOBJ_GEOM, geom_id) or "")
             .startswith(("wall_", "obstacle_"))
         }
+        self._obstacle_shapes = self._collect_obstacle_shapes()
         self.mouse = (
             ScriptedMouse(self.config) if self.config.prey_type == "mouse" else None
         )
@@ -220,6 +226,62 @@ class Snake3DEnv(gymnasium.Env):
                 return True
         return False
 
+    def _collect_obstacle_shapes(self) -> list[tuple[np.ndarray, float]]:
+        """收集静态障碍的平面圆心与等效半径（不含四面墙）。
+
+        障碍都在 worldbody 下，`model.geom_pos` 即世界坐标；box 用最长边
+        半长做外接圆近似，cylinder 用半径。
+        """
+        shapes: list[tuple[np.ndarray, float]] = []
+        for geom_id in sorted(self._obstacle_geoms):
+            name = mujoco.mj_id2name(
+                self.model, mujoco.mjtObj.mjOBJ_GEOM, geom_id
+            ) or ""
+            if not name.startswith("obstacle_"):
+                continue
+            center = np.array(self.model.geom_pos[geom_id][:2], dtype=np.float64)
+            size = self.model.geom_size[geom_id]
+            if self.model.geom_type[geom_id] == mujoco.mjtGeom.mjGEOM_BOX:
+                radius = float(max(size[0], size[1]))
+            else:
+                radius = float(size[0])
+            shapes.append((center, radius))
+        return shapes
+
+    def _ray_clearance(
+        self, origin: np.ndarray, angle: float
+    ) -> tuple[float, float]:
+        """沿 angle 方向返回 (到墙距离, 到最近障碍净空)，单位米，上限 4 米。
+
+        墙按轴对齐边界解析求交；障碍按圆求交；起点已在障碍内时净空记 0。
+        """
+        dx, dy = math.cos(angle), math.sin(angle)
+        limit = max(self.config.arena_half_size - self.config.segment_radius, 1e-6)
+        wall = _PROBE_RANGE
+        for position, direction in ((origin[0], dx), (origin[1], dy)):
+            if abs(direction) < 1e-9:
+                continue
+            boundary = limit if direction > 0 else -limit
+            t = (boundary - position) / direction
+            if 0.0 < t < wall:
+                wall = t
+
+        obstacle = _PROBE_RANGE
+        for center, radius in self._obstacle_shapes:
+            ox, oy = origin[0] - center[0], origin[1] - center[1]
+            if ox * ox + oy * oy <= radius * radius:
+                obstacle = 0.0
+                break
+            b = ox * dx + oy * dy
+            c = ox * ox + oy * oy - radius * radius
+            disc = b * b - c
+            if disc < 0.0:
+                continue
+            t = -b - math.sqrt(disc)
+            if 0.0 < t < obstacle:
+                obstacle = t
+        return wall, obstacle
+
     def _set_control(self, actuator_id: int, value: float) -> None:
         if self.model.actuator_ctrllimited[actuator_id]:
             lower, upper = self.model.actuator_ctrlrange[actuator_id]
@@ -292,6 +354,12 @@ class Snake3DEnv(gymnasium.Env):
                 float(self._last_action[1]),
             ]
         )
+
+        # 几何净空追加在末尾，不打乱既有索引（evolve / oracle 依赖前段布局）。
+        for offset in _PROBE_OFFSETS:
+            wall, obstacle = self._ray_clearance(head, yaw + offset)
+            values.append(float(np.clip(wall / _PROBE_RANGE, 0.0, 1.0)))
+            values.append(float(np.clip(obstacle / _PROBE_RANGE, 0.0, 1.0)))
 
         observation = np.asarray(values, dtype=np.float32)
         observation = np.nan_to_num(observation, nan=0.0, posinf=1.0, neginf=0.0)

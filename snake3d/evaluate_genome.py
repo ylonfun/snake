@@ -57,6 +57,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     captures = [int(result[1]) for result in results]
     first_steps = [int(result[2]) for result in results]
+    collisions = [int(result[3]) for result in results]
     metrics = {
         "genome": str(args.genome),
         "stage": args.stage,
@@ -73,8 +74,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         ),
         # 没抓到的局按整局步数计入，因此这个数越小代表追得越快。
         "mean_first_capture_steps": float(sum(first_steps) / args.episodes),
+        "mean_collisions": float(sum(collisions) / args.episodes),
         "captures": captures,
         "first_capture_steps": first_steps,
+        "collisions": collisions,
     }
     output = json.dumps(metrics, indent=2, ensure_ascii=False, allow_nan=False)
     if args.output is not None:

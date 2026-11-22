@@ -27,8 +27,8 @@ LOGGER = logging.getLogger(__name__)
 
 def create_app(
     prey_type: str = "mouse",
-    genome_path: str | Path = "artifacts/evolution_mouse_slim/best_genome.npz",
-    metrics_path: str | Path = "artifacts/evolution_mouse_slim/evolution_metrics.json",
+    genome_path: str | Path = "artifacts/evolution_mouse_geo/best_genome.npz",
+    metrics_path: str | Path = "artifacts/evolution_mouse_geo/evolution_metrics.json",
     control_mode: str = "ai",
 ) -> FastAPI:
     if control_mode not in ("ai", "manual"):
@@ -269,10 +269,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--prey-type", choices=("apple", "mouse"), default="mouse")
     parser.add_argument(
-        "--genome", default="artifacts/evolution_mouse_slim/best_genome.npz"
+        "--genome", default="artifacts/evolution_mouse_geo/best_genome.npz"
     )
     parser.add_argument(
-        "--metrics", default="artifacts/evolution_mouse_slim/evolution_metrics.json"
+        "--metrics", default="artifacts/evolution_mouse_geo/evolution_metrics.json"
     )
     parser.add_argument("--control-mode", choices=("ai", "manual"), default="ai")
     args = parser.parse_args(argv)

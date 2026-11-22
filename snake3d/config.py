@@ -98,8 +98,10 @@ class Snake3DConfig:
 
 
 def observation_dim(config: Snake3DConfig) -> int:
-    """头部 6 + 身体关节 2(n-1) + 猎物相对位置/速度 4 + 上一步动作 2。
+    """头部 6 + 身体关节 2(n-1) + 猎物相对位置/速度 4 + 上一步动作 2
+    + 几何净空 6（前/左/右三个方向 × 墙距/障碍净空）。
 
-    移除了 health / energy / fatigue(3)、区域 one-hot(4) 与 rest 动作(1)。
+    移除了 health / energy / fatigue(3)、区域 one-hot(4) 与 rest 动作(1)；
+    几何净空是 2026-11-22 新增，用于让策略「看得见」墙与静态障碍。
     """
-    return 2 * config.n_segments + 10
+    return 2 * config.n_segments + 16

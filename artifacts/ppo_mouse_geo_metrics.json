@@ -1,0 +1,89 @@
+{
+  "stage": "full",
+  "prey_type": "mouse",
+  "seed": 0,
+  "progress_shaping": 0.2,
+  "evaluations": [
+    {
+      "timesteps": 10000,
+      "success_rate": 0.0,
+      "mean_captures": 0.0,
+      "mean_episode_length": 2000.0,
+      "mean_first_capture_steps": 2000.0,
+      "mean_reward": -20.054593029953104
+    },
+    {
+      "timesteps": 20000,
+      "success_rate": 0.0,
+      "mean_captures": 0.0,
+      "mean_episode_length": 2000.0,
+      "mean_first_capture_steps": 2000.0,
+      "mean_reward": -21.128186235858248
+    },
+    {
+      "timesteps": 30000,
+      "success_rate": 0.0,
+      "mean_captures": 0.0,
+      "mean_episode_length": 2000.0,
+      "mean_first_capture_steps": 2000.0,
+      "mean_reward": -20.246325411333455
+    },
+    {
+      "timesteps": 40000,
+      "success_rate": 0.0,
+      "mean_captures": 0.0,
+      "mean_episode_length": 2000.0,
+      "mean_first_capture_steps": 2000.0,
+      "mean_reward": -20.13338257199594
+    },
+    {
+      "timesteps": 50000,
+      "success_rate": 0.2,
+      "mean_captures": 0.2,
+      "mean_episode_length": 2000.0,
+      "mean_first_capture_steps": 1762.4,
+      "mean_reward": -17.907235226512235
+    },
+    {
+      "timesteps": 60000,
+      "success_rate": 0.2,
+      "mean_captures": 0.2,
+      "mean_episode_length": 2000.0,
+      "mean_first_capture_steps": 1730.0,
+      "mean_reward": -17.920644713553262
+    },
+    {
+      "timesteps": 70000,
+      "success_rate": 0.2,
+      "mean_captures": 0.2,
+      "mean_episode_length": 2000.0,
+      "mean_first_capture_steps": 1851.2,
+      "mean_reward": -17.016357448974226
+    },
+    {
+      "timesteps": 80000,
+      "success_rate": 0.0,
+      "mean_captures": 0.0,
+      "mean_episode_length": 2000.0,
+      "mean_first_capture_steps": 2000.0,
+      "mean_reward": -20.37775399771709
+    },
+    {
+      "timesteps": 90000,
+      "success_rate": 0.2,
+      "mean_captures": 0.2,
+      "mean_episode_length": 2000.0,
+      "mean_first_capture_steps": 1879.4,
+      "mean_reward": -17.75496898760118
+    },
+    {
+      "timesteps": 100000,
+      "success_rate": 0.2,
+      "mean_captures": 0.4,
+      "mean_episode_length": 2000.0,
+      "mean_first_capture_steps": 1831.2,
+      "mean_reward": -15.279860121289612
+    }
+  ],
+  "stopped_early": false
+}

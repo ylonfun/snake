@@ -118,8 +118,8 @@ def _run_episode(
     weights: np.ndarray,
     bias: np.ndarray,
     seed: int,
-) -> tuple[float, int, int]:
-    """返回 (适应度, 捕获数, 首次捕获所用步数；没抓到则记为整局步数)。"""
+) -> tuple[float, int, int, int]:
+    """返回 (适应度, 捕获数, 首次捕获步数, 碰撞次数)；没抓到时首次捕获记为整局步数。"""
     observation, _ = env.reset(seed=seed)
     initial_distance = _prey_distance(observation, env.config)
 
@@ -134,15 +134,17 @@ def _run_episode(
     steps = int(info["steps"])
     capture_steps = list(info["capture_steps"])
     first_capture = int(capture_steps[0]) if capture_steps else steps
-    # 时间惩罚加倍：同样抓到 1 只，用 50 步必须优于用 100 步。
+    collisions = int(info["collisions"])
+    # 时间 + 碰撞双重惩罚：同样抓到 1 只，快且不撞墙的个体必须更优。
     fitness = (
         20.0 * captures
         + 0.02 * (initial_distance - final_distance)
         - 0.005 * steps
+        - 0.05 * collisions
     )
     if not math.isfinite(fitness):
         raise RuntimeError(f"non-finite fitness for seed {seed}")
-    return float(fitness), captures, first_capture
+    return float(fitness), captures, first_capture, collisions
 
 
 def _initialize_worker(config: Snake3DConfig) -> None:
@@ -152,7 +154,7 @@ def _initialize_worker(config: Snake3DConfig) -> None:
 
 def _evaluate_genome(
     task: tuple[np.ndarray, np.ndarray, list[int]],
-) -> list[tuple[float, int, int]]:
+) -> list[tuple[float, int, int, int]]:
     if _WORKER_ENV is None:
         raise RuntimeError("worker environment has not been initialized")
     weights, bias, seeds = task
@@ -436,6 +438,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             eval_first = np.asarray(
                 [episode[2] for episode in evaluation], dtype=np.float64
             )
+            eval_collisions = np.asarray(
+                [episode[3] for episode in evaluation], dtype=np.float64
+            )
             record = {
                 "generation": generation,
                 "best_fitness": best_fitness,
@@ -443,6 +448,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "eval_success_rate": float(np.mean(eval_captures > 0)),
                 "eval_mean_captures": float(np.mean(eval_captures)),
                 "eval_mean_first_capture_steps": float(np.mean(eval_first)),
+                "eval_mean_collisions": float(np.mean(eval_collisions)),
             }
             generation_records.append(record)
 
@@ -473,7 +479,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"mean_fitness={record['mean_fitness']:.6f} "
                 f"eval_success_rate={record['eval_success_rate']:.3f} "
                 f"eval_mean_captures={record['eval_mean_captures']:.3f} "
-                f"first_capture_steps={record['eval_mean_first_capture_steps']:.1f}",
+                f"first_capture_steps={record['eval_mean_first_capture_steps']:.1f} "
+                f"collisions={record['eval_mean_collisions']:.1f}",
                 flush=True,
             )
 
