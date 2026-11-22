@@ -345,8 +345,10 @@ class Snake3DEnv(gymnasium.Env):
         self._set_control(self._drive_x, target_speed * math.cos(yaw))
         self._set_control(self._drive_y, target_speed * math.sin(yaw))
         self._set_control(self._steer, target_turn)
+        # 0.15 的振幅只保留轻微体波（视觉需要），不再用 0.55：
+        # 实测振幅 0→0.8 对推进速度没有贡献，只会增加跟踪误差与甩尾。
         for index, actuator_id in enumerate(self._bend_actuators):
-            bend = 0.55 * speed * math.sin(phase - 0.75 * index)
+            bend = 0.15 * speed * math.sin(phase - 0.75 * index)
             self._set_control(actuator_id, bend)
 
     @staticmethod

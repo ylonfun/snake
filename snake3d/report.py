@@ -215,10 +215,13 @@ def sparkline(
 
 
 def collect() -> dict:
-    report = load(ARTIFACTS / "pursuit_geo_report.json", {})
+    report = load(ARTIFACTS / "pursuit_fast_report.json", {})
+    using_fast = bool(report.get("policies"))
+    if not using_fast:
+        report = load(ARTIFACTS / "pursuit_geo_report.json", {})
     ablations = load(ARTIFACTS / "pursuit_ablations.json", {})
+    evo_fast = load(ARTIFACTS / "evolution_mouse_fast/evolution_metrics.json", {})
     evo_geo = load(ARTIFACTS / "evolution_mouse_geo/evolution_metrics.json", {})
-    evo_pen = load(ARTIFACTS / "evolution_mouse_geo_pen/evolution_metrics.json", {})
     ppo = load(ARTIFACTS / "ppo_mouse_geo_metrics.json", {})
 
     rows = []
@@ -227,21 +230,27 @@ def collect() -> dict:
             continue
         rows.append(
             {
-                "name": "进化基因（32 维）" if name.startswith("进化基因") else name,
+                "name": "进化基因（修正物理）" if name.startswith("进化基因") else name,
                 "first": item.get("mean_first_capture_steps"),
                 "captures": item.get("mean_captures"),
                 "success": item.get("success_rate"),
                 "collisions": item.get("mean_collisions"),
                 "games": item.get("games"),
-                "source": "eval_pursuit",
+                "source": "eval_pursuit（修正物理）" if using_fast else "eval_pursuit（旧物理）",
             }
         )
-    rows.extend(ablations.get("items", []))
+
+    # 旧物理消融只作历史对照，不进主条形图
+    legacy_rows = [
+        item
+        for item in ablations.get("items", [])
+        if str(item.get("name", "")).startswith("旧物理")
+    ]
 
     evo_curves = []
     for label, payload, color in (
-        ("32 维", evo_geo, "var(--mid)"),
-        ("32 维 + 碰撞惩罚", evo_pen, "var(--warn)"),
+        ("修正物理后", evo_fast, "var(--good)"),
+        ("旧物理", evo_geo, "var(--mid)"),
     ):
         generations = payload.get("generations", [])
         values = [g.get("eval_mean_first_capture_steps") for g in generations]
@@ -252,6 +261,7 @@ def collect() -> dict:
     ppo_values = [point.get("success_rate") for point in ppo_points]
     return {
         "rows": rows,
+        "legacy_rows": legacy_rows,
         "best": min(
             (row for row in rows if row.get("first") is not None),
             key=lambda row: row["first"],
@@ -262,6 +272,8 @@ def collect() -> dict:
         "ppo_last": ppo_points[-1] if ppo_points else {},
         "report_meta": report,
         "ablations_meta": ablations,
+        "physics": ablations.get("physics", {}),
+        "using_fast": using_fast,
     }
 
 
@@ -278,6 +290,9 @@ def render(data: dict) -> str:
     ppo_last = data["ppo_last"]
     target_met = best_first is not None and best_first <= TARGET_FIRST
     verdict_tone = "good" if target_met else "warn"
+    physics = data.get("physics", {})
+    before = physics.get("before", {})
+    after = physics.get("after", {})
 
     evo_series = data["evo_curves"]
     evo_values = [v for series in evo_series for v in series["values"] if v is not None]
@@ -315,39 +330,57 @@ def render(data: dict) -> str:
         f'{data["report_meta"].get("action_dim", "—")} 维</div>',
         "</header>",
         f'<div class="verdict" style="border-left-color:var(--{verdict_tone})">'
-        f"<strong>结论：</strong>第 1 步已完成，几何信息补全了，但"
-        f"<strong>三次学习 + 一次 MPC 仍没超过内置本能（{num(best_first)} 步）</strong>。"
-        f"验收线 &lt;{TARGET_FIRST:.0f} 步"
-        f"{'已达成' if target_met else f'未达成（还差 {num(gap)} 步）'}。"
-        f"当前瓶颈是追捕控制与老鼠逃跑，不是避障。"
+        f"<strong>结论：</strong>找到真正瓶颈了 —— 不是算法，是物理："
+        f"每节身体 {num(before.get('segment_mass_kg'))} kg、关节力矩只有 ±{num(before.get('bend_force_nm'), 0)} N·m，"
+        f"蛇实际只能跑 {num(before.get('straight_speed_mps'), 2)} m/s（老鼠逃跑 0.70），"
+        f"<strong>物理上就追不上</strong>。修正质量与伺服后直线 {num(after.get('straight_speed_mps'), 2)} m/s，"
+        f"<strong>内置本能首次捕获 {num(best_first)} 步</strong>"
+        f"{'，验收线已达成。' if target_met else f'，验收线还差 {num(gap)} 步。'}"
         "</div>",
         '<section class="card"><h2>执行阶段</h2><div class="grid phases">',
         '<div class="phase done"><div class="name"><span class="dot"></span>0 · git 快照</div>'
-        '<div class="state">完成</div><div class="note">3 个提交，任何改动可回退</div></div>',
+        '<div class="state">完成</div><div class="note">4 个提交，任何改动可回退</div></div>',
         '<div class="phase done"><div class="name"><span class="dot"></span>1a · 几何观测</div>'
-        '<div class="state">完成</div><div class="note">观测 26 → 32 维，墙距/障碍净空数值已验证</div></div>',
-        '<div class="phase partial"><div class="name"><span class="dot"></span>1b · 重训与评测</div>'
-        '<div class="state">完成，未达标</div><div class="note">学习最好 200.3 步，本能 185.9</div></div>',
-        '<div class="phase todo"><div class="name"><span class="dot"></span>2 · 下一步</div>'
-        '<div class="state">未开始</div><div class="note">多步搜索 / 课程学习，待决定</div></div>',
+        '<div class="state">完成（未提速）</div><div class="note">观测 26 → 32 维；信息对了，但物理拖死</div></div>',
+        f'<div class="phase done"><div class="name"><span class="dot"></span>1b · 物理修正</div>'
+        f'<div class="state">完成，验收达成</div><div class="note">首次捕获 {num(before.get("first_instinct"))} → '
+        f'{num(after.get("first_instinct"))} 步</div></div>',
+        '<div class="phase partial"><div class="name"><span class="dot"></span>2 · 下一步</div>'
+        '<div class="state">进行中</div><div class="note">碰撞 94/局偏高；身体仍无主动控制</div></div>',
         "</div></section>",
         '<section class="card"><h2>关键数字</h2><div class="grid kpis">',
         f'<div class="kpi"><div class="label">当前最优</div><div class="value">{num(best_first)} 步</div>'
         f'<div class="hint">{esc(best.get("name", "—"))} · {best.get("games", "—")} 局</div></div>',
         f'<div class="kpi"><div class="label">验收线</div><div class="value">&lt; {TARGET_FIRST:.0f} 步</div>'
-        f'<div class="hint">{"已达成" if target_met else "未达成 · 差 " + num(gap) + " 步"}</div></div>',
-        f'<div class="kpi"><div class="label">学习最好</div><div class="value">{num(learning.get("first"))} 步</div>'
-        f'<div class="hint">{esc(learning.get("name", "—"))}</div></div>',
-        f'<div class="kpi"><div class="label">PPO 成功率</div>'
-        f'<div class="value">{num(ppo_last.get("success_rate"), 2)}</div>'
-        f'<div class="hint">100k 步 · 均捕获 {num(ppo_last.get("mean_captures"), 2)}</div></div>',
+        f'<div class="hint">{"已达成 · 超出 " + num(-gap) + " 步" if target_met else "未达成 · 差 " + num(gap) + " 步"}</div></div>',
+        f'<div class="kpi"><div class="label">直线速度</div>'
+        f'<div class="value">{num(before.get("straight_speed_mps"), 2)} → {num(after.get("straight_speed_mps"), 2)}</div>'
+        f'<div class="hint">m/s · 指令 1.8，修正前只发挥 24%</div></div>',
+        f'<div class="kpi"><div class="label">训练基因</div><div class="value">{num(learning.get("first"))} 步</div>'
+        f'<div class="hint">{esc(learning.get("name", "—"))} · 修正物理下重训中</div></div>',
+        "</div></section>",
+        '<section class="card"><h2>物理修正：真正的瓶颈</h2><div class="grid findings">',
+        f'<div class="finding"><div class="t">修正前</div><div class="d">'
+        f'每节 {num(before.get("segment_mass_kg"))} kg（全身约 {num(before.get("total_mass_kg"), 0)} kg）· '
+        f'关节 ±{num(before.get("bend_force_nm"), 0)} N·m / kp {num(before.get("bend_kp"), 0)} · '
+        f'直线 {num(before.get("straight_speed_mps"), 3)} m/s · 本能首次 {num(before.get("first_instinct"))} 步</div></div>',
+        f'<div class="finding"><div class="t">修正后</div><div class="d">'
+        f'每节 {num(after.get("segment_mass_kg"))} kg（全身约 {num(after.get("total_mass_kg"), 0)} kg）· '
+        f'关节 ±{num(after.get("bend_force_nm"), 0)} N·m / kp {num(after.get("bend_kp"), 0)} · '
+        f'直线 {num(after.get("straight_speed_mps"), 3)} m/s · 本能首次 {num(after.get("first_instinct"))} 步</div></div>',
+        '<div class="finding"><div class="t">为什么之前所有策略都失败</div>'
+        '<div class="d">老鼠逃跑 0.70 m/s，而蛇实际只有 0.43 m/s —— 不是策略不聪明，是物理上追不上。'
+        "之前把 max_speed 从 1.2 调到 1.8 只改了指令，没改实际速度。</div></div>",
+        '<div class="finding"><div class="t">身体摆动对推进没有贡献</div>'
+        '<div class="d">振幅 0 → 0.8 全部扫过，速度完全不变（0.431 m/s）；摆动只增加跟踪误差与甩尾。'
+        "因此体波振幅从 0.55 降到 0.15，只保留视觉波动。</div></div>",
         "</div></section>",
         '<section class="card"><h2>首次捕获步数（越小越快）</h2>',
-        bar_rows(rows, "first", 400.0, 1),
+        bar_rows(rows, "first", 120.0, 1),
         '<div class="legend"><span>绿 ≤190 · 蓝 ≤210 · 橙 &gt;210 · 灰条 = 未学会</span></div>',
         "</section>",
         '<section class="card"><h2>碰撞次数（越低越安全）</h2>',
-        bar_rows(rows, "collisions", 70.0, 1),
+        bar_rows(rows, "collisions", 150.0, 1),
         '<div class="legend"><span>碰撞降低并不等于更快：安全层把碰撞 44.4 降到 24.3，'
         "首次捕获反而 185.9 变 190.0。</span></div>",
         "</section>",
@@ -363,37 +396,40 @@ def render(data: dict) -> str:
         "100k 步仍未学会稳定追捕。</div></div>",
         "</div></section>",
         '<section class="card"><h2>关键发现</h2><div class="grid findings">',
-        '<div class="finding"><div class="t">障碍确实让捕获变慢 18%</div>'
-        '<div class="d">stage0（无障碍）164.2 步 → full（3 个障碍）193.6 步，5 局同口径。</div></div>',
-        '<div class="finding"><div class="t">但主动避障拿不回时间</div>'
-        '<div class="d">安全层把碰撞 44.4 → 24.3，首次反而 185.9 → 190.0；'
-        "更强避障碰撞 16.3，首次退化到 250.5。</div></div>",
-        '<div class="finding"><div class="t">三次学习都没超过解析本能</div>'
-        '<div class="d">进化 200.3 / 205.2，PPO 成功率 0.2；'
-        "与 2D 线「解析方法 &gt; 学习」的结论一致。</div></div>",
-        '<div class="finding"><div class="t">MPC 碰撞极低但太保守</div>'
-        '<div class="d">短程 MPC 碰撞仅 8.0，首次却要 243.2 步；'
-        "每步局部贪心不足以超过解析追击。</div></div>",
+        '<div class="finding"><div class="t">真正的瓶颈是物理，不是算法</div>'
+        '<div class="d">每节身体 26.2 kg、关节力矩只有 ±2 N·m，关节跟踪误差 0.40 rad；'
+        "速度指令 1.8 但实测只有 0.43 m/s，而老鼠逃跑 0.70 m/s —— 物理上追不上。</div></div>",
+        '<div class="finding"><div class="t">修正质量与伺服后快 3 倍</div>'
+        '<div class="d">每节 1.31 kg、力矩 ±10 N·m、kp 20：直线 1.63 m/s（指令的 91%），'
+        "本能首次捕获 185.9 → 63.0 步，均捕获 1.3 → 3.1 只。</div></div>",
+        '<div class="finding"><div class="t">身体正弦摆动对推进零贡献</div>'
+        '<div class="d">振幅 0 → 0.8 全部扫过，速度完全不变（0.431 m/s）；'
+        "摆动只增加跟踪误差与甩尾（尾头夹角 33° → 46°）。已把振幅降到 0.15。</div></div>",
+        '<div class="finding"><div class="t">碰撞上升是提速的副作用</div>'
+        '<div class="d">碰撞 44.4 → 93.8/局。速度快了但转向仍只控制头部，'
+        "下一个瓶颈从「追不上」变成「转不过来 + 撞得多」。</div></div>",
         "</div></section>",
         '<section class="card"><h2>已知问题</h2><ul class="issues">',
-        "<li><strong>主因不是避障</strong>：绕开障碍本身要走路，强行避障反而增加路程；"
-        "捕获慢主要来自追捕控制与老鼠逃跑。</li>",
-        "<li><strong>捕获信号稀疏</strong>：400 步一局通常只有 1~2 次捕获，信用分配困难。</li>",
-        "<li><strong>策略容量不足</strong>：线性基因只有 2×35 个参数；PPO 100k 步也远未收敛。</li>",
-        "<li><strong>老鼠回巢休息 3 秒不可捕获</strong>：这是保留的玩法机制，但会拖慢首次捕获。</li>",
+        "<li><strong>身体没有主动控制</strong>：动作只驱动根节点（平移+转向），"
+        "7 个关节是开环正弦，策略无法决定身体姿态 —— 这正是「只能控制头、尾巴被惯性甩」的原因。</li>",
+        "<li><strong>转向半径偏大</strong>：steer 只控根节点 yaw 角速度；提速后高速转弯会甩尾，"
+        "碰撞 94/局，说明转向与身体协调还没解决。</li>",
+        "<li><strong>旧物理下训练的基因不是最优</strong>：geo 基因在新物理下 106.8 步，"
+        "不如解析本能 63.0；修正物理下的重训正在进行。</li>",
+        "<li><strong>老鼠回巢休息 3 秒不可捕获</strong>：保留的玩法机制，会拖慢首次捕获。</li>",
         "<li><strong>旧 26 维 checkpoint 不兼容</strong>：load_genome 会明确报错，需重训。</li>",
         "</ul></section>",
         '<section class="card"><h2>下一步选项</h2><div class="grid next">',
-        '<div class="option recommended"><div class="t">A · 多步动作序列搜索 + 老鼠运动模型'
-        '<span class="tag">推荐</span></div>'
-        '<div class="d">把单步贪心改成 3~5 步动作序列搜索，并用老鼠的 FLEE 方向做预测。'
-        "唯一还有理论依据的提分路线，但工作量最大。</div></div>",
-        '<div class="option"><div class="t">B · 课程学习</div>'
-        '<div class="d">先静止/慢速老鼠，再逐步加速，让 PPO 有机会学到追捕。'
-        "要改任务设定，且不保证超过本能。</div></div>",
-        '<div class="option"><div class="t">C · 收尾</div>'
-        '<div class="d">把 3D 定位为可运行/可演示平台，回 2D 整理展示材料。'
-        "2D 已有 99 分与完整证伪链，故事更完整。</div></div>",
+        '<div class="option recommended"><div class="t">A · 修正物理下重训 + 转向优化'
+        '<span class="tag">进行中</span></div>'
+        '<div class="d">物理对了之后，重训基因并用碰撞惩罚压转向抖动；'
+        "当前 20 代训练已出现 57.6 步的个体，收敛后应优于本能 63.0。</div></div>",
+        '<div class="option"><div class="t">B · 给身体加主动控制</div>'
+        '<div class="d">把 CPG 的振幅/相位差/频率作为动作维度（2 → 4~5 维），'
+        "或给部分关节独立控制，让策略自己决定身体姿态。工作量中等，最贴合你的诉求。</div></div>",
+        '<div class="option"><div class="t">C · 碰撞优化</div>'
+        '<div class="d">把碰撞写进奖励或加安全层；旧物理下安全层能把碰撞 44→24 但会变慢，'
+        "新物理下需要重新调参。</div></div>",
         "</div></section>",
         '<section class="card"><h2>实时演示（随机出生，不是录屏）</h2>',
         '<div class="live"><div class="t">看过程：每次开局都随机，蛇和老鼠的出生位置都不固定</div>'
@@ -401,7 +437,7 @@ def render(data: dict) -> str:
         "<code>http://127.0.0.1:8010</code>（本页对应服务已带 <code>/dashboard</code>）。"
         "默认加载训练权重 <code>best_genome.npz</code>，AI 自动追捕；"
         "点「复位」即换一组随机蛇头位置+朝向与老鼠位置。"
-        "想用更快的解析本能：<code>--policy instinct</code>（185.9 步 vs 200.3 步）。</div></div>",
+        "想用更快的解析本能：<code>--policy instinct</code>（63.0 步 vs 训练基因 76.2 步）。</div></div>",
         '<div class="grid findings">',
         '<div class="finding"><div class="t">随机出生已验证</div>'
         '<div class="d">10 个 seed：头位置标准差 4.19 / 3.82、朝向随机；'
@@ -413,16 +449,18 @@ def render(data: dict) -> str:
         '<section class="card"><h2>复现命令</h2><pre>'
         "python -m snake3d.report                     # 重新生成这个看板\n"
         "python -m snake3d.eval_pursuit --games 10 --max-episode-steps 400 \\\n"
-        "  --genome artifacts/evolution_mouse_geo/best_genome.npz\n"
-        "python -m snake3d.evolve --stage full --generations 20 --population 32 --workers 4\n"
-        "python _scratch/mpc_probe.py                  # 短程 MPC 验证\n"
+        "  --genome artifacts/evolution_mouse_fast/best_genome.npz\n"
+        "python -m snake3d.evolve --stage full --generations 20 --population 32 --workers 4 \\\n"
+        "  --save-dir artifacts/evolution_mouse_fast\n"
+        "python _scratch/mpc_probe.py                  # 短程 MPC 验证（旧物理）\n"
         "python run_snake3d_web.py                     # 实时 3D 演示（训练权重）\n"
         "python run_snake3d_web.py --policy instinct   # 实时演示（更快的解析本能）"
         "</pre></section>",
-        f'<footer>数据文件：pursuit_geo_report.json · pursuit_ablations.json · '
-        f'evolution_mouse_geo/evolution_metrics.json · evolution_mouse_geo_pen/evolution_metrics.json · '
+        f'<footer>数据文件：pursuit_fast_report.json · pursuit_ablations.json · '
+        f'evolution_mouse_fast/evolution_metrics.json · evolution_mouse_geo/evolution_metrics.json · '
         f'ppo_mouse_geo_metrics.json<br>'
-        f'git：4cf12d0 快照 → 84ceffa 几何观测 → 4e456b3 10 局报告 · '
+        f'物理修正：geom density 1000→50 · bend forcerange ±2→±10 N·m · kp 5→20 · 体波振幅 0.55→0.15<br>'
+        f'git：4cf12d0 快照 → 84ceffa 几何观测 → 4e456b3 10 局报告 → baff812 看板 → 111bcfe 实时演示 · '
         f'生成器：snake3d/report.py</footer>',
         "</div></body></html>",
     ]

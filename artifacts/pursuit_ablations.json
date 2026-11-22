@@ -1,31 +1,71 @@
 {
-  "generated_at": "2026-11-22T21:30:00+08:00",
+  "generated_at": "2026-11-22T22:05:00+08:00",
   "stage": "full",
   "prey_type": "mouse",
   "max_episode_steps": 400,
-  "source": "2026-11-22 实测输出；安全层与 MPC 的复现命令见 _scratch/mpc_probe.py 与 CHANGES.md 第 17 节",
-  "note": "本文件只记录 eval_pursuit / mpc_probe 没有自动落盘的手工消融结果，供 dashboard 读取。",
+  "source": "2026-11-22 实测输出；MPC 复现见 _scratch/mpc_probe.py，物理对照见 CHANGES.md 第 20 节",
+  "note": "本文件记录 eval_pursuit 未自动落盘的物理对照与旧物理手工消融，供 dashboard 读取。items 均为旧物理，仅作历史对照，不与新报告混排。",
+  "physics": {
+    "before": {
+      "segment_mass_kg": 26.239,
+      "total_mass_kg": 211.0,
+      "bend_force_nm": 2.0,
+      "bend_kp": 5.0,
+      "straight_speed_mps": 0.431,
+      "first_instinct": 185.9,
+      "first_genome": 200.3
+    },
+    "after": {
+      "segment_mass_kg": 1.312,
+      "total_mass_kg": 10.5,
+      "bend_force_nm": 10.0,
+      "bend_kp": 20.0,
+      "straight_speed_mps": 1.631,
+      "first_instinct": 63.0,
+      "first_genome": 106.8
+    },
+    "change": "geom density 1000→50（每节 26.2→1.31 kg）；bend forcerange ±2→±10 N·m；kp 5→20；体波振幅 0.55→0.15（实测对推进无贡献）",
+    "note": "速度指令 1.8 m/s，修正前实测 0.43 m/s（24%），修正后 1.63 m/s（91%）；老鼠逃跑速度 0.70 m/s，所以修正前物理上追不上。"
+  },
   "items": [
     {
-      "name": "本能 + 安全层 1.0/0.45",
+      "name": "旧物理 · 本能",
+      "first": 185.9,
+      "captures": 1.3,
+      "success": 1.0,
+      "collisions": 44.4,
+      "games": 10,
+      "source": "修正前基线"
+    },
+    {
+      "name": "旧物理 · 进化基因",
+      "first": 200.3,
+      "captures": 1.2,
+      "success": 0.9,
+      "collisions": 55.9,
+      "games": 10,
+      "source": "修正前基线"
+    },
+    {
+      "name": "旧物理 · 本能 + 安全层 1.0/0.45",
       "first": 190.0,
       "captures": 1.1,
       "success": 1.0,
       "collisions": 24.3,
       "games": 10,
-      "source": "临时避障规则实测（未落盘进产品代码）"
+      "source": "旧物理临时避障规则"
     },
     {
-      "name": "本能 + 安全层 1.5/0.6",
+      "name": "旧物理 · 本能 + 安全层 1.5/0.6",
       "first": 250.5,
       "captures": 0.8,
       "success": 0.8,
       "collisions": 16.3,
       "games": 10,
-      "source": "更强避障规则实测"
+      "source": "旧物理更强避障"
     },
     {
-      "name": "短程 MPC h=5",
+      "name": "旧物理 · 短程 MPC h=5",
       "first": 243.2,
       "captures": 1.2,
       "success": null,
@@ -34,13 +74,13 @@
       "source": "_scratch/mpc_probe.py"
     },
     {
-      "name": "进化 20 代 + 碰撞惩罚",
+      "name": "旧物理 · 进化 20 代 + 碰撞惩罚",
       "first": 205.2,
       "captures": 1.4,
       "success": 1.0,
       "collisions": 58.4,
       "games": 5,
-      "source": "evolve 末代 eval（口径与 eval_pursuit 不同，仅作参考）"
+      "source": "evolve 末代 eval，口径不同"
     }
   ]
 }

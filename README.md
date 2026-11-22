@@ -302,13 +302,13 @@ Windows 用户可双击 `启动贪吃蛇.bat`，或通过 `静默启动.vbs` 无
 
 `snake3d/` 是 2026-11-22 新增的**另一套项目**，与上面所有 2D 代码、checkpoint、评测口径互不共享：MuJoCo 物理仿真 + Gymnasium + PyTorch/SB3 + Three.js，8 节蛇身、连续动作、静态障碍物、会逃跑/返巢的老鼠，另有 GLFW 桌面视图和 WebSocket 网页仪表盘。
 
-2026-11-22 晚已按需求精简为**纯追鼠版**：删除危险区 / 奖励区 / 休息区与 health / energy / fatigue，动作从 `[转向, 速度, 休息]` 收敛为 `[转向, 速度]`，只保留「控制身体、尽快追到并吃掉老鼠」；障碍物保留。详细接口与改动见 `SNAKE3D_PURSUIT.md`。
+2026-11-22 晚已按需求精简为**纯追鼠版**：删除危险区 / 奖励区 / 休息区与 health / energy / fatigue，动作从 `[转向, 速度, 休息]` 收敛为 `[转向, 速度]`，只保留「控制身体、尽快追到并吃掉老鼠」；障碍物保留。随后又修正了身体质量与关节伺服（每节 26.2→1.31 kg、关节力矩 ±2→±10 N·m、kp 5→20），直线速度 0.43→1.63 m/s，内置本能首次捕获 185.9→63.0 步。详细接口与改动见 `SNAKE3D_PURSUIT.md`。
 
 ```bash
 # 依赖单独列在 snake3d/requirements.txt 与 requirements-web.txt
 python run_snake3d.py            # 桌面 GLFW 演示
 python run_snake3d_web.py        # 网页：追鼠 + AI 自动演示 + 逐代仪表盘
-python -m snake3d.eval_pursuit --games 10 --genome artifacts/evolution_mouse_geo/best_genome.npz
+python -m snake3d.eval_pursuit --games 10 --genome artifacts/evolution_mouse_fast/best_genome.npz
 python -m snake3d.evolve --prey-type mouse --generations 20
 python -m snake3d.report         # 生成实验看板 artifacts/pursuit_dashboard.html
 ```

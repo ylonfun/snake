@@ -65,7 +65,7 @@ def build_mujoco_xml(config: Snake3DConfig) -> str:
         lines.append(
             f'{child_indent}<geom name="segment_{index}_geom" type="capsule" '
             f'fromto="{-half_length} 0 0 {half_length} 0 0" size="{config.segment_radius}" '
-            'rgba="0.16 0.62 0.24 1"/>'
+            'rgba="0.16 0.62 0.24 1" density="50"/>'
         )
         if index == 0:
             lines.append(
@@ -87,8 +87,8 @@ def build_mujoco_xml(config: Snake3DConfig) -> str:
     )
     for index in range(1, config.n_segments):
         lines.append(
-            f'    <position name="bend_{index}" joint="joint_{index}" kp="5" '
-            'ctrlrange="-0.8 0.8" forcerange="-2 2"/>'
+            f'    <position name="bend_{index}" joint="joint_{index}" kp="20" '
+            'ctrlrange="-0.8 0.8" forcerange="-10 10"/>'
         )
     lines.extend(['  </actuator>', '</mujoco>'])
     return "\n".join(lines)
