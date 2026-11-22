@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-11-21T22:22:40",
+  "python": "3.13.14",
+  "protocol": "menu: SnakeEnv.reset(seed) seed 0 起；Beam 用 deadline_growth=1.0",
+  "metrics": {
+    "steps_per_apple": "每个苹果平均走多少步，越小越接近最短路径",
+    "path_ratio_vs_bfs": "实际步数 / 该段起点静态 BFS 最短路，越接近 1 越好",
+    "death_games": "撞墙/撞身/饿死结束的局数"
+  },
+  "results": [
+    {
+      "label": "Hybrid bias1",
+      "games": 3,
+      "mean_score": 86.3,
+      "max_score": 91,
+      "avg_steps": 1244,
+      "steps_per_apple": 12.7,
+      "path_ratio_vs_bfs": 1.43,
+      "apple_segments": 259,
+      "death_games": 3,
+      "causes": {
+        "hunger": 3
+      },
+      "elapsed_sec": 89.3
+    },
+    {
+      "label": "Hamilton(固定回路)",
+      "note": "用户明确否定的方案；compare 口径 30 局复现 99.0 分 / 1457 步 / 0 死亡",
+      "mean_score": 99.0,
+      "steps_per_apple": 14.7,
+      "death_games": 0
+    }
+  ]
+}

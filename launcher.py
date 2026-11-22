@@ -1,4 +1,5 @@
 """贪吃蛇 AI 启动器：现代深色界面，手动 / AI 进化 / 最佳回放。"""
+import json
 import math
 import os
 import random
@@ -574,7 +575,7 @@ def run_replay():
              -1, FAST_FPS, gear=DEFAULT_GEAR, show_steps=True)
 
 
-def _play_env_loop(surf, label, make_env, decide, fps=PATH_FPS):
+def _play_env_loop(surf, label, make_env, decide, fps=15):
     """三个 env 演示共用的"按种子循环对局 + 渲染"循环。
 
     make_env(seed) -> 已 reset 的 (env, state)；decide(env, state) -> action。
@@ -604,6 +605,7 @@ def _play_env_loop(surf, label, make_env, decide, fps=PATH_FPS):
             if fps is not None:
                 clock.tick(fps)
             if done:
+                pg.time.wait(400)   # 局间停顿，方便看清本局得分
                 break
 
 
@@ -641,7 +643,8 @@ def run_cnn():
         return env, env.reset(seed)
 
     _play_env_loop(surf, "CNN 深度规划", make_env,
-                   lambda env, state: agent.act(state, training=False, env=env))
+                   lambda env, state: agent.act(state, training=False, env=env),
+                   fps=30)
 
 
 def run_beam():
@@ -664,15 +667,23 @@ def run_beam():
                    fps=None)
 
 
-N_STAGES, N_GAMES = 10, 10
+N_STAGES = 10
+WORLD_REPORT = "eval_report.json"
 
 
 def _stage_file(stage):
     return os.path.join("dreamer_ckpt", f"stage_{stage}.npz")
 
 
-def _random_seeds(n=N_GAMES):
-    return [random.randint(10000, 99999) for _ in range(n)]
+def _load_stage_stats():
+    """读取 benchmark.py 生成的阶段实测报告；缺报告时返回空字典。"""
+    try:
+        with open(WORLD_REPORT, encoding="utf-8") as f:
+            data = json.load(f)
+        return {int(s["stage"]): s
+                for s in data.get("dreamer_stages", [])}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
 
 
 def _grid_rects(area, cols, rows, gap):
@@ -686,81 +697,111 @@ def _grid_rects(area, cols, rows, gap):
     return out
 
 
-def _choose(surf, level, stage, seeds):
-    """两级选择界面。返回 ('stage',i)/('game',j)/'refresh'/'back'/'quit'。"""
+def _choose(surf, stats):
+    """阶段总览（单层）：一页显示 10 个阶段实测成绩，点卡片直接播代表局。
+
+    返回 ('play', stage, seed) / 'back' / 'quit'。旧版是「选阶段 → 从 10 个
+    随机种子里再选一局」的两级界面，实测 10 个阶段几乎无差别且全部饿死，
+    让用户逐层点 100 次没有意义，故改为带数据的一页式总览。
+    """
     clock = pg.time.Clock()
+    best_stage = None
+    if stats:
+        best_stage = max(stats,
+                         key=lambda i: (stats[i].get("mean", -1),
+                                        stats[i].get("max", -1)))
     while True:
         T.vertical_gradient(surf, T.BG_TOP, T.BG_BOTTOM)
-        if level == "stage":
-            title, sub = "选择训练阶段", "共 10 个阶段，每 2 万步存档"
+        title = T.font(23, bold=True).render("世界模型 · 阶段实测", True, T.TEXT)
+        surf.blit(title, title.get_rect(center=(MENU_W // 2, 30)))
+        if stats:
+            sub = "10 个阶段均停留在 ~1 分、几乎全部饿死 · 该路线已被证伪"
         else:
-            title, sub = f"阶段 {stage} · 随机局面", "苹果随机位置，检验临场决策"
-        ts = T.font(23, bold=True).render(title, True, T.TEXT)
-        surf.blit(ts, ts.get_rect(center=(MENU_W // 2, 38)))
-        ss = T.font(14).render(sub, True, T.TEXT_DIM)
-        surf.blit(ss, ss.get_rect(center=(MENU_W // 2, 68)))
+            sub = "尚无评测报告：运行 benchmark.py 可生成阶段成绩"
+        ss = T.font(13).render(sub, True, T.TEXT_DIM)
+        surf.blit(ss, ss.get_rect(center=(MENU_W // 2, 58)))
 
-        area = pg.Rect(28, 96, MENU_W - 56, 470)
-        rects = _grid_rects(area, 2, 5, 14)
+        area = pg.Rect(28, 82, MENU_W - 56, 516)
+        rects = _grid_rects(area, 2, 5, 12)
         mp = pg.mouse.get_pos()
-        avail = []
         for i, rct in enumerate(rects):
-            if level == "stage":
-                ok = os.path.exists(_stage_file(i))
-                avail.append(ok)
-                hover = ok and rct.collidepoint(mp)
-                lab = f"阶段 {i}"
-                dlab = f"{(i+1)*2} 万步" if ok else "未存档"
-                tcol = T.TEXT if ok else T.TEXT_FAINT
+            ok = os.path.exists(_stage_file(i))
+            hover = ok and rct.collidepoint(mp)
+            mark = i == best_stage
+            border = T.AMBER if mark else (T.CYAN if hover else T.BORDER_SOFT)
+            T.card(surf, rct, T.SURFACE_HOVER if hover else T.SURFACE,
+                   14, border, 2 if (hover or mark) else 1)
+            lab = f"阶段 {i}" + (" · 最佳" if mark else "")
+            l1 = T.font(18, bold=True).render(
+                lab, True,
+                T.AMBER_BRIGHT if mark else (T.TEXT if ok else T.TEXT_FAINT))
+            surf.blit(l1, l1.get_rect(center=(rct.centerx, rct.y + 22)))
+            if not ok:
+                l2 = T.font(13).render("未存档", True, T.TEXT_FAINT)
+                surf.blit(l2, l2.get_rect(center=(rct.centerx, rct.y + 50)))
+                continue
+            s = stats.get(i)
+            if s:
+                l2 = T.font(13).render(
+                    f"{(i+1)*2}万步 · 均分 {s['mean']:.1f} / 最高 {s['max']}",
+                    True, T.TEXT_DIM)
+                hunger = s.get("causes", {}).get("hunger", 0)
+                l3 = T.font(12).render(
+                    f"0苹果 {s['zero_food']}/{s['games']} 局 · "
+                    f"饿死 {hunger}/{s['games']}",
+                    True, T.AMBER_BRIGHT)
             else:
-                hover = rct.collidepoint(mp)
-                lab, dlab = f"局 {i+1}", f"种子 {seeds[i]}"
-                tcol = T.TEXT
-            T.card(surf, rct, T.SURFACE_HOVER if hover else T.SURFACE, 14,
-                   T.CYAN if hover else T.BORDER_SOFT, 2 if hover else 1)
-            l1 = T.font(19, bold=True).render(lab, True, tcol)
-            surf.blit(l1, l1.get_rect(center=(rct.centerx, rct.y + 32)))
-            l2 = T.font(13).render(dlab, True, T.TEXT_DIM)
-            surf.blit(l2, l2.get_rect(center=(rct.centerx, rct.y + 64)))
+                l2 = T.font(13).render(f"{(i+1)*2} 万步 · 未评测",
+                                        True, T.TEXT_DIM)
+                l3 = T.font(12).render("点击播放随机局", True, T.TEXT_FAINT)
+            surf.blit(l2, l2.get_rect(center=(rct.centerx, rct.y + 50)))
+            surf.blit(l3, l3.get_rect(center=(rct.centerx, rct.y + 72)))
 
-        func = {}
-        if level == "game":
-            func = {"refresh": pg.Rect(28, 588, 160, 50),
-                    "back": pg.Rect(212, 588, 160, 50)}
-            for key, rct in func.items():
-                h = rct.collidepoint(mp)
-                txt = "换一批" if key == "refresh" else "返回阶段"
-                T.card(surf, rct, T.SURFACE_HOVER if h else T.SURFACE, 12,
-                       T.BORDER_SOFT, 1)
-                f = T.font(17, bold=True).render(txt, True, T.TEXT)
-                surf.blit(f, f.get_rect(center=rct.center))
-        tip = T.font(13).render("ESC 退出 · 点击卡片进入", True, T.TEXT_FAINT)
-        surf.blit(tip, tip.get_rect(center=(MENU_W // 2, 678)))
+        func = {"random": pg.Rect(28, 618, 160, 44),
+                "back": pg.Rect(212, 618, 160, 44)}
+        for key, rct in func.items():
+            h = rct.collidepoint(mp)
+            txt = "随机一局" if key == "random" else "返回菜单"
+            T.card(surf, rct, T.SURFACE_HOVER if h else T.SURFACE, 12,
+                   T.BORDER_SOFT, 1)
+            f = T.font(17, bold=True).render(txt, True, T.TEXT)
+            surf.blit(f, f.get_rect(center=rct.center))
+        tip = T.font(12).render("ESC 返回 · 点击卡片播放该阶段代表局",
+                                True, T.TEXT_FAINT)
+        surf.blit(tip, tip.get_rect(center=(MENU_W // 2, 684)))
         pg.display.flip()
 
         for event in pg.event.get():
             if event.type == pg.QUIT:
                 return "quit"
             if event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE:
-                return "quit"
+                return "back"
             if event.type == pg.MOUSEBUTTONDOWN and event.button == 1:
                 for i, rct in enumerate(rects):
-                    if rct.collidepoint(event.pos):
-                        if level == "stage":
-                            if avail[i]:
-                                return ("stage", i)
-                        else:
-                            return ("game", i)
+                    if rct.collidepoint(event.pos) and os.path.exists(_stage_file(i)):
+                        seed = stats.get(i, {}).get("best_seed")
+                        if seed is None:
+                            seed = random.randint(10000, 99999)
+                        return ("play", i, seed)
                 for key, rct in func.items():
                     if rct.collidepoint(event.pos):
-                        return key
+                        if key == "back":
+                            return "back"
+                        stages = [i for i in range(N_STAGES)
+                                  if os.path.exists(_stage_file(i))]
+                        return ("play", random.choice(stages),
+                                random.randint(10000, 99999))
         clock.tick(60)
 
 
-def _end_wait(surf, clock):
-    """对局结束后保持画面，等待按键/点击返回，或退出。"""
-    hint = T.font(15, bold=True).render("本局结束 · 点击或按空格返回", True, T.AMBER_BRIGHT)
+def _end_wait(surf, clock, summary=None):
+    """对局结束后保持画面并显示本局结果，等待按键/点击返回。"""
+    hint = T.font(15, bold=True).render("本局结束 · 点击或按空格返回", True,
+                                        T.AMBER_BRIGHT)
     surf.blit(hint, hint.get_rect(center=(GAME_W // 2, 16)))
+    if summary:
+        line = T.font(13).render(summary, True, T.TEXT_DIM)
+        surf.blit(line, line.get_rect(center=(GAME_W // 2, 40)))
     pg.display.flip()
     while True:
         for event in pg.event.get():
@@ -775,8 +816,12 @@ def _end_wait(surf, clock):
         clock.tick(30)
 
 
-def _play_world_game(surf, stage, seed):
-    """加载指定阶段 checkpoint，在随机 seed 局面播放；返回 'quit'/'back'。"""
+_CAUSE_CN = {"hunger": "未进食饿死", "wall": "撞墙", "self": "撞到自己",
+             "full": "吃满全图", "step_limit": "步数上限"}
+
+
+def _play_world_game(surf, stage, seed, is_best=False):
+    """加载指定阶段 checkpoint 播放一局；返回 'quit'/'back'。"""
     agent = DreamerAgent(freeze_world=True)
     agent.load_world("world_frozen.npz")
     agent.load(_stage_file(stage))
@@ -785,6 +830,7 @@ def _play_world_game(surf, stage, seed):
     clock = pg.time.Clock()
     gear = DEFAULT_GEAR
     view = SimpleNamespace(body=env.body, direction=env.direction, score=0, steps=0)
+    label = f"阶段{stage} · {'最佳局' if is_best else '随机局'}"
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT:
@@ -793,7 +839,7 @@ def _play_world_game(surf, stage, seed):
                 if event.key == pg.K_ESCAPE:
                     return "back"
                 if event.key in (pg.K_p, pg.K_SPACE):
-                    if pause_loop(surf, clock, f"阶段{stage}", view.score, -1) == "quit":
+                    if pause_loop(surf, clock, label, view.score, -1) == "quit":
                         return "quit"
                 if event.key in (pg.K_1, pg.K_KP1):
                     gear = 0
@@ -809,7 +855,7 @@ def _play_world_game(surf, stage, seed):
                 if SPEED_BTN.collidepoint(event.pos):
                     gear = (gear + 1) % len(SPEED_GEARS)
                 elif PAUSE_BTN.collidepoint(event.pos):
-                    if pause_loop(surf, clock, f"阶段{stage}", view.score, -1) == "quit":
+                    if pause_loop(surf, clock, label, view.score, -1) == "quit":
                         return "quit"
         action = agent.act(state, training=False)
         state, _, done, info = env.step(action)
@@ -818,41 +864,32 @@ def _play_world_game(surf, stage, seed):
         draw_board(surf)
         draw_food(surf, env.food)
         draw_snake(surf, view)
-        draw_top_bar(surf, f"阶段{stage} 随机局", view.score, -1,
+        draw_top_bar(surf, label, view.score, -1,
                      gear=SPEED_GEARS[gear], steps=view.steps)
         pg.display.flip()
         clock.tick(SPEED_GEARS[gear]["fps"])
         if done:
-            return _end_wait(surf, clock)
+            cause = _CAUSE_CN.get(env.death_cause or "step_limit", "结束")
+            summary = f"得分 {view.score} · {view.steps} 步 · {cause}"
+            return _end_wait(surf, clock, summary)
 
 
 def run_world():
-    """阶段浏览器：选阶段 → 选随机局面 → 播放，可随时返回/换一批。"""
+    """阶段总览：一页显示实测成绩，点阶段播代表局，不再逐层选种子。"""
     if not os.path.exists("world_frozen.npz"):
         surf = pg.display.set_mode((MENU_W, MENU_H))
         show_notice(surf, "还没有世界模型", "先运行 build_world.py 完成训练")
         return
+    stats = _load_stage_stats()
     surf = pg.display.set_mode((MENU_W, MENU_H))
-    level, stage = "stage", 0
-    seeds = _random_seeds()
     while True:
-        choice = _choose(surf, level, stage, seeds)
-        if choice == "quit":
+        choice = _choose(surf, stats)
+        if choice in ("quit", "back"):
             return
-        if choice == "back":
-            level = "stage"
-            continue
-        if choice == "refresh":
-            seeds = _random_seeds()
-            continue
-        if level == "stage":
-            stage = choice[1]
-            seeds = _random_seeds()
-            level = "game"
-            continue
-        j = choice[1]
+        _, stage, seed = choice
+        is_best = stats.get(stage, {}).get("best_seed") == seed
         surf = pg.display.set_mode((GAME_W, GAME_H))
-        result = _play_world_game(surf, stage, seeds[j])
+        result = _play_world_game(surf, stage, seed, is_best)
         surf = pg.display.set_mode((MENU_W, MENU_H))
         if result == "quit":
             return

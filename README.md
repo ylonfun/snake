@@ -20,23 +20,33 @@
 - [六、模型存档说明](#六模型存档说明)
 - [七、技术路线与关键结论](#七技术路线与关键结论)
 - [八、文档与演示视频](#八文档与演示视频)
+- [九、独立的 3D 追捕实验线](#九独立的-3d-追捕实验线)
 
 ---
 
 ## 一、效果速览
 
-### 10×10 棋盘各方法对比（`compare.py`，30 局）
+### 10×10 棋盘各方法对比（**按各自评测口径标注**）
 
-| 方法 | 状态表征 | 平均得分 | 峰值 / 备注 |
-| --- | --- | --- | --- |
-| 遗传算法 + MLP | 局部 32 维观测 | 26.3 | 峰值 99（满分），偶发满分 |
-| NumPy DQN | 局部 42 维（网络取前 40 维） | 13.2 | 训练平台约 15~20 分 |
-| CNN-DQN | 完整棋盘 6 通道网格 | 平台 16~18 | 40 万步训练后瓶颈 |
-| 世界模型 Dreamer | 局部观测 + 隐空间想象 | 0.7 | 被 POMDP 证伪，保留为实验记录 |
-| 离线束搜索 | 环境克隆 + flood fill | **97.4** | 峰值 99，多局吃满 |
-| 哈密顿回路 | 全局结构化回路 | **99.0** | 30/30 全部满分，0 死亡 |
+| 方法 | 状态表征 | 评测口径 | 平均得分 | 峰值 / 备注 |
+| --- | --- | --- | --- | --- |
+| 遗传算法 + MLP | 局部 32 维观测 | compare / 30 局 | 26.3 | 峰值 99，偶发满分 |
+| NumPy DQN（40 维生产权重） | 局部 40 维 | compare / 30 局 | 13.2 | **同一权重在 menu 口径 19.1、train 口径 20.9** |
+| CNN-DQN 单步贪心 | 完整棋盘 6 通道 | menu / 5 局 | 13.4 | train 口径 14.2；训练平台约 16~18 |
+| CNN 多步空间规划（菜单「CNN 深度规划」） | 完整棋盘 + flood fill | menu / 5 局 | **52.2** | train 口径 49.2，峰值 59 |
+| 世界模型 Dreamer | 局部观测 + 隐空间想象 | menu / 每阶段 10 局 | 0.9~1.3 | 10 个阶段全部饿死，最高仅 3 分 |
+| 离线束搜索 | 环境克隆 + flood fill | train / 3 局复测 | **98.0** | 峰值 99；历史 5 局为 97.4 |
+| 哈密顿回路 | 全局结构化回路 | compare / 30 局 | **99.0** | 30/30 全部满分，0 死亡 |
 
 > 棋盘满分 = 格数 − 1（蛇初始占 1 格），10×10 满分即 99。
+
+> **口径说明（重要）**：项目历史上有三套互不等价的评测口径——
+> `menu`（`SnakeEnv.reset(seed)`、seed 0 起、食物只在内部格）、
+> `train`（同环境但 seed 5000 起，CNN / 束搜索另开动态饥饿期限 `deadline_growth=1.0`）、
+> `compare`（`compare.py` 的随机初始蛇头 + 全盘随机苹果）。
+> 同一套 DQN 权重在三套口径下分别是 **19.1 / 20.9 / 13.2**，所以上表每行都标了口径，**不要跨口径直接比大小**。
+> 用 `python benchmark.py` 可一次性把三套口径全部重跑，结果写入 `eval_report.json`（仅加载训练权重、纯贪心、不重新训练）；
+> 完整重测数据见 `eval_report.json` 与 `CHANGES.md`。
 
 ### 大棋盘：全局回路（`global_cycle`）泛化结果
 
@@ -74,7 +84,7 @@
 
 ### 3. 路径 AI（path）
 
-经典搜索 + 哈密顿回路模式，**零训练、确定性满分**。包含两档能力：BFS 最短路径控制器（带逃生检查，避免吃完食物后无路可走），以及构造性哈密顿回路控制器（沿回路循环即可吃满全图）。代码：`path_game.py`。
+经典搜索 + 哈密顿回路模式，**零训练、确定性满分**。包含两档能力：BFS 最短路径控制器（带逃生检查，避免吃完食物后无路可走），以及构造性哈密顿回路控制器。回路模式默认启用**拓扑捷径**（`use_shortcuts=True`）：回路只作为"尾→身→头 顺序不乱"的安全证书，允许跳到回路更靠前的格子抄近路，实测在同样 30/30 吃满、0 死亡的前提下把每苹果步数从 25.9 降到 14.8（省 43%），且 10/11/12/14/15 五种尺寸都成立，见 `topology_shortcuts_report.json` 与 `THREE_GOALS.md` 第 7 节。代码：`path_game.py`、`eval_topology_shortcuts.py`。
 
 ### 4. 最佳回放（pretrained）
 
@@ -82,15 +92,17 @@
 
 ### 5. DQN 强化学习（dqn）
 
-深度 Q 网络（纯 NumPy 实现）闭环试错模式。智能体在 `SnakeEnv` 中以 ε-贪婪探索，经验回放 + 目标网络 + Huber 损失 + Adam 优化，从奖励信号中自主学习状态→动作价值。环境产出 42 维局部状态，网络取前 40 维（与旧 checkpoint 逐位兼容）。代码：`dqn_agent.py`、`q_network.py`、`replay_buffer.py`、`rl_env.py`。
+深度 Q 网络（纯 NumPy 实现）闭环试错模式。智能体在 `SnakeEnv` 中以 ε-贪婪探索，经验回放 + 目标网络 + Huber 损失 + Adam 优化，从奖励信号中自主学习状态→动作价值。环境产出 42 维局部状态，网络取前 40 维（与旧 checkpoint 逐位兼容）。代码：`dqn_agent.py`、`q_network.py`、`replay_buffer.py`、`rl_env.py`。演示帧率 15fps、局间停顿 0.4s，便于看清每一步决策；同一套权重在 menu / train / compare 三种口径下分别是 **19.1 / 20.9 / 13.2** 分。
 
 ### 6. CNN 深度规划（cnn）
 
-完整可观测空间下的卷积网络模式。输入为 6 通道棋盘网格（蛇身、蛇头、食物、访问计数、气味等），NumPy 手写卷积 + 池化 + 全连接提取空间特征；决策时叠加 flood fill 连通空间奖励做实时安全前瞻。代码：`cnn_dqn_agent.py`、`cnn_safe_agent.py`、`conv.py`、`cnn_qnet.py`。
+完整可观测空间下的卷积网络模式。输入为 6 通道棋盘网格（蛇身、蛇头、食物、访问计数、气味等），NumPy 手写卷积 + 池化 + 全连接提取空间特征；决策时叠加 flood fill 连通空间奖励做实时安全前瞻。代码：`cnn_dqn_agent.py`、`cnn_safe_agent.py`、`conv.py`、`cnn_qnet.py`。菜单实际加载的是 `CNNMultiSpaceAgent`（多步空间规划），实测 **menu 52.2 / train 49.2** 分；若只用单步 CNN-DQN 贪心则仅 13~14 分。演示帧率 30fps。
 
 ### 7. 世界模型 Dreamer（world）
 
-模型基强化学习模式。先训练内部世界模型（编码器 + 隐空间动力学 + 解码器），智能体在"想象"的轨迹中用 λ-return 规划策略，再作用于真实环境。该路线在本项目中被局部可观测性（POMDP）证伪——2 万局仅出现 52 种不同局部观测，信息从根上不足以支撑决策；代码与分阶段存档完整保留，供学习失败案例。代码：`dreamer_agent.py`、`latent_world_model.py`、`build_world.py`、`train_policy.py`。
+模型基强化学习模式。先训练内部世界模型（编码器 + 隐空间动力学 + 解码器），智能体在"想象"的轨迹中用 λ-return 规划策略，再作用于真实环境。该路线被**有损的局部射线表征**证伪——2 万局仅出现 52 种不同局部观测，信息从观测端就已不足；代码与分阶段存档完整保留，供学习失败案例。代码：`dreamer_agent.py`、`latent_world_model.py`、`build_world.py`、`train_policy.py`。
+
+**界面（2026-11-21 优化）**：不再用「选阶段 → 从 10 个随机种子里再选一局」的两级浏览，改为**一页 10 张卡片**，直接显示每阶段的实测均分 / 最高分 / 0 苹果局数 / 饿死局数（数据来自 `benchmark.py` 生成的 `eval_report.json`）；点击卡片直接播放该阶段**得分最高的一局**，局末显示得分、步数与死因。重测显示 10 个阶段全部 0.9~1.3 分、最高仅 3 分、每阶段 10/10 局都因 60 步未进食而饿死，训练几乎没产生有效策略——所以界面把这条证伪结论直接写在标题上，不再让用户逐层点 100 次自己发现。
 
 ### 8. 离线束搜索（beam）
 
@@ -169,7 +181,14 @@ snake-main/
 ├── snake.gif                # 演示动图
 ├── typical_death_1/2.png    # 典型死亡案例归档图
 ├── DQN开发日志.md           # 完整开发日志（原理、踩坑、bug 修复）
-├── requirements.txt         # 依赖
+├── CHANGES.md               # 改动交接说明（给其它环境 / AI 接手者）
+├── SNAKE3D_PURSUIT.md       # 3D 追捕版接口、删除清单与实测（另一条独立实验线）
+├── snake3d/                 # MuJoCo 3D 追鼠环境 + PPO / 进化 / 世界模型 + Web 视图
+├── run_snake3d.py / run_snake3d_web.py  # 3D 桌面 / 网页入口
+├── selftest.py               # 一键自检：依赖 / 存档 / 回路 / 满分局
+├── benchmark.py              # 统一评测：三口径 × 全部训练权重
+├── eval_report.json          # benchmark.py 产出的评测数据（世界模型界面读取）
+├── requirements.txt         # 依赖（含版本约束）
 ├── .gitignore
 ├── 启动贪吃蛇.bat / 静默启动.vbs / 贪吃蛇.lnk   # Windows 快捷启动
 └── README.md
@@ -184,16 +203,28 @@ snake-main/
 **环境要求**：Python 3.10+（开发验证于 3.13）、pygame、NumPy。
 
 ```bash
-# 1. 安装依赖（仅 pygame + numpy；神经网络全部手写，不需要 torch）
-pip install -r requirements.txt
+# 1. 建议用虚拟环境隔离（Windows；Linux/macOS 把 .venv\Scripts\python.exe 换成 .venv/bin/python）
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# 2. 启动图形菜单
-python launcher.py
+# 2. 一键自检：验证依赖、模型存档、回路构造与一局满分对局（无需图形界面）
+.venv\Scripts\python.exe selftest.py
+
+# 3. 启动图形菜单
+.venv\Scripts\python.exe launcher.py
+
+# 可选：重测三套评测口径，生成 eval_report.json（约 40 秒；加 --beam 另需数分钟）
+.venv\Scripts\python.exe benchmark.py
 ```
 
-Windows 用户也可直接双击 `启动贪吃蛇.bat`，或通过 `静默启动.vbs` 无控制台窗口启动。
+也可以直接在系统 Python 里 `pip install -r requirements.txt` 后运行 `python launcher.py`。
 
-无显示环境下做自动化验证时，可设置 `SDL_VIDEODRIVER=dummy` 让 pygame 使用无头渲染。
+Windows 用户可双击 `启动贪吃蛇.bat`，或通过 `静默启动.vbs` 无控制台窗口启动：
+两个启动脚本会优先使用项目内的 `.venv`，没有则回退到 PATH 里的 `python`（静默启动用 `pythonw`），不再依赖任何写死的解释器路径。
+
+无显示环境下做自动化验证时，可设置 `SDL_VIDEODRIVER=dummy` 让 pygame 使用无头渲染；
+`selftest.py` 已自动启用该模式。所有训练 / 评估脚本都基于自身所在目录定位项目根目录，
+从任意工作目录调用均可，也不需要修改代码里的路径。
 
 ---
 
@@ -211,7 +242,13 @@ Windows 用户也可直接双击 `启动贪吃蛇.bat`，或通过 `静默启动
 | `python train_world_cnn.py` | 训练保分辨率 CNN 前向模型（W5） |
 | `python train_world_fixed.py` | 冻结世界模型后训练策略头 |
 | `python train_dyna.py` | Dyna 式"真实经验 + 规划想象"交替训练 |
-| `python compare.py` | 横向对比各方法多局成绩 |
+| `python compare.py` | 横向对比各方法多局成绩（历史 compare 口径） |
+| `python benchmark.py` | 三口径统一重测，生成 `eval_report.json` |
+| `python eval_three_goals.py` | 三目标评测（不死亡 / 吃苹果 / 路径效率） |
+| `python eval_topology_shortcuts.py` | 全局拓扑 + 抄近路的路径效率与多尺寸泛化评测 |
+| `python selftest.py` | 一键自检依赖、存档、回路与启动器 |
+| `python run_snake3d.py` / `python run_snake3d_web.py` | 3D 追捕桌面 / 网页演示（另一套依赖） |
+| `python -m snake3d.eval_pursuit --games 5` | 3D 纯追捕统一评测，主指标「首次捕获所用步数」 |
 
 ---
 
@@ -252,8 +289,30 @@ Windows 用户也可直接双击 `启动贪吃蛇.bat`，或通过 `静默启动
 ## 八、文档与演示视频
 
 - **`DQN开发日志.md`**：完整开发日志，包含每个迭代的原理、实验数据、9 个代码 bug 的发现与修复、17 项功能体检结果，是阅读本项目代码的首选配套文档。
+- **`CHANGES.md`**：2026-11-21 可移植性修复的改动交接说明，面向在其它机器 / 会话接手本项目的 AI 或助手——逐文件改动、环境版本、复现命令与实测结果、已知遗留问题。
+- **`WORLD_MODEL_RESEARCH.md`**：世界模型优化调研——逐一手页面核实的 12 篇论文与 10 个 GitHub 仓库（含勘误）、失败根因诊断、R0/R1/R2 分层优化路线与不推荐的做法。
+- **`THREE_GOALS.md`**：三目标（不死亡 / 吃苹果 / 最短路径、不用固定回路）的实现说明——动态障碍时间扩展 BFS、吃完前瞻验证、学到的三头世界模型定位、评测口径与可视化用法。
+- **`SNAKE3D_PURSUIT.md`**：独立的 MuJoCo 3D 追捕线——2026-11-22 精简版接口（26 维观测 / 2 维动作）、删除的区域与生理系统清单、参数调整理由、实测数据与旧 checkpoint 兼容性说明。
 - **`movie/`**：基于 Manim 的项目讲解视频工程（`movie/main.py`，背景音乐 `bgm.mp3`），如需渲染视频需额外安装 manim。
 - 项目上级目录另有 4 份研究文档：`贪吃蛇AI优化调研报告.md`、`贪吃蛇AI优化总结-提速与拔高.md`、`DQN贪吃蛇训练方案.md`、`世界模型梦境调研-Dreamer.md`。
+
+---
+
+## 九、独立的 3D 追捕实验线
+
+`snake3d/` 是 2026-11-22 新增的**另一套项目**，与上面所有 2D 代码、checkpoint、评测口径互不共享：MuJoCo 物理仿真 + Gymnasium + PyTorch/SB3 + Three.js，8 节蛇身、连续动作、静态障碍物、会逃跑/返巢的老鼠，另有 GLFW 桌面视图和 WebSocket 网页仪表盘。
+
+2026-11-22 晚已按需求精简为**纯追鼠版**：删除危险区 / 奖励区 / 休息区与 health / energy / fatigue，动作从 `[转向, 速度, 休息]` 收敛为 `[转向, 速度]`，只保留「控制身体、尽快追到并吃掉老鼠」；障碍物保留。详细接口与改动见 `SNAKE3D_PURSUIT.md`。
+
+```bash
+# 依赖单独列在 snake3d/requirements.txt 与 requirements-web.txt
+python run_snake3d.py            # 桌面 GLFW 演示
+python run_snake3d_web.py        # 网页：追鼠 + AI 自动演示 + 逐代仪表盘
+python -m snake3d.eval_pursuit --games 5 --genome artifacts/evolution_mouse_slim/best_genome.npz
+python -m snake3d.evolve --prey-type mouse --generations 20
+```
+
+注意：3D 线的分数 / 步数与 2D 的 99 分满分**不是同一任务**，不要放进上面那张对比表比大小；旧 3D checkpoint（34 维观测 / 3 动作）与精简版不兼容，需重新训练。`.codeartsdoer/plans/` 里的设计文档描述的是精简前的旧接口。
 
 ---
 

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Snake3D MuJoCo 追捕环境的实时三维网页视图与训练仪表盘">
+  <title>Snake3D · 三维追捕观察台</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">S3</span>
+        <div>
+          <h1>Snake3D <span>追捕观察台</span></h1>
+          <p>MuJoCo 实时快照 · 控制身体，尽快吃掉老鼠</p>
+        </div>
+      </div>
+      <div class="connection-pill">
+        <span class="connection-dot" aria-hidden="true"></span>
+        <span id="connection" role="status" aria-live="polite">正在连接</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="side-panel" aria-label="追捕状态、训练指标与操作">
+        <section class="panel-section session-section">
+          <div class="section-heading">
+            <span class="section-index">01</span>
+            <h2>当前会话</h2>
+          </div>
+          <p id="status" class="session-status" aria-live="polite">等待环境状态</p>
+          <div class="mode-switch" role="group" aria-label="控制模式">
+            <button id="ai-mode-button" class="mode-button" type="button" data-mode="ai" aria-pressed="false" disabled>
+              AI 自动演示
+            </button>
+            <button id="manual-mode-button" class="mode-button" type="button" data-mode="manual" aria-pressed="false" disabled>
+              人工控制
+            </button>
+          </div>
+          <div class="session-mode-line">
+            <span>当前模式</span>
+            <output id="control-mode">等待同步</output>
+          </div>
+          <p id="policy-status" class="policy-status" role="status">正在读取 AI 策略状态</p>
+          <p id="session-error" class="session-error" role="alert" hidden></p>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <span class="section-index">02</span>
+            <h2>追捕状态</h2>
+          </div>
+          <dl class="metrics">
+            <div class="metric metric-wide">
+              <dt>捕获猎物</dt>
+              <dd><output id="captures">--</output><span>次</span></dd>
+            </div>
+            <div class="metric">
+              <dt>猎物类型</dt>
+              <dd><output id="prey-type">--</output></dd>
+            </div>
+            <div class="metric">
+              <dt>猎物状态</dt>
+              <dd><output id="prey-status">--</output></dd>
+            </div>
+            <div class="metric">
+              <dt>距老鼠</dt>
+              <dd><output id="prey-distance">--</output><span>米</span></dd>
+            </div>
+            <div class="metric">
+              <dt>首次捕获</dt>
+              <dd><output id="first-capture-steps">--</output><span>步</span></dd>
+            </div>
+            <div class="metric">
+              <dt>平均捕获用时</dt>
+              <dd><output id="mean-capture-steps">--</output><span>步</span></dd>
+            </div>
+            <div class="metric">
+              <dt>碰撞次数</dt>
+              <dd><output id="collisions">--</output></dd>
+            </div>
+            <div class="metric metric-wide">
+              <dt>观察视角</dt>
+              <dd><output id="camera-mode">自由视角</output></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="panel-section dashboard-section" aria-labelledby="dashboard-title">
+          <div class="section-heading">
+            <span class="section-index">03</span>
+            <h2 id="dashboard-title">逐代训练仪表盘</h2>
+          </div>
+          <div class="dashboard-meta">
+            <span><output id="generation-count">0</output> 代</span>
+            <span>最新 <output id="latest-generation">--</output></span>
+          </div>
+          <dl class="dashboard-summary">
+            <div>
+              <dt>最优适应度</dt>
+              <dd><output id="best-fitness">--</output></dd>
+            </div>
+            <div>
+              <dt>平均适应度</dt>
+              <dd><output id="mean-fitness">--</output></dd>
+            </div>
+            <div>
+              <dt>评估成功率</dt>
+              <dd><output id="success-rate">--</output></dd>
+            </div>
+            <div>
+              <dt>平均捕获数</dt>
+              <dd><output id="mean-captures">--</output></dd>
+            </div>
+          </dl>
+          <div class="chart-frame">
+            <canvas id="evolution-chart" role="img" aria-label="逐代成功率、平均捕获数和最优适应度归一化曲线">
+              当前浏览器不支持 Canvas，无法绘制训练曲线。
+            </canvas>
+          </div>
+          <div class="chart-legend" aria-label="曲线图例">
+            <span><i class="legend-success" aria-hidden="true"></i>成功率</span>
+            <span><i class="legend-captures" aria-hidden="true"></i>平均捕获</span>
+            <span><i class="legend-fitness" aria-hidden="true"></i>最优适应度</span>
+          </div>
+          <p id="metrics-updated" class="metrics-updated">等待指标更新时间</p>
+          <p id="metrics-status" class="metrics-status" role="status" aria-live="polite">正在读取训练指标</p>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <span class="section-index">04</span>
+            <h2>会话操作</h2>
+          </div>
+          <div class="button-stack">
+            <button id="pause-button" class="control-button primary" type="button">
+              <span>暂停模拟</span><kbd>P</kbd>
+            </button>
+            <button id="camera-button" class="control-button" type="button">
+              <span>切换视角</span><kbd>Tab</kbd>
+            </button>
+            <button id="reset-button" class="control-button danger" type="button">
+              <span>复位环境</span><kbd>R</kbd>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-section help-section">
+          <div class="section-heading">
+            <span class="section-index">05</span>
+            <h2>操作指南</h2>
+          </div>
+          <div class="help-group">
+            <h3>蛇体控制（人工模式）</h3>
+            <p><span><kbd>←</kbd><kbd>→</kbd></span> 转向</p>
+            <p><span><kbd>↑</kbd><kbd>↓</kbd></span> 调节速度</p>
+            <p><kbd>Space</kbd> 停住（松开油门）</p>
+          </div>
+          <div class="help-group">
+            <h3>自由相机</h3>
+            <p>鼠标拖动环绕，滚轮缩放</p>
+            <p><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> 平面移动</p>
+            <p><span><kbd>Q</kbd><kbd>E</kbd></span> 下降 / 上升</p>
+          </div>
+        </section>
+      </aside>
+
+      <section id="scene-container" aria-label="Snake3D 三维场景">
+        <div class="scene-caption" aria-hidden="true">
+          <span>LIVE ENVIRONMENT</span>
+          <span>Z-UP / LOCAL SESSION</span>
+        </div>
+        <noscript>请启用 JavaScript 以查看三维环境。</noscript>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/static/app.js"></script>
+  <script type="module" src="/static/dashboard.js"></script>
+</body>
+</html>

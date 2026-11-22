@@ -1,0 +1,26 @@
+{
+  "genome": "artifacts\\evolution_mouse_slim\\best_genome.npz",
+  "stage": "stage0",
+  "prey_type": "mouse",
+  "seed": 3000,
+  "episodes": 5,
+  "max_episode_steps": 400,
+  "success_rate": 1.0,
+  "mean_captures": 1.0,
+  "mean_fitness": 18.07577665400505,
+  "mean_first_capture_steps": 222.6,
+  "captures": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "first_capture_steps": [
+    171,
+    298,
+    287,
+    250,
+    107
+  ]
+}

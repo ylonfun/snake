@@ -5,7 +5,7 @@
 """
 import os
 
-os.chdir(r"D:\Duobao-workpalce\NN-net-learn\snake-main")
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 os.environ["SDL_VIDEODRIVER"] = "dummy"
 import numpy as np
 

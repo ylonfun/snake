@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-11-21T22:20:19",
+  "python": "3.13.14",
+  "protocol": "menu: SnakeEnv.reset(seed) seed 0 起；Beam 用 deadline_growth=1.0",
+  "metrics": {
+    "steps_per_apple": "每个苹果平均走多少步，越小越接近最短路径",
+    "path_ratio_vs_bfs": "实际步数 / 该段起点静态 BFS 最短路，越接近 1 越好",
+    "death_games": "撞墙/撞身/饿死结束的局数"
+  },
+  "results": [
+    {
+      "label": "DynamicPath",
+      "games": 3,
+      "mean_score": 46.3,
+      "max_score": 47,
+      "avg_steps": 470,
+      "steps_per_apple": 9.3,
+      "path_ratio_vs_bfs": 1.64,
+      "apple_segments": 139,
+      "death_games": 3,
+      "causes": {
+        "self": 1,
+        "hunger": 2
+      },
+      "elapsed_sec": 2.7
+    },
+    {
+      "label": "DynamicPath+WM",
+      "games": 3,
+      "mean_score": 40.0,
+      "max_score": 48,
+      "avg_steps": 403,
+      "steps_per_apple": 8.6,
+      "path_ratio_vs_bfs": 1.31,
+      "apple_segments": 120,
+      "death_games": 3,
+      "causes": {
+        "self": 1,
+        "hunger": 2
+      },
+      "elapsed_sec": 2.8
+    },
+    {
+      "label": "Beam fw0",
+      "games": 3,
+      "mean_score": 98.3,
+      "max_score": 99,
+      "avg_steps": 1339,
+      "steps_per_apple": 13.6,
+      "path_ratio_vs_bfs": 1.93,
+      "apple_segments": 295,
+      "death_games": 1,
+      "causes": {
+        "wall": 1,
+        "full": 2
+      },
+      "elapsed_sec": 109.6
+    },
+    {
+      "label": "Beam fw2",
+      "games": 3,
+      "mean_score": 96.7,
+      "max_score": 97,
+      "avg_steps": 1325,
+      "steps_per_apple": 12.6,
+      "path_ratio_vs_bfs": 2.15,
+      "apple_segments": 290,
+      "death_games": 3,
+      "causes": {
+        "hunger": 2,
+        "self": 1
+      },
+      "elapsed_sec": 87.5
+    },
+    {
+      "label": "Hamilton(固定回路)",
+      "note": "用户明确否定的方案；compare 口径 30 局复现 99.0 分 / 1457 步 / 0 死亡",
+      "mean_score": 99.0,
+      "steps_per_apple": 14.7,
+      "death_games": 0
+    }
+  ]
+}

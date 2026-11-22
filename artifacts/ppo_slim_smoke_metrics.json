@@ -1,0 +1,8 @@
+{
+  "stage": "full",
+  "prey_type": "mouse",
+  "seed": 0,
+  "progress_shaping": 0.2,
+  "evaluations": [],
+  "stopped_early": false
+}

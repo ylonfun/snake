@@ -1,0 +1,273 @@
+# 改动交接说明（给其它环境 / AI 接手者）
+
+> **本文件用途**：记录 2026-11-21 的一次「可移植性修复」。读者可以是另一台机器、另一个会话、另一个 AI 助手，**不需要本次对话上下文**即可理解改了什么、为什么改、如何验证、哪些是遗留问题。
+> 项目根目录 = 本文件所在目录 `snake-main/`；上级 `NN-net-learn/` 内另有 4 份研究文档。
+> **本次改动全部未提交 git**（`git status` 应显示 13 个 `M` + 1 个 `??`）。
+
+---
+
+## 1. 一句话结论
+
+原项目已开源到 GitHub，但在本机之外几乎跑不起来：8 个训练/评估脚本把项目绝对路径写死，两个 Windows 启动脚本指向一个**已经不存在**的第三方沙箱 Python，且默认环境缺 `numpy` / `pygame`。本次把产品代码与启动脚本的路径全部改为基于 `__file__` 自定位，补了带版本约束的依赖清单、项目内虚拟环境和一键自检脚本。**算法、训练逻辑、模型存档、奖励规则一律未改。**
+
+## 2. 修复前的三个阻塞点
+
+| # | 问题 | 具体表现 |
+|---|---|---|
+| 1 | 8 个产品脚本写死路径 | `os.chdir(r"D:\Duobao-workpalce\NN-net-learn\snake-main")` / `root = r"..."`，换机器或换目录即失效 |
+| 2 | 启动脚本指向失效解释器 | `启动贪吃蛇.bat`、`静默启动.vbs` 里的 `C:\Users\yu320\AppData\Local\Doubao\...\python.exe` 已不存在，双击必然失败 |
+| 3 | 依赖缺失且无版本约束 | 本机默认 Python 无 `numpy`/`pygame`；Anaconda 有 numpy 2.1.3 但无 pygame；`requirements.txt` 原来只有两行裸包名 |
+
+这些脚本之所以要 `chdir`，是因为它们用相对路径读写 `*_ckpt/`、`genes/`、`logs/` 等目录；改成"chdir 到脚本自身所在目录"后，语义等价且从任意工作目录调用都成立。
+
+## 3. 当前运行环境（本机已建立）
+
+- 项目内 `.venv/`，Python **3.13.14**（已被 `.gitignore` 忽略，不进版本库）
+- `numpy 2.5.5`、`pygame 2.6.1`（SDL 2.28.4）；实测与项目里的手写 NumPy 网络无兼容问题
+- 所有 Python 命令用 `.venv\Scripts\python.exe`；Linux/macOS 对应 `.venv/bin/python`
+- 无图形界面时设 `SDL_VIDEODRIVER=dummy`（`selftest.py` 已自动设置）
+
+## 4. 逐文件改动清单
+
+### 4.1 路径自定位（8 个产品脚本）
+
+统一替换规则：
+
+```python
+# 旧
+os.chdir(r"D:\Duobao-workpalce\NN-net-learn\snake-main")
+root = r"D:\Duobao-workpalce\NN-net-learn\snake-main"
+
+# 新
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+root = os.path.dirname(os.path.abspath(__file__))
+```
+
+| 文件 | 旧写法 | 新写法 |
+|---|---|---|
+| `compare.py` | `os.chdir(绝对路径)` | `os.chdir(os.path.dirname(os.path.abspath(__file__)))` |
+| `build_world.py` | 同上 | 同上 |
+| `exp_adj.py` | 同上 | 同上 |
+| `exp_energy.py` | 同上 | 同上 |
+| `exp_survival.py` | 同上 | 同上 |
+| `train_policy.py` | 同上 | 同上 |
+| `train_world_cnn.py` | `root = 绝对路径` | `root = os.path.dirname(os.path.abspath(__file__))` |
+| `train_world_fixed.py` | `root = 绝对路径` | 同上 |
+
+后两个文件保留后续 `os.chdir(root); sys.path.insert(0, root)` 不变。
+
+### 4.2 Windows 启动脚本（2 个）
+
+`启动贪吃蛇.bat` 现在先 `cd /d %~dp0`，优先用 `.venv\Scripts\python.exe`，不存在则回退 PATH 里的 `python`，并在失败时打印安装提示：
+
+```bat
+set "PY=.venv\Scripts\python.exe"
+if not exist "%PY%" set "PY=python"
+"%PY%" launcher.py
+```
+
+`静默启动.vbs` 同样优先 `.venv\Scripts\pythonw.exe`，回退 `pythonw`；`ws.CurrentDirectory` 仍设为脚本所在目录。
+**注意**：在没有 `pythonw` 的系统上、且未建 `.venv` 时，静默启动会没有可见反应——这是已知的回退边界，不是新引入的 bug。
+
+### 4.3 依赖与忽略规则
+
+- `requirements.txt`：`numpy>=1.26.0,<3`、`pygame>=2.5.0,<3`，并注明「Python 3.10+、神经网络全为 NumPy 手写、实测 3.13.14 + numpy 2.5.5 + pygame 2.6.1」。
+- `.gitignore`：新增 `.venv/`、`venv/`。
+
+### 4.4 新增 `selftest.py`
+
+一键自检，只读、不写存档、自动无头，退出码 0/1。7 项检查：
+
+1. 依赖版本可导入
+2. 根目录全部 `.py` 编译通过
+3. `global_cycle` 在 10/11/12/14/15 五种尺寸构造合法回路
+4. 无头跑一局 `HamiltonSnake`，断言 99 分且 0 死亡
+5. `SnakeEnv` 的 local 42 / full 300 / grid 6ch 三种表征与 `clone_state`/`restore_state` 一致
+6. 5 个关键存档存在（`genes/record/genes`、`dqn_ckpt/final.npz`、`cnn_ckpt/best.npz`、`dreamer_ckpt/latest.npz`、`world_frozen.npz`）
+7. `launcher` 8 个菜单模式可导入且 `draw_menu` 能渲染（需先 `pg.init()`，否则报 `font not initialized`）
+
+### 4.5 `README.md`
+
+- 「四、快速开始」重写为：建 `.venv` → 装依赖 → 跑 `selftest.py` → 启动 `launcher.py`；说明启动脚本的回退逻辑与"从任意工作目录调用均可"。
+- 目录结构补上 `selftest.py`，`requirements.txt` 注释改为「含版本约束」。
+- 文档索引补上本文件 `CHANGES.md`。
+
+## 5. 复现与验证（本机实测输出）
+
+```bash
+# 在 snake-main/ 下
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe selftest.py
+```
+
+实测 `selftest.py`：**7/7 PASS，耗时约 1.0s**，含「5 种尺寸回路合法 100/120/144/196/224」「一局吃满 99 分 / 1576 步 / 0 死亡」「菜单渲染正常」。
+
+其它已执行验证：
+
+- `python -m compileall -q *.py` → 根目录 37 个 `.py` 全部编译通过。
+- 从**项目外**目录 `D:\Duobao-workpalce` 调用 `compare.py` → 成功；`chdir` 正确解析到 `snake-main`，证明路径改动生效。
+- `compare.py` 30 局横向对比 → `GA 26.3 / DQN 13.2 / Dreamer 0.7 / 哈密顿 99.0（30 局全满分、0 死亡、平均 1457 步）`，与 README 数值逐位一致。
+- 产品代码与启动脚本内硬编码路径残留：**0**。
+
+## 6. 项目现状速览（帮助接手者建立上下文）
+
+- 这不是普通贪吃蛇游戏，而是 36 个产品 `.py`（约 6300 行）+ 178 个 `_scratch` 实验脚本 + 1627 行 `DQN开发日志.md` 组成的 AI 实验平台；8 个菜单模式，所有神经网络用 NumPy 手写。
+- 技术路线与成绩：遗传算法 26.3 → NumPy DQN 13.2 → CNN-DQN ≈17 → Dreamer 世界模型 0.7 → 离线束搜索 97.4 → 哈密顿回路 99.0。**学习型路线全部未成功，最终靠纯图论的确定性回路通关**；项目真正的价值是完整保留了每一步的证伪过程与数据。
+- 关键入口：`launcher.py`（菜单）、`rl_env.py`（Gym 风格环境）、`path_game.py`（BFS + 哈密顿回路）、`cnn_beam_agent.py`（束搜索）、`compare.py`（评估）、`selftest.py`（自检）。
+- 完整背景见 `DQN开发日志.md`；`movie/` 是 Manim 讲解视频工程。
+
+## 7. 已知遗留问题（**不要误判为本次改动引入的 bug**）
+
+1. **`_scratch/` 里仍有 168 个历史实验脚本、169 处写死路径**。README 已声明 `_scratch`「不属于产品代码」，本次**有意保留历史原貌**；若接手者要清理，注意会产生 168 个文件的大 diff，且 `_scratch` 中部分脚本用 `root` 拼接 `_scratch/` 内的文件，替换时项目根应是 `__file__` 的**两级**父目录。
+2. **README「效果速览」对比表混用三套评测口径**：GA/DQN/Dreamer/哈密顿来自 `compare.py` 30 局（其中 GA 与哈密顿走独立框架、无饥饿期限，DQN/Dreamer 走 `SnakeEnv`、60 步饥饿死 + 气味与重复访问奖励）；CNN-DQN「16~18」与 beam「97.4」来自 `_scratch/compare_agents.py` 的 5 局、seed 5000–5004、动态期限；「平均得分」列里还混了「训练平台」这类非均分值。数据本身已复现，但不宜直接并列。
+3. `global_cycle` 支持 10/11/12/14/15，但 `launcher.run_path` 未传 `cycle`，**菜单只能玩 10×10**；大棋盘只在 `_scratch/verify_global_cycle.py` 等脚本里验证过。
+4. `cnn_dqn_agent` 的 `GRID_FLAT=600` 绑死 10×10（原作者已知的设计边界）；「离线束搜索」虽继承 CNN 智能体并加载 `best.npz`，决策时并不使用 Q 网络。
+5. 本次改动**未提交 git**，也未推送到 GitHub。
+
+## 8. 给接手 AI 的操作守则
+
+1. 动手前先跑 `.venv\Scripts\python.exe selftest.py`，确认基线 7/7；任何改动后重跑一次。
+2. 不要覆盖 `*_ckpt/`、`genes/`、`world_frozen.npz` 里的训练存档；多个 `train_*.py` 默认会把 checkpoint 写进这些目录，重训前先备份或指定临时目录。
+3. 无显示环境一律设 `SDL_VIDEODRIVER=dummy`；别在 CI 里调用 `launcher.main()`（菜单循环会等待事件）。
+4. 若要继续推进，建议优先级：**B 统一 benchmark 评测口径**（同一 `SnakeEnv`、同一批 seed、同一规则、自动生成对比表）→ 清理 `_scratch` → 用完整棋盘表征重训学习型路线 → 整理成展示材料。
+5. 修改训练/评估脚本时，保持"基于 `__file__` 定位项目根"的约定，不要再引入绝对路径。
+
+---
+
+## 9. 追加改动（同日第二次）：三口径重测 + 世界模型界面优化
+
+### 9.1 起因
+
+用户反馈：世界模型模式「阶段 × 种子 × 轮」两级界面太繁琐且全是早死局；CNN 模式三轮约 50 多分；DQN 演示速度过快，且分数应是 20 多而不是文档里的 13.2，怀疑数据有误。
+
+### 9.2 重测结论（`benchmark.py`，仅加载训练权重、纯贪心、不重新训练）
+
+三套口径定义：
+
+- `menu`：`SnakeEnv.reset(seed)`，seed 0 起，食物只在内部格，固定 60 步饥饿期限
+- `train`：同环境但 seed 5000 起；CNN / 束搜索另开 `deadline_growth=1.0`
+- `compare`：`compare.py` 历史口径，随机初始蛇头 + 全盘随机苹果，seed 0 起
+
+| 口径 | DQN 40 维生产权重 | DQN 旧 32 维 | DQN 300 维全图 |
+|---|---|---|---|
+| menu | **19.1** | 15.9 | 1.4 |
+| train | **20.9** | 18.0 | 1.6 |
+| compare | **13.2** | 17.3 | 1.5 |
+
+→ 用户看到的「20 多分」= train 口径 20.9；原文档 13.2 = compare 口径。**数字没错，是口径混用**，README 表格已改为逐行标注口径。
+
+- CNN：单步 Q 贪心 13.4(menu) / 14.2(train)；`CNNMultiSpaceAgent` 多步空间规划 **52.2(menu) / 49.2(train)**。用户「50 多分」对应菜单实际加载的模式；README 原表的「CNN-DQN 16~18」是训练平台值，已修正并拆成两行。
+- Dreamer：10 个阶段全部 **0.9~1.3 分、最高 2~3 分、每阶段 10/10 局死于 `hunger`**（60 步未进食饿死），阶段间几乎无差别，最佳局也几乎全是 seed=2 得 2 分 → 原「10 阶段 × 10 种子 = 100 次点击」的两级浏览没有信息量。
+- Beam：3 局复测 **98.0 / 峰值 99**（历史 5 局 97.4），与历史结论一致。
+
+### 9.3 代码改动
+
+- 新增 `benchmark.py`：三口径统一评测，输出 `eval_report.json`（含每阶段 `best_seed`、0 苹果局数、死因分布）；`--beam` 可补测慢速束搜索，`--games` 等参数可调局数。
+- `launcher.py`
+  - 世界模型 `_choose` 由两级（选阶段 → 从 10 个随机种子再选一局）改为**单层 10 张卡片**，每张显示该阶段均分 / 最高分 / 0 苹果局数 / 饿死局数；点击直接播放 `best_seed` 代表局；新增「随机一局」「返回菜单」按钮；无报告时降级为随机 seed 并提示运行 `benchmark.py`。
+  - `_end_wait` 增加结算行（得分 / 步数 / 中文死因），`_play_world_game` 标题区分「最佳局 / 随机局」。
+  - 删除 `_random_seeds`、`N_GAMES` 等旧两级浏览遗留；新增 `import json` 与 `_load_stage_stats()`。
+  - `_play_env_loop` 默认帧率 **120 → 15**、局间停顿 400ms（DQN 演示不再一闪而过）；`run_cnn` 显式 30fps；`run_beam` 保持不限帧。
+- `selftest.py`：启动器检查增加世界模型总览渲染（无头 post QUIT 事件验证）。
+- `README.md`：对比表新增「评测口径」列、修正数值与说明；模式 5/6/7 描述更新；快速开始、训练脚本表、目录结构补 `benchmark.py` / `eval_report.json`。
+- 新增 `eval_report.json`：评测数据，随仓库提交，世界模型界面直接读取。
+
+### 9.4 验证
+
+- `selftest.py` **7/7 PASS**，含「阶段数据 10 条」与世界模型总览渲染。
+- 无头模拟点击第一张卡片 → `('play', 0, 2)`；播放阶段 9 最佳局 → 「得分 3 · 134 步 · 未进食饿死」。
+- `benchmark.py --beam` 完整跑通，耗时 150.2s；`launcher.py` / `benchmark.py` / `selftest.py` 语法检查通过。
+- `launcher.py` 无 `_random_seeds` / `N_GAMES` / `level == "game"` 残留。
+
+### 9.5 仍未做
+
+- **没有改任何训练权重、奖励规则或算法**：Dreamer 依旧是失败路线，界面只是把失败结论呈现清楚，不是把成绩做上去。
+- `_scratch/` 里 168 个历史实验脚本的硬编码路径仍未清理。
+- 所有改动仍未提交 git。
+
+---
+
+## 10. 追加交付：世界模型调研文档（纯文档，无代码改动）
+
+- 应用户要求「翻真实论文 + 看 GitHub 上能用的世界模型思路」，新增 `WORLD_MODEL_RESEARCH.md`。
+- 核实方式：逐页打开 arXiv 摘要页 / Nature 文章页 / GitHub 仓库 README，不采信二手整理。共核实 **12 篇论文**（World Models、PlaNet、Dreamer v1/V2/V3、IRIS、V-JEPA、MBPO、MOPO、MuZero、EfficientZero、TD-MPC2）与 **10 个仓库**（danijar/dreamerv3、danijar/dreamerv2、google-research/planet、eloialonso/iris、nicklashansen/tdmpc2、YeWR/EfficientZero、google-deepmind/mctx、JannerM/mbpo、tianheyu927/mopo、facebookresearch/jepa）。
+- 勘误三处：MOPO 正确编号 `arXiv:2005.13239`（`2006.13241` 实为 *The Bike Sharing Problem*）；IRIS 正确编号 `arXiv:2209.00588`、ICLR 2023、仓库 `eloialonso/iris`；DreamerV3 预印本与 Nature 2025 期刊版标题不同（Nature 640:647–653, DOI 10.1038/s41586-025-08744-2）；另注明 `danijar/dreamerv3` 是 reimplementation 而非 Google 官方实现。
+- 核心建议：目标是分数就别修世界模型（解析规划已 99 分）；目标是练方法则按 **R0 诊断基准 → R1 换 grid 表征 + short rollout + 分类式奖励头 + 联合训练 → R2 decoder-free / RSSM 架构** 推进。全部 R1 改动可在现有纯 NumPy 框架内完成，不建议引入 JAX/PyTorch 依赖。
+- README「八、文档与演示视频」已加入该文档索引。**本轮无代码改动**。
+
+---
+
+## 11. 追加交付：三目标动态最短路（新增代码，未提交 git）
+
+- 用户澄清目标：身体是**随时间移动的障碍**，要在动态障碍上求最短路，吃完后为下一个苹果留出空间；**明确否定固定回路**（哈密顿式"能抄近路还绕固定路"）。三目标按词典序：安全可行性 → 吃到苹果 → 在可行集合内取最短。
+- 新增 `triple_world_model.py` + `train_triple_world.py`：完整 grid → latent 动力学 → 三个后果头（吃苹果 / 碰撞死亡 / 离苹果距离）。40k transitions、类别平衡采样、头梯度按比例回传编码器；留出集 eat 准确率 0.847 / 召回 0.695，death 召回 0.660 / 误报 0.018，dist MAE 0.068。初训（无平衡采样）death 召回为 0，已修。
+- 新增 `dynamic_path_agent.py`：时间扩展 BFS（每个节点携带想象中的身体副本 `B_t`，逐步更新动态障碍）+ 吃完验证（尾巴可达 / 连通空间 / 追尾 N 步生存模拟）+ 饥饿紧迫度自适应 + 无预设回路。修复三个 bug：BFS 队列 4^depth 爆炸、吃到苹果时身体重复包含食物格、180° 反向被环境钳制导致规划不一致。
+- 新增 `mp_planner_agent.py`：早期"纯 learned latent MPC"探索，**未纳入最终方案**（安全判据不交给网络），保留供对照。
+- 新增 `eval_three_goals.py`（均分 / 每苹果步数 / 路径比 / 死因，输出 `three_goals_report.json`）、`play_three_goals.py`（pygame 可视化）、`THREE_GOALS.md`（完整说明）。
+- 训练产物 `triple_ckpt/final.npz`。README 文档索引补充 THREE_GOALS.md。
+- 新增 `hybrid_agent.py`（`ShortestBiasedBeamAgent`）：用动态最短路首动作给束搜索加可调 `bias`，作为三目标折中旋钮；`eval_three_goals.py --hybrid` 评测。
+- **三目标评测结论**（menu 口径 3 局，报告 `three_goals_report.json` / `hybrid_report.json` / `hybrid_bias03_report.json`）：DynamicPath 46.3 分 / 9.3 步每苹果 / 路径比 1.64；+学到的世界模型 40.0 分 / 8.6 步 / 路径比 1.31（路径更短但掉分）；Beam fw0 98.3 分 / 13.6 步 / 1 局死亡；Beam fw2 96.7 分；Hybrid bias1 86.3 分 / 12.7 步 / 路径比 1.43；**Hybrid bias0.3 96.3 分 / 12.1 步 / 路径比 1.77 为推荐折中**；Hamilton 固定回路 99 分但 14.7 步每苹果（对照，口径不同）。三目标形成帕累托前沿，未同时拉满，瓶颈是长身体全局空间管理与 60 步饥饿上限。
+- `selftest.py` 仍 7/7 PASS；`play_three_goals.py` 两种方案无头渲染冒烟通过；新增 7 个 .py 全部 py_compile 通过。
+
+---
+
+## 12. 追加：全局拓扑 + 抄近路评测（用户追问）
+
+- 用户追问：能否用全局拓扑保证"填满整个格子之前不死"，同时抄近路提升路径效率，并明确不接受纯哈密顿绕圈。
+- **结论：能，且 `path_game.HamiltonSnake` 早已实现，只是文档没讲清**。回路不是行走轨道而是安全不变量：只允许索引单调前进 ⇒ 尾→身→头 顺序不乱 ⇒ 数学上保证不死；`_search`（索引子图 BFS）与 `_choose_single`（单步跳跃）在约束内跳到更靠前的回路格抄近路；`cutoff=0.55` 之后停用捷径求稳。
+- 新增 `eval_topology_shortcuts.py` + `topology_shortcuts_report.json`：10×10 30 局，纯回路 25.9 步/苹果 → 捷径 14.8（省 43%），两者都 99 分、0 死亡；捷径步仅占 11.8%。cutoff 扫描 0.30/0.45/0.55/0.65/0.75/1.00，0.55 最优，1.00 退化到 23.4。多尺寸 10/11/12/14/15 缩短 40~47%，全 0 死亡、全部吃满。
+- 洞察：真正的权衡是**「不死的可证明性」↔「路径自由度」**，不是"最短路 vs 不死"；捷径轨迹仍以回路为骨架（约 88% 步），DynamicPath 更短（9.3 步/苹果）但没有全局证书，46 分就困死。
+- `THREE_GOALS.md` 新增第 7 节（原理、实测表、洞察、边界、复现命令）；README「模式 3」描述补充拓扑捷径与实测数据，训练脚本表加入评测入口。
+- 已知边界：菜单 `run_path` 未接 `global_cycle`（仅 10×10），渲染尺寸绑死 10×10；10×10 理论下界约 6.6 步/苹果，当前 14.8 仍有约 2 倍空间。
+- 全部改动未提交 git。
+
+---
+
+## 13. 追加：3D 项目精简为纯追鼠（2026-11-22，跨日新会话）
+
+> 完整交接见 **`SNAKE3D_PURSUIT.md`**（接口、参数调整表、实测数据、兼容性、补回指引）。
+
+- 用户要求：删掉 11-22 新增的 `snake3d/` 里「危险区 / 奖励区 / 休息区」与「健康 / 能量 / 疲劳」这六个没用的子系统，以后可以再补；当前只聚焦「控制身体 + 尽快追到老鼠 + 吃掉老鼠」。
+- **改动 19 个文件 + 新增 2 个文件**：三个区域（场景 geom / 判定 / 奖励 / one-hot 观测 / 前端圆环与 HUD）、生理三指标（状态 / 衰减 / 死亡终止 / 观测 / 世界模型 physiology 头）、以及绑定的第三维 `rest` 动作全部移除；动作收敛为 `[turn, speed]`，观测 `2*n_segments+10`（默认 26 维），`terminated` 恒 False。静态障碍物、老鼠状态机与巢穴、双相机、PPO / 进化 / 世界模型三条学习线、Web 仪表盘均保留，`prey_type` 默认改 `mouse`。
+- **修了两个会让目标不可达的真问题**（不是纯删功能）：MuJoCo 速度伺服后蛇实际跑不过老鼠，`max_speed 1.2→1.8`、`capture_distance 0.38→0.45`、`mouse_alert_distance 4.0→3.0`、`progress_shaping 0→0.2`；旧「碰撞」统计把蛇自身各节接触也算进去（stage0 无障碍却记 45 次），改为只统计蛇身 ↔ 墙/障碍。逐项理由与回退位置见 SNAKE3D_PURSUIT.md 第 4 节。
+- **新增主指标「首次捕获所用步数」**：`env.info.capture_steps` / `mean_capture_steps` / `distance_to_prey` / `collisions`；`eval_pursuit.py` 统一评测 oracle / 内置本能 / 随机 / 进化基因；`evolve.py`、`evaluate_genome.py`、`train_ppo.py` 的评估指标同步加上它。
+- **实测**（`full` 带障碍、400 步、5 局）：oracle 成功率 0.80 / 首次 232.4 步；内置本能 1.00 / 206.4；随机 0.00；**6 代进化基因 1.00 / 193.6 步**（`artifacts/pursuit_report.json`）。`stage0` 无障碍另一口径成功率 1.00 / 222.6 步。PPO 400 步与世界模型 300 样本短训练均跑通；前端 4 个 ES module 语法检查通过；Web 快照已无 `zones` 字段。
+- **兼容性**：旧基因（34 维观测 / 3 动作）与旧 PPO、世界模型权重全部不兼容，`load_genome` 明确报错并提示重训；`webapp.create_app()` 会自动回退到解析构造的「内置追食本能」策略，网页演示不会白屏。新产物在 `artifacts/evolution_mouse_slim/`、`artifacts/pursuit_report.json`、`artifacts/pursuit_genome_eval.json`、`artifacts/world_model_slim.pt`、`artifacts/ppo_slim_smoke.zip`。
+- **历史文档提醒**：`.codeartsdoer/plans/*/design.md` 描述旧接口（含区域与生理系统），已失效；`snake3d/3D化提示词.md` 顶部加了版本提示。
+- `.venv` 与 `.workbuddy` 未动；改动前的 `snake3d/` 完整备份在系统临时目录 `snake3d_backup_20261122_2005`；全部改动未提交 git。
+
+---
+
+## 14. 追加调研（2026-11-22，纯文档，无代码改动）
+
+- 用户问 Google DeepMind 的「梦境训练」（DreamerV3）从零挖到 Minecraft 钻石，对本项目有何帮助。
+- `WORLD_MODEL_RESEARCH.md` 新增第 9 节：一手核实论文（arXiv:2301.04104 / Nature 640:647–653 (2025)）、作者项目页「30M 环境步 / 17 天游戏时间」、官方 `configs.yaml`（`imag_length: 15`、`train_ratio: 32`、symexp two-hot 255 bins、free bits 1 nat）、ar5iv 全文（向量输入用 MLP 编解码器）。
+- 结论：**当教科书，不当发动机**。世界模型的价值是「用便宜想象替代昂贵交互 + 给稀疏奖励补稠密信号」，而本项目 3D 追鼠是 26 维完整状态、奖励已稠密、环境实测 1898 步/秒（跑完 30M 步约 4.4 小时）、MuJoCo 本身即精确模拟器 —— 学近似模型是负收益。
+- 可借四点：只想象 15 步且从真实状态分支、三网络并发训练、symlog/two-hot 奖励头、离散 categorical z + KL free bits；分别对应日志里已证伪的长想象漂移、两阶段冻结模型利用、奖励头向均值收缩、自回归 z 漂移。不借：CNN 编解码器、30M 步规模、把 JAX 仓库当依赖。
+- 若要实验，唯一适配的是 3D 追鼠线（2D 已封顶）；最小方案与验收顺序写在第 9.4 节，基线为 `artifacts/pursuit_report.json` 的 193.6 / 206.4 / 232.4 步。
+
+---
+
+## 15. 追加：本机能力边界实测与方案降级（2026-11-22，纯文档 + 1 个训练产物）
+
+- 用户提醒「注意笔记本配置，方案要贴合，不要超纲跑不起来」。实测而非估算：
+  - CPU i7-14650HX（16 核 / 24 线程）；内存 16.94 GB，**当前可用仅约 4.0 GB（占用 76%）**；磁盘 D 剩 468 GB；
+  - GPU RTX 4060 Laptop **8 GB**（`nvidia-smi` 8188 MiB，驱动 616.92），**但 `.venv` 的 torch 是 `2.15.0+cpu`，`cuda.is_available() == False`，GPU 用不上**；
+  - Python 3.13.14，numpy 2.5.5 / mujoco 4.0.1 / gymnasium 1.4.0 / SB3 2.9.2 / fastapi 0.165.0 / pygame 2.6.1 已装齐。
+- 实测吞吐（纯 CPU 单进程）：MuJoCo 环境 **1898 步/秒**；`eval_pursuit` 3 策略×5 局×400 步 3 s；世界模型 3k/5 轮 6.2 s、20k/10 轮 19.1 s；PPO 3k 步 8.6 s、10k 步 17.7 s；进化 6 代/24 种群/4 workers 25 s。全部跑完、无 OOM。内存峰值采样未得到可信数值，**未编造**，改以「可用约 4 GB」作保守约束。
+- **方案降级（重要）**：撤回上一轮「RSSM + 在线 actor/critic 想象循环」建议（CPU-only + 4 GB 可用内存下属超纲）；只保留 `reward_head` 换 two-hot 这一项；主推不学世界模型、直接用真实环境进化 / 短程 MPC 提升首次捕获步数。别碰清单：30M 步、replay 5e6、16 并行环境、200M 参数、IRIS/MCTS、为用 4060 去装 CUDA 版 torch。
+- `SNAKE3D_PURSUIT.md` 新增第 9 节（硬件清单 / 吞吐 / 能跑-能跑但减量-别碰 三级预算表 / 降级对照）；`WORLD_MODEL_RESEARCH.md` 第 9.4 节加醒目降级注记；`CHANGES.md` 本节记录。
+- 新增一个实测产物 `artifacts/world_model_laptop.pt`（20k 样本 / 10 轮 / batch 128，19.1 s，validation_loss 0.1248），证明笔记本级训练可完整跑完。**本轮无代码改动**，全部未提交 git。
+
+---
+
+## 16. 追加：通盘盘点与下一步决策（2026-11-22 21:00，纯文档）
+
+- 用户要求「整体文件都看一下，按目的 + 电脑配置 + 现阶段推测下一步」。全库只读盘点 + 两项新实测，结论写入 **`SNAKE3D_PURSUIT.md` 第 10 节**（决策、证据、具体落点、换方向时机、工程债）。
+- **新实测①（碰撞来源拆解）**：`full` 场地 5 局 400 步，静态障碍占碰撞约 **78%**（`obstacle_1` 120 次 / `_0` 41 / `_2` 24，四墙合计 94）；`stage0` 无障碍首次捕获 164.2 步 / 1.6 捕获 / 36.6 碰撞，`full` 为 193.6 步 / 1.2 / 47.6 —— 障碍让捕获慢约 18%。
+- **新实测②（信息价值验证，未落盘）**：26 维观测无任何墙距/障碍方位；临时 10 行避障规则使首次捕获 **193.6 → 156.4 步（-19%）**、碰撞 47.6 → 38.6，改善集中在原本最差的两局（274→193、300→195）。
+- **推荐顺序**：0 先 `git commit` 稳定快照（43+ 项改动全未提交，且第 1 步会让旧 checkpoint 失效）→ 1 `env._get_observation()` 末尾追加 6~8 维几何净空、`observation_dim` 26→32、重训进化 20 代（约 1.5 分钟）、用 `eval_pursuit` 验收「首次 <160 步 / 碰撞 <35 / 成功率不降」→ 2 仅当仍贴墙才把碰撞写进奖励 → 3 工程债收尾。
+- 明确不做：世界模型 RSSM / 在线想象、two-hot 奖励头、2D 继续加算法、补回区域与生理、手势温湿度、CUDA 版 torch。
+- 盘点附带发现：README/CHANGES 的「36/37 个 .py」已过时（实为 48）；`successful_replay.npz` / `ppo*.zip` / `world_model*.pt` 只写不读；`termination_head` 目标恒 0；6 份 `.codeartsdoer/plans/*/task.md` 无状态字段。
+- **本轮无代码改动、无新训练产物**，全部改动仍未提交 git。

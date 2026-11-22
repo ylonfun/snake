@@ -8,7 +8,7 @@ import os
 import sys
 import time
 
-root = r"D:\Duobao-workpalce\NN-net-learn\snake-main"
+root = os.path.dirname(os.path.abspath(__file__))
 os.chdir(root); sys.path.insert(0, root)
 import numpy as np
 

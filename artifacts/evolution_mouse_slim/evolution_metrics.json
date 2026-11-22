@@ -1,0 +1,55 @@
+{
+  "stage": "stage0",
+  "prey_type": "mouse",
+  "seed": 0,
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": 37.90883853435516,
+      "mean_fitness": 4.24055639013648,
+      "eval_success_rate": 1.0,
+      "eval_mean_captures": 1.0,
+      "eval_mean_first_capture_steps": 177.66666666666666
+    },
+    {
+      "generation": 1,
+      "best_fitness": 37.93172741770744,
+      "mean_fitness": 10.429710892140866,
+      "eval_success_rate": 1.0,
+      "eval_mean_captures": 1.0,
+      "eval_mean_first_capture_steps": 188.0
+    },
+    {
+      "generation": 2,
+      "best_fitness": 28.029401621818543,
+      "mean_fitness": 10.92923118983706,
+      "eval_success_rate": 0.6666666666666666,
+      "eval_mean_captures": 0.6666666666666666,
+      "eval_mean_first_capture_steps": 311.6666666666667
+    },
+    {
+      "generation": 3,
+      "best_fitness": 27.999772778749467,
+      "mean_fitness": 11.314597802956898,
+      "eval_success_rate": 1.0,
+      "eval_mean_captures": 1.3333333333333333,
+      "eval_mean_first_capture_steps": 235.0
+    },
+    {
+      "generation": 4,
+      "best_fitness": 28.10531695008278,
+      "mean_fitness": 9.689431885232528,
+      "eval_success_rate": 1.0,
+      "eval_mean_captures": 1.0,
+      "eval_mean_first_capture_steps": 262.0
+    },
+    {
+      "generation": 5,
+      "best_fitness": 28.106239204406737,
+      "mean_fitness": 13.051849284122389,
+      "eval_success_rate": 0.6666666666666666,
+      "eval_mean_captures": 0.6666666666666666,
+      "eval_mean_first_capture_steps": 229.33333333333334
+    }
+  ]
+}

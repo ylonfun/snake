@@ -1,0 +1,21 @@
+{
+  "stage": "stage0",
+  "seed": 0,
+  "evaluations": [
+    {
+      "timesteps": 2048,
+      "success_rate": 0.0,
+      "mean_captures": 0.0,
+      "mean_episode_length": 2000.0,
+      "mean_reward": -20.000000000000327
+    },
+    {
+      "timesteps": 4096,
+      "success_rate": 0.0,
+      "mean_captures": 0.0,
+      "mean_episode_length": 2000.0,
+      "mean_reward": -20.000000000000327
+    }
+  ],
+  "stopped_early": false
+}

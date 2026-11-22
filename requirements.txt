@@ -1,2 +1,5 @@
-pygame
-numpy
+# Python 3.10+（开发验证于 3.13）
+# 所有神经网络均为 NumPy 手写，不需要 torch / tensorflow
+# 实测通过：Python 3.13.14 + numpy 2.5.5 + pygame 2.6.1
+numpy>=1.26.0,<3
+pygame>=2.5.0,<3

@@ -1,0 +1,200 @@
+{
+  "generated_at": "2026-11-21T22:41:31",
+  "python": "3.13.14",
+  "definition": {
+    "safety": "沿回路索引单调前进 => 尾-身-头顺序不乱 => 数学上保证不死",
+    "shortcut": "跳到回路更靠前的格子；只要求回路弧内不含身体",
+    "cutoff": "身体占比达到该值后停用捷径、纯走回路求稳",
+    "shortcut_ratio": "实际动作不是回路下一格的步数占比"
+  },
+  "food_rule": "苹果只在回路覆盖的格子生成；去角回路的 excluded 格不放",
+  "scan_10x10": [
+    {
+      "label": "纯回路(逐格绕)",
+      "games": 30,
+      "mean_score": 99.0,
+      "mean_steps": 2563,
+      "steps_per_apple": 25.9,
+      "death_games": 0,
+      "shortcut_ratio": 0.0
+    },
+    {
+      "label": "拓扑捷径 cutoff=0.30",
+      "games": 30,
+      "mean_score": 99.0,
+      "mean_steps": 1688,
+      "steps_per_apple": 17.1,
+      "death_games": 0,
+      "shortcut_ratio": 0.052
+    },
+    {
+      "label": "拓扑捷径 cutoff=0.45",
+      "games": 30,
+      "mean_score": 99.0,
+      "mean_steps": 1485,
+      "steps_per_apple": 15.0,
+      "death_games": 0,
+      "shortcut_ratio": 0.095
+    },
+    {
+      "label": "拓扑捷径 cutoff=0.55",
+      "games": 30,
+      "mean_score": 99.0,
+      "mean_steps": 1467,
+      "steps_per_apple": 14.8,
+      "death_games": 0,
+      "shortcut_ratio": 0.118
+    },
+    {
+      "label": "拓扑捷径 cutoff=0.65",
+      "games": 30,
+      "mean_score": 99.0,
+      "mean_steps": 1544,
+      "steps_per_apple": 15.6,
+      "death_games": 0,
+      "shortcut_ratio": 0.132
+    },
+    {
+      "label": "拓扑捷径 cutoff=0.75",
+      "games": 30,
+      "mean_score": 99.0,
+      "mean_steps": 1712,
+      "steps_per_apple": 17.3,
+      "death_games": 0,
+      "shortcut_ratio": 0.134
+    },
+    {
+      "label": "拓扑捷径 cutoff=1.00",
+      "games": 30,
+      "mean_score": 99.0,
+      "mean_steps": 2316,
+      "steps_per_apple": 23.4,
+      "death_games": 0,
+      "shortcut_ratio": 0.113
+    }
+  ],
+  "sizes": [
+    {
+      "label": "10x10 纯回路",
+      "games": 3,
+      "mean_score": 99.0,
+      "mean_steps": 2427,
+      "steps_per_apple": 24.5,
+      "death_games": 0,
+      "shortcut_ratio": 0.0,
+      "excluded": null,
+      "cycle_len": 100
+    },
+    {
+      "label": "10x10 拓扑捷径",
+      "games": 3,
+      "mean_score": 99.0,
+      "mean_steps": 1466,
+      "steps_per_apple": 14.8,
+      "death_games": 0,
+      "shortcut_ratio": 0.115,
+      "excluded": null,
+      "cycle_len": 100
+    },
+    {
+      "label": "11x11 纯回路",
+      "games": 3,
+      "mean_score": 119.0,
+      "mean_steps": 3772,
+      "steps_per_apple": 31.7,
+      "death_games": 0,
+      "shortcut_ratio": 0.0,
+      "excluded": [
+        0,
+        0
+      ],
+      "cycle_len": 120
+    },
+    {
+      "label": "11x11 拓扑捷径",
+      "games": 3,
+      "mean_score": 119.0,
+      "mean_steps": 2018,
+      "steps_per_apple": 17.0,
+      "death_games": 0,
+      "shortcut_ratio": 0.146,
+      "excluded": [
+        0,
+        0
+      ],
+      "cycle_len": 120
+    },
+    {
+      "label": "12x12 纯回路",
+      "games": 3,
+      "mean_score": 143.0,
+      "mean_steps": 5218,
+      "steps_per_apple": 36.5,
+      "death_games": 0,
+      "shortcut_ratio": 0.0,
+      "excluded": null,
+      "cycle_len": 144
+    },
+    {
+      "label": "12x12 拓扑捷径",
+      "games": 3,
+      "mean_score": 143.0,
+      "mean_steps": 2842,
+      "steps_per_apple": 19.9,
+      "death_games": 0,
+      "shortcut_ratio": 0.107,
+      "excluded": null,
+      "cycle_len": 144
+    },
+    {
+      "label": "14x14 纯回路",
+      "games": 3,
+      "mean_score": 195.0,
+      "mean_steps": 9981,
+      "steps_per_apple": 51.2,
+      "death_games": 0,
+      "shortcut_ratio": 0.0,
+      "excluded": null,
+      "cycle_len": 196
+    },
+    {
+      "label": "14x14 拓扑捷径",
+      "games": 3,
+      "mean_score": 195.0,
+      "mean_steps": 5284,
+      "steps_per_apple": 27.1,
+      "death_games": 0,
+      "shortcut_ratio": 0.107,
+      "excluded": null,
+      "cycle_len": 196
+    },
+    {
+      "label": "15x15 纯回路",
+      "games": 3,
+      "mean_score": 223.0,
+      "mean_steps": 12693,
+      "steps_per_apple": 56.9,
+      "death_games": 0,
+      "shortcut_ratio": 0.0,
+      "excluded": [
+        0,
+        0
+      ],
+      "cycle_len": 224
+    },
+    {
+      "label": "15x15 拓扑捷径",
+      "games": 3,
+      "mean_score": 223.0,
+      "mean_steps": 6683,
+      "steps_per_apple": 30.0,
+      "death_games": 0,
+      "shortcut_ratio": 0.127,
+      "excluded": [
+        0,
+        0
+      ],
+      "cycle_len": 224
+    }
+  ]
+}

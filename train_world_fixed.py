@@ -4,7 +4,7 @@
 上千 epoch，故先收集固定数据集（含足够吃苹果/死亡样本），再多轮训练并周期评估。
 """
 import os, sys, time
-root = r"D:\Duobao-workpalce\NN-net-learn\snake-main"
+root = os.path.dirname(os.path.abspath(__file__))
 os.chdir(root); sys.path.insert(0, root)
 import numpy as np
 from rl_env import SnakeEnv

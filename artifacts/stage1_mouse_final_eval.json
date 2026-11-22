@@ -1,0 +1,33 @@
+{
+  "genome": "artifacts\\evolution_stage1_mouse\\best_genome.npz",
+  "stage": "stage0",
+  "prey_type": "mouse",
+  "seed": 5000,
+  "episodes": 20,
+  "max_episode_steps": 600,
+  "success_rate": 0.9,
+  "mean_captures": 1.05,
+  "mean_fitness": 19.819713049054144,
+  "captures": [
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}

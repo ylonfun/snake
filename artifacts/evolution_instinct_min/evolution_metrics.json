@@ -1,0 +1,13 @@
+{
+  "stage": "stage0",
+  "seed": 0,
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": -0.1436437749862671,
+      "mean_fitness": -0.21279811799526216,
+      "eval_success_rate": 0.0,
+      "eval_mean_captures": 0.0
+    }
+  ]
+}

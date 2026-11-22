@@ -1,0 +1,78 @@
+{
+  "feature": "snake3d-web",
+  "phase": "verification-preparation",
+  "platform": {
+    "os": "windows",
+    "detected_by": "MINGW64_NT-10.0-26100",
+    "shell": "bash",
+    "shell_path": "/usr/bin/bash",
+    "script_extension": ".sh"
+  },
+  "project_python": {
+    "path": ".venv/Scripts/python.exe",
+    "version": "3.13.14",
+    "available": true
+  },
+  "build_tool": {
+    "available": true,
+    "command": "bash .resultverify/build.sh",
+    "coverage": "Python compileall plus Node.js --check for snake3d/web/*.js",
+    "node_available": true,
+    "npm_build_required": false
+  },
+  "test_framework": {
+    "available": true,
+    "kind": "standalone asyncio contract-check harness",
+    "command": "bash .resultverify/runtime_checks.sh",
+    "pytest_available": false,
+    "httpx_available": false,
+    "reason_without_pytest_or_httpx": "The harness uses installed websockets and Python standard-library HTTP clients; no extra packages are required."
+  },
+  "runtime_dependencies": {
+    "fastapi": true,
+    "uvicorn": true,
+    "websockets": true,
+    "mujoco": true,
+    "gymnasium": true,
+    "numpy": true
+  },
+  "runtime_service": {
+    "available": true,
+    "url": "http://127.0.0.1:8000",
+    "health_url": "http://127.0.0.1:8000/api/health",
+    "health_probe_result": "{\"status\":\"ok\"}",
+    "websocket_url": "ws://127.0.0.1:8000/ws",
+    "override_environment_variable": "SNAKE3D_WEB_URL",
+    "restart_after_implementation_changes": true,
+    "process_owned_by_preparation": false
+  },
+  "scripts": {
+    "canonical_build": ".codeartsdoer/plans/snake3d-web/build.sh",
+    "canonical_contract_checks": ".codeartsdoer/plans/snake3d-web/contract_checks.sh",
+    "canonical_runtime_checks": ".codeartsdoer/plans/snake3d-web/runtime_checks.py",
+    "execution_build": ".resultverify/build.sh",
+    "execution_contract_checks": ".resultverify/contract_checks.sh",
+    "execution_runtime_checks": ".resultverify/runtime_checks.sh",
+    "bash_syntax_self_test": "PASS",
+    "python_syntax_self_test": "PASS"
+  },
+  "dynamic_verification_feasibility": "full",
+  "dynamic_scope": {
+    "snapshot_serializer": true,
+    "http_routes": true,
+    "websocket_protocol": true,
+    "multiple_connections": true,
+    "finished_episode_replay": true,
+    "entry_signature": true,
+    "browser_rendering_and_keyboard_automation": false
+  },
+  "execution_instructions": [
+    "Run the build gate first: bash .resultverify/build.sh",
+    "Run structural checks second: bash .resultverify/contract_checks.sh",
+    "Restart the web service after implementation changes, then run: bash .resultverify/runtime_checks.sh",
+    "Do not treat the preparation service health probe as an implementation verdict.",
+    "Browser rendering, camera movement, keyboard/pause/HUD behavior and CDN loading still require browser-based verification.",
+    "WebSocket disconnect cleanup and real launcher failure/shutdown semantics need focused inspection or instrumented runtime verification."
+  ],
+  "implementation_verdict": "not_evaluated_in_preparation"
+}
