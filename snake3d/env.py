@@ -92,6 +92,7 @@ class Snake3DEnv(gymnasium.Env):
         self._capture_steps: list[int] = []
         self._last_capture_step = 0
         self._episode_done = False
+        self._spawn_randomized = False
         self._last_action = np.zeros(2, dtype=np.float32)
         self._prey_velocity = np.zeros(2, dtype=np.float64)
         self._prey_heading = 0.0
@@ -164,6 +165,50 @@ class Snake3DEnv(gymnasium.Env):
         self._prey_heading = float(self.np_random.uniform(-math.pi, math.pi))
         if self.mouse is not None:
             self.mouse.reset(selected, self._prey_heading)
+
+    def _randomize_spawn(self) -> bool:
+        """把蛇头随机放到场地内（朝向也随机），身体逐节检查不与墙/障碍重叠。
+
+        仅用于演示；训练与评测默认不启用，保证可复现。
+        """
+        arena = self.config.arena_half_size
+        margin = self.config.segment_radius + 0.06
+        length = self.config.segment_length
+        span = max(arena - margin - 0.6, 0.1)
+
+        for _ in range(64):
+            yaw = float(self.np_random.uniform(-math.pi, math.pi))
+            head = self.np_random.uniform(-span, span, size=2)
+            cos_yaw, sin_yaw = math.cos(yaw), math.sin(yaw)
+            valid = True
+            for index in range(self.config.n_segments):
+                offset = -index * length
+                point = head + np.array(
+                    [cos_yaw * offset, sin_yaw * offset], dtype=np.float64
+                )
+                if abs(point[0]) > arena - margin or abs(point[1]) > arena - margin:
+                    valid = False
+                    break
+                if any(
+                    np.linalg.norm(point - center) < radius + margin + 0.08
+                    for center, radius in self._obstacle_shapes
+                ):
+                    valid = False
+                    break
+            if not valid:
+                continue
+
+            self.data.qpos[self._root_x] = head[0]
+            self.data.qpos[self._root_y] = head[1]
+            self.data.qpos[self._root_yaw] = yaw
+            self.data.qvel[self._root_vx] = 0.0
+            self.data.qvel[self._root_vy] = 0.0
+            for joint_id in self._body_joint_ids:
+                self.data.qpos[self.model.jnt_qposadr[joint_id]] = 0.0
+                self.data.qvel[self.model.jnt_dofadr[joint_id]] = 0.0
+            mujoco.mj_forward(self.model, self.data)
+            return True
+        return False
 
     def _update_prey(self, dt: float) -> bool:
         head = self._head_position()
@@ -382,12 +427,17 @@ class Snake3DEnv(gymnasium.Env):
             ),
             "collision": bool(self._collision),
             "collisions": int(self._collisions),
+            "spawn_randomized": bool(self._spawn_randomized),
             "prey_type": self.config.prey_type,
             "prey_state": self.mouse.state.value if self.mouse is not None else None,
         }
 
     def reset(
-        self, *, seed: int | None = None, options: dict | None = None
+        self,
+        *,
+        seed: int | None = None,
+        options: dict | None = None,
+        randomize_spawn: bool = False,
     ) -> tuple[np.ndarray, dict]:
         del options
         super().reset(seed=seed)
@@ -399,9 +449,12 @@ class Snake3DEnv(gymnasium.Env):
         self._capture_steps = []
         self._last_capture_step = 0
         self._episode_done = False
+        self._spawn_randomized = False
         self._last_action = np.zeros(2, dtype=np.float32)
         self._prey_velocity = np.zeros(2, dtype=np.float64)
         self._prey_heading = 0.0
+        if randomize_spawn:
+            self._spawn_randomized = self._randomize_spawn()
         self._relocate_prey()
         mujoco.mj_forward(self.model, self.data)
         return self._get_observation(), self._get_info()

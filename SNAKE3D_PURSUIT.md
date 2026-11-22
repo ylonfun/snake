@@ -283,3 +283,12 @@ python _scratch/mpc_probe.py
   - `artifacts/ppo_mouse_geo_metrics.json`（PPO 评估曲线）
 - **页面内容**：执行阶段（0 快照 / 1a 观测 / 1b 重训 / 2 下一步）、关键数字、首次捕获步数条形图、碰撞条形图、进化与 PPO 训练曲线、关键发现、已知问题、下一步选项、复现命令、git 提交链。
 - **惯例（重要）**：以后每轮改动 / 训练 / 评测后，**先跑 `python -m snake3d.report` 更新看板，再向用户汇报**；新增的手工消融数据写进 `artifacts/pursuit_ablations.json`，不要直接改 HTML。
+
+### 12.1 实时演示（随机出生，不是录屏）
+
+- **启动**：`python run_snake3d_web.py` → 打开 `http://127.0.0.1:8000`（端口可用 `--port` 改）。
+  - 默认 `--policy genome`：加载训练权重 `artifacts/evolution_mouse_geo/best_genome.npz`；
+  - `--policy instinct`：改用内置解析本能（10 局实测 **185.9 步**，比训练基因 200.3 更快）。
+- **每次开局 / 点「复位」都随机**：蛇头位置 + 朝向、老鼠位置全部重新采样。实现是 `env.reset(randomize_spawn=True)` → `_randomize_spawn()`，逐节检查墙与障碍净空（最多 64 次采样）。
+- **不影响训练与评测**：默认 `reset()` 仍是固定出生 `(0,0)`，`eval_pursuit` / `evolve` 的成绩保持可复现。
+- **已验证**：10 个 seed 的蛇头位置标准差 4.19 / 3.82、朝向随机、最小净空 0.53 m（不会生成在墙或障碍里）；WebSocket 实测初始 `spawn_randomized=True`，12 帧后蛇头移动、距离变化，复位后 `steps=0` 且换到新位置。

@@ -86,6 +86,10 @@ svg{width:100%;height:auto;display:block}
   border-radius:20px;padding:0 8px;margin-left:6px;vertical-align:1px}
 pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;
   overflow-x:auto;font:12px/1.7 ui-monospace,Consolas,monospace;color:var(--text)}
+code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+  font:12px ui-monospace,Consolas,monospace}
+.live{border:1px solid var(--good);background:var(--goodbg);border-radius:10px;padding:14px;margin-bottom:12px}
+.live .t{font-weight:600;margin-bottom:4px}
 footer{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
 @media (max-width:860px){
   .phases,.kpis,.findings,.next,.charts{grid-template-columns:1fr 1fr}
@@ -391,13 +395,29 @@ def render(data: dict) -> str:
         '<div class="d">把 3D 定位为可运行/可演示平台，回 2D 整理展示材料。'
         "2D 已有 99 分与完整证伪链，故事更完整。</div></div>",
         "</div></section>",
+        '<section class="card"><h2>实时演示（随机出生，不是录屏）</h2>',
+        '<div class="live"><div class="t">看过程：每次开局都随机，蛇和老鼠的出生位置都不固定</div>'
+        "<div>运行 <code>python run_snake3d_web.py</code> 后打开 "
+        "<code>http://127.0.0.1:8010</code>（本页对应服务已带 <code>/dashboard</code>）。"
+        "默认加载训练权重 <code>best_genome.npz</code>，AI 自动追捕；"
+        "点「复位」即换一组随机蛇头位置+朝向与老鼠位置。"
+        "想用更快的解析本能：<code>--policy instinct</code>（185.9 步 vs 200.3 步）。</div></div>",
+        '<div class="grid findings">',
+        '<div class="finding"><div class="t">随机出生已验证</div>'
+        '<div class="d">10 个 seed：头位置标准差 4.19 / 3.82、朝向随机；'
+        "蛇身逐节检查，最小净空 0.53 m，不会生成在墙或障碍里。</div></div>",
+        '<div class="finding"><div class="t">训练与评测仍固定出生</div>'
+        '<div class="d">只有演示传 <code>randomize_spawn=True</code>；'
+        "eval_pursuit / evolve 的默认 reset 仍是 (0,0)，保证成绩可复现。</div></div>",
+        "</div></section>",
         '<section class="card"><h2>复现命令</h2><pre>'
         "python -m snake3d.report                     # 重新生成这个看板\n"
         "python -m snake3d.eval_pursuit --games 10 --max-episode-steps 400 \\\n"
         "  --genome artifacts/evolution_mouse_geo/best_genome.npz\n"
         "python -m snake3d.evolve --stage full --generations 20 --population 32 --workers 4\n"
         "python _scratch/mpc_probe.py                  # 短程 MPC 验证\n"
-        "python run_snake3d_web.py                     # 实时 3D 演示"
+        "python run_snake3d_web.py                     # 实时 3D 演示（训练权重）\n"
+        "python run_snake3d_web.py --policy instinct   # 实时演示（更快的解析本能）"
         "</pre></section>",
         f'<footer>数据文件：pursuit_geo_report.json · pursuit_ablations.json · '
         f'evolution_mouse_geo/evolution_metrics.json · evolution_mouse_geo_pen/evolution_metrics.json · '

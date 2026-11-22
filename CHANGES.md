@@ -307,3 +307,17 @@ python -m venv .venv
 - 看板内容：执行阶段（0 快照 / 1a 观测 / 1b 重训 / 2 下一步）、关键数字、首次捕获步数条形图、碰撞条形图、进化 20 代与 PPO 100k 训练曲线、关键发现、已知问题、下一步 A/B/C、复现命令、git 提交链。
 - **新惯例**：以后每轮改动 / 训练 / 评测后，先跑 `python -m snake3d.report` 更新看板再汇报；新增手工消融写入 `pursuit_ablations.json`，不直接改 HTML。已写入 `SNAKE3D_PURSUIT.md` 第 12 节与项目长期笔记。
 - 已用 Edge 无头截图检查布局：9 个区块、条形图与两条折线均正常，无重叠/溢出。本轮**无模型或训练改动**。
+
+---
+
+## 19. 实时演示：随机出生 + 训练权重在线追捕（2026-11-22 21:55）
+
+- 用户要求「一定要有过程，不能是离线剪好的片段；用训练出来的权重，对随机出生位置的老鼠实时追捕」。
+- `env.reset()` 新增 `randomize_spawn: bool = False` 参数与 `_randomize_spawn()`：随机蛇头位置 + 朝向，逐节检查墙/障碍净空（最多 64 次采样）；`info` 新增 `spawn_randomized`。**默认仍为 False**，训练与评测可复现。
+- `webapp.create_app()` 新增 `policy_mode`（`genome` / `instinct`），命令行 `--policy`；每次连接与「复位」都传 `randomize_spawn=True`。默认加载训练权重，`--policy instinct` 切更快的解析本能。
+- 实测验证：
+  - 10 个 seed：蛇头位置标准差 **4.19 / 3.82**、朝向随机、最小净空 **0.53 m**，无穿墙/穿障碍；
+  - WebSocket 直连：初始 `spawn_randomized=True`、策略 `best_genome.npz`，12 帧后 `steps=12` 且蛇头移动；复位后 `steps=0`、蛇头换到新随机位置。
+- 看板新增「实时演示（随机出生，不是录屏）」区块，写清启动命令、随机出生验证与"训练/评测仍固定出生"的区别。
+- 已启动本地服务供预览（`--no-browser --port 8010`）；会话结束后进程会停止，之后可用 `python run_snake3d_web.py` 重新启动。
+- `snake3d/report.py` 与 `artifacts/pursuit_dashboard.html` 同步更新（18.8 KB）。
