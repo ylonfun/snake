@@ -72,6 +72,16 @@ def create_app(
     async def index() -> FileResponse:
         return FileResponse(WEB_DIRECTORY / "index.html")
 
+    @app.get("/dashboard")
+    async def dashboard() -> FileResponse:
+        path = Path(__file__).resolve().parent.parent / "artifacts" / "pursuit_dashboard.html"
+        if not path.exists():
+            raise HTTPException(
+                status_code=404,
+                detail="dashboard not generated; run `python -m snake3d.report` first",
+            )
+        return FileResponse(path)
+
     @app.get("/api/health")
     async def health() -> dict[str, str]:
         return {"status": "ok"}

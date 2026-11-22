@@ -267,3 +267,19 @@ python -m snake3d.eval_pursuit --games 10 --max-episode-steps 400 \
   --genome artifacts/evolution_mouse_geo/best_genome.npz
 python _scratch/mpc_probe.py
 ```
+
+---
+
+## 12. 实验看板（每轮改动后更新）
+
+**为什么另做**：2D 菜单里的「世界模型 Dreamer」是 `launcher.py` 的第 7 个模式，展示的是 2D Dreamer 的 10 个阶段存档，与 3D 追鼠不是同一套环境、同一套指标。把 3D 结果接到那个按钮上会把两条实验线混在一起，所以看板独立存在。
+
+- **生成**：`python -m snake3d.report` → `artifacts/pursuit_dashboard.html`（自包含、无 CDN 依赖、约 17 KB）。
+- **查看**：直接双击 HTML；或 `python run_snake3d_web.py` 后访问 `/dashboard`（`webapp.py` 已加该路由）。
+- **数据源**（全部读 JSON，缺失显示 "—"，不手抄、不编造）：
+  - `artifacts/pursuit_geo_report.json`（eval_pursuit 10 局）
+  - `artifacts/pursuit_ablations.json`（安全层 / MPC 等未自动落盘的手工消融）
+  - `artifacts/evolution_mouse_geo{, _pen}/evolution_metrics.json`（逐代曲线）
+  - `artifacts/ppo_mouse_geo_metrics.json`（PPO 评估曲线）
+- **页面内容**：执行阶段（0 快照 / 1a 观测 / 1b 重训 / 2 下一步）、关键数字、首次捕获步数条形图、碰撞条形图、进化与 PPO 训练曲线、关键发现、已知问题、下一步选项、复现命令、git 提交链。
+- **惯例（重要）**：以后每轮改动 / 训练 / 评测后，**先跑 `python -m snake3d.report` 更新看板，再向用户汇报**；新增的手工消融数据写进 `artifacts/pursuit_ablations.json`，不要直接改 HTML。

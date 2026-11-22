@@ -294,3 +294,16 @@ python -m venv .venv
 - **当前结论**：3D 线最优策略是内置追食本能 185.9 步 / 1.30 捕获；不建议继续在「提分」上投入。32 维观测与碰撞惩罚保留（基础设施正确，且干净证伪了「看不见几何」假设）。若还要提升，只剩「多步动作序列搜索 + 老鼠运动模型」或「课程学习」两条重活。
 - 产物：`artifacts/evolution_mouse_geo/`、`artifacts/evolution_mouse_geo_pen/`、`artifacts/ppo_mouse_geo.zip`、`artifacts/pursuit_geo_report.json`、`_scratch/mpc_probe.py`；`SNAKE3D_PURSUIT.md` 新增第 11 节（完整结果与建议）；README / WORLD_MODEL_RESEARCH / 3D化提示词的 26 维表述同步改为 32 维。
 - 旧 26 维基因（`evolution_mouse_slim/` 等）已不兼容，`load_genome` 明确报错；Web 默认路径已切到兼容的新基因，加载失败时仍自动回退内置本能。
+
+---
+
+## 18. 追加：3D 追鼠实验看板（2026-11-22 21:45，可视化交付）
+
+- 用户要求「每次做完先给一个可视化，能看改进在哪、到哪一步、问题是什么」，并问是否接到 2D 菜单的「世界模型 Dreamer」按钮上。
+- **决定另做**：那个按钮是 `launcher.py` 的第 7 个模式，展示 2D Dreamer 的 10 个阶段存档，与 3D 追鼠不是同一环境/指标，硬接会混淆两条实验线。
+- 新增 `snake3d/report.py`：读 `artifacts/` 下的 JSON 生成自包含看板 `artifacts/pursuit_dashboard.html`（约 17 KB，无 CDN，离线可看）。入口 `python -m snake3d.report`。
+- 新增 `artifacts/pursuit_ablations.json`：存放 eval_pursuit 未自动落盘的安全层 / MPC 手工消融结果，保证看板每个数字都有出处。
+- `webapp.py` 新增 `GET /dashboard`，启动 `run_snake3d_web.py` 后可直接访问。
+- 看板内容：执行阶段（0 快照 / 1a 观测 / 1b 重训 / 2 下一步）、关键数字、首次捕获步数条形图、碰撞条形图、进化 20 代与 PPO 100k 训练曲线、关键发现、已知问题、下一步 A/B/C、复现命令、git 提交链。
+- **新惯例**：以后每轮改动 / 训练 / 评测后，先跑 `python -m snake3d.report` 更新看板再汇报；新增手工消融写入 `pursuit_ablations.json`，不直接改 HTML。已写入 `SNAKE3D_PURSUIT.md` 第 12 节与项目长期笔记。
+- 已用 Edge 无头截图检查布局：9 个区块、条形图与两条折线均正常，无重叠/溢出。本轮**无模型或训练改动**。

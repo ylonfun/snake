@@ -308,9 +308,12 @@ Windows 用户可双击 `启动贪吃蛇.bat`，或通过 `静默启动.vbs` 无
 # 依赖单独列在 snake3d/requirements.txt 与 requirements-web.txt
 python run_snake3d.py            # 桌面 GLFW 演示
 python run_snake3d_web.py        # 网页：追鼠 + AI 自动演示 + 逐代仪表盘
-python -m snake3d.eval_pursuit --games 5 --genome artifacts/evolution_mouse_slim/best_genome.npz
+python -m snake3d.eval_pursuit --games 10 --genome artifacts/evolution_mouse_geo/best_genome.npz
 python -m snake3d.evolve --prey-type mouse --generations 20
+python -m snake3d.report         # 生成实验看板 artifacts/pursuit_dashboard.html
 ```
+
+> 3D 追鼠的实验进度、指标对比与已知问题都在 **`artifacts/pursuit_dashboard.html`**（`python -m snake3d.report` 重新生成；启动 `run_snake3d_web.py` 后也可访问 `/dashboard`）。以后每轮改动都会先更新这个看板。
 
 注意：3D 线的分数 / 步数与 2D 的 99 分满分**不是同一任务**，不要放进上面那张对比表比大小；旧 3D checkpoint（34 维观测 / 3 动作）与精简版不兼容，需重新训练。`.codeartsdoer/plans/` 里的设计文档描述的是精简前的旧接口。
 

@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-11-22T21:30:00+08:00",
+  "stage": "full",
+  "prey_type": "mouse",
+  "max_episode_steps": 400,
+  "source": "2026-11-22 实测输出；安全层与 MPC 的复现命令见 _scratch/mpc_probe.py 与 CHANGES.md 第 17 节",
+  "note": "本文件只记录 eval_pursuit / mpc_probe 没有自动落盘的手工消融结果，供 dashboard 读取。",
+  "items": [
+    {
+      "name": "本能 + 安全层 1.0/0.45",
+      "first": 190.0,
+      "captures": 1.1,
+      "success": 1.0,
+      "collisions": 24.3,
+      "games": 10,
+      "source": "临时避障规则实测（未落盘进产品代码）"
+    },
+    {
+      "name": "本能 + 安全层 1.5/0.6",
+      "first": 250.5,
+      "captures": 0.8,
+      "success": 0.8,
+      "collisions": 16.3,
+      "games": 10,
+      "source": "更强避障规则实测"
+    },
+    {
+      "name": "短程 MPC h=5",
+      "first": 243.2,
+      "captures": 1.2,
+      "success": null,
+      "collisions": 8.0,
+      "games": 5,
+      "source": "_scratch/mpc_probe.py"
+    },
+    {
+      "name": "进化 20 代 + 碰撞惩罚",
+      "first": 205.2,
+      "captures": 1.4,
+      "success": 1.0,
+      "collisions": 58.4,
+      "games": 5,
+      "source": "evolve 末代 eval（口径与 eval_pursuit 不同，仅作参考）"
+    }
+  ]
+}
