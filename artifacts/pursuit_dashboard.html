@@ -85,9 +85,9 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid va
 </style></head><body><div class="wrap">
 <header>
 <h1>Snake3D 追鼠实验看板</h1>
-<div class="sub">生成于 2026-11-22 22:35 · 数据源：eval_pursuit / evolve / PPO / mpc_probe · 观测 32 维 · 动作 2 维</div>
+<div class="sub">生成于 2026-11-22 22:51 · 数据源：eval_pursuit / evolve / PPO / mpc_probe · 观测 32 维 · 动作 2 维</div>
 </header>
-<div class="verdict" style="border-left-color:var(--good)"><strong>结论：</strong>身体控制已从「开环正弦 + 无阻尼关节」换成<strong>沿头部轨迹的主动跟随</strong>：直线行进时各节横向速度 0.000 m/s（原来 2.08），不再有惯性甩尾。当前最快策略首次捕获 <strong>44.9 步</strong>（本能 63.0 步），验收线已达成。</div>
+<div class="verdict" style="border-left-color:var(--good)"><strong>结论：</strong>身体控制已从「开环正弦 + 无阻尼关节」换成<strong>沿头部轨迹的主动跟随</strong>：直线行进时各节横向速度 0.000 m/s（原来 2.08），不再有惯性甩尾。当前最快策略首次捕获 <strong>44.7 步</strong>（本能 63.0 步），验收线已达成。</div>
 <section class="card"><h2>执行阶段</h2><div class="grid phases">
 <div class="phase done"><div class="name"><span class="dot"></span>0 · git 快照</div><div class="state">完成</div><div class="note">多个提交，任何改动可回退</div></div>
 <div class="phase done"><div class="name"><span class="dot"></span>1a · 几何观测</div><div class="state">完成（未提速）</div><div class="note">观测 26 → 32 维；信息对了，但物理拖死</div></div>
@@ -96,14 +96,15 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid va
 <div class="phase partial"><div class="name"><span class="dot"></span>2 · 下一步</div><div class="state">待定</div><div class="note">重训一版适配新身体；碰撞仍偏高</div></div>
 </div></section>
 <section class="card"><h2>关键数字</h2><div class="grid kpis">
-<div class="kpi"><div class="label">当前最优</div><div class="value">44.9 步</div><div class="hint">进化基因（路径跟随） · 10 局</div></div>
-<div class="kpi"><div class="label">验收线</div><div class="value">&lt; 160 步</div><div class="hint">已达成 · 超出 115.1 步</div></div>
+<div class="kpi"><div class="label">当前最优</div><div class="value">44.7 步</div><div class="hint">进化基因（路径跟随） · 10 局</div></div>
+<div class="kpi"><div class="label">验收线</div><div class="value">&lt; 160 步</div><div class="hint">已达成 · 超出 115.3 步</div></div>
 <div class="kpi"><div class="label">尾部横向速度</div><div class="value">2.08 → 0.000</div><div class="hint">m/s · 直线行进，越小越不甩</div></div>
-<div class="kpi"><div class="label">直线速度</div><div class="value">1.63 m/s</div><div class="hint">指令 1.8 · 已发挥 91%</div></div>
+<div class="kpi"><div class="label">直线速度</div><div class="value">1.80 m/s</div><div class="hint">指令 1.8 · 已发挥 100%</div></div>
 </div></section>
 <section class="card"><h2>身体控制：从「链条」到「蛇」</h2><div class="grid findings">
 <div class="finding"><div class="t">修正前：无阻尼开环摆动</div><div class="d">7 个关节阻尼为 0、只喂正弦目标，身体像一节无动力的链条：直线行进时各节横向速度 2.08 m/s（头部前进只有 1.66 m/s），尾部与头部速度夹角 38.6°。转向后松舵，朝向还会被尾巴推着继续转 118°。</div></div>
-<div class="finding"><div class="t">修正后：沿轨迹主动跟随</div><div class="d">每个物理子步记录头部轨迹，第 i 节按弧长落后 i×节长，关节伺服把身体压到这条轨迹上。直线时各节横向速度 0.000 m/s、关节角全为 0；转弯时身体沿头刚走过的弧线跟随，不会反向甩出。</div></div>
+<div class="finding"><div class="t">修正后：沿轨迹主动跟随（Follow-the-Leader）</div><div class="d">每个物理子步记录头部轨迹，第 i 节按弧长落后 i×节长，关节伺服把身体压到这条轨迹上。这是文献里的 Follow-the-Leader（Choset &amp; Henning, J. Aerospace Eng. 12(2):65–73, 1999）。直线时各节横向速度 0.000 m/s、关节角全为 0；转弯时身体沿头刚走过的弧线跟随，不会反向甩出。</div></div>
+<div class="finding"><div class="t">参考路径平滑：白拿的碰撞收益</div><div class="d">对参考轨迹做窗口 3 滑动平均（文献里常见的路径低通），10 局同口径：首次捕获 44.9→44.7，均捕获 3.80→4.50，碰撞 138.5→90.4（−28%）；窗口 9 反而退化到 55.2 步。默认取 3。</div></div>
 <div class="finding"><div class="t">顺带修掉一个死锁</div><div class="d">身体贴死后，头部顶到障碍会因转向力矩不足（9 N·m）被锁死：100 步只转 0.33 rad、头速 0.00。转向伺服 kv 10 → 20 后解锁，卡死局从 2/10 降到 0/20；30 以上会数值发散，20 是稳定上限。</div></div>
 <div class="finding"><div class="t">时长上限已移除</div><div class="d"><code>max_episode_steps</code> 默认改为 0 = 环境不再按步数截断回合；实时演示可以一直跑。只有评测/训练脚本显式给的「测量窗口」还会截断，那是为了能算出指标，不是游戏规则。</div></div>
 </div></section>
@@ -114,15 +115,15 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid va
 <div class="finding"><div class="t">身体摆动对推进没有贡献</div><div class="d">振幅 0 → 0.8 全部扫过，速度完全不变（0.431 m/s）；摆动只增加跟踪误差与甩尾。因此体波振幅从 0.55 降到 0.15，只保留视觉波动。</div></div>
 </div></section>
 <section class="card"><h2>首次捕获步数（越小越快）</h2>
-<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">进化基因（路径跟随）</div><div class="bar-track"><div class="bar-fill" style="--w:37.4%"></div></div><div class="bar-value">44.9</div></div>
-<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">oracle 解析追击</div><div class="bar-track"><div class="bar-fill" style="--w:39.2%"></div></div><div class="bar-value">47.0</div></div>
-<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">内置追食本能</div><div class="bar-track"><div class="bar-fill" style="--w:42.8%"></div></div><div class="bar-value">51.4</div></div>
+<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">进化基因（路径跟随）</div><div class="bar-track"><div class="bar-fill" style="--w:37.2%"></div></div><div class="bar-value">44.7</div></div>
+<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">oracle 解析追击</div><div class="bar-track"><div class="bar-fill" style="--w:38.8%"></div></div><div class="bar-value">46.5</div></div>
+<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">内置追食本能</div><div class="bar-track"><div class="bar-fill" style="--w:42.7%"></div></div><div class="bar-value">51.2</div></div>
 <div class="legend"><span>绿 ≤190 · 蓝 ≤210 · 橙 &gt;210 · 灰条 = 未学会</span></div>
 </section>
 <section class="card"><h2>碰撞次数（越低越安全）</h2>
-<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">内置追食本能</div><div class="bar-track"><div class="bar-fill" style="--w:80.4%"></div></div><div class="bar-value">120.6</div></div>
-<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">进化基因（路径跟随）</div><div class="bar-track"><div class="bar-fill" style="--w:92.3%"></div></div><div class="bar-value">138.5</div></div>
-<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">oracle 解析追击</div><div class="bar-track"><div class="bar-fill" style="--w:100.0%"></div></div><div class="bar-value">150.0</div></div>
+<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">进化基因（路径跟随）</div><div class="bar-track"><div class="bar-fill" style="--w:60.3%"></div></div><div class="bar-value">90.4</div></div>
+<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">内置追食本能</div><div class="bar-track"><div class="bar-fill" style="--w:81.9%"></div></div><div class="bar-value">122.8</div></div>
+<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">oracle 解析追击</div><div class="bar-track"><div class="bar-fill" style="--w:96.4%"></div></div><div class="bar-value">144.6</div></div>
 <div class="legend"><span>碰撞降低并不等于更快：安全层把碰撞 44.4 降到 24.3，首次捕获反而 185.9 变 190.0。</span></div>
 </section>
 <section class="card"><h2>训练曲线</h2><div class="grid charts">

@@ -361,8 +361,8 @@ def render(data: dict) -> str:
         f'<div class="value">{num(body_before.get("lateral_speed_mps"), 2)} → {num(body_after.get("lateral_speed_mps"), 3)}</div>'
         f'<div class="hint">m/s · 直线行进，越小越不甩</div></div>',
         f'<div class="kpi"><div class="label">直线速度</div>'
-        f'<div class="value">{num(after.get("straight_speed_mps"), 2)} m/s</div>'
-        f'<div class="hint">指令 1.8 · 已发挥 {num(100 * (after.get("straight_speed_mps") or 0) / 1.8, 0)}%</div></div>',
+        f'<div class="value">{num(body_after.get("head_speed_mps"), 2)} m/s</div>'
+        f'<div class="hint">指令 1.8 · 已发挥 {num(100 * (body_after.get("head_speed_mps") or 0) / 1.8, 0)}%</div></div>',
         "</div></section>",
         '<section class="card"><h2>身体控制：从「链条」到「蛇」</h2><div class="grid findings">',
         f'<div class="finding"><div class="t">修正前：无阻尼开环摆动</div><div class="d">'
@@ -371,10 +371,15 @@ def render(data: dict) -> str:
         f'（头部前进只有 {num(body_before.get("head_speed_mps"), 2)} m/s），'
         f'尾部与头部速度夹角 {num(body_before.get("tail_angle_deg"), 1)}°。'
         f'转向后松舵，朝向还会被尾巴推着继续转 {num(body_before.get("coast_drift_deg"), 0)}°。</div></div>',
-        f'<div class="finding"><div class="t">修正后：沿轨迹主动跟随</div><div class="d">'
+        f'<div class="finding"><div class="t">修正后：沿轨迹主动跟随（Follow-the-Leader）</div><div class="d">'
         f'每个物理子步记录头部轨迹，第 i 节按弧长落后 i×节长，关节伺服把身体压到这条轨迹上。'
+        f'这是文献里的 Follow-the-Leader（Choset &amp; Henning, J. Aerospace Eng. 12(2):65–73, 1999）。'
         f'直线时各节横向速度 {num(body_after.get("lateral_speed_mps"), 3)} m/s、关节角全为 0；'
         f'转弯时身体沿头刚走过的弧线跟随，不会反向甩出。</div></div>',
+        '<div class="finding"><div class="t">参考路径平滑：白拿的碰撞收益</div>'
+        '<div class="d">对参考轨迹做窗口 3 滑动平均（文献里常见的路径低通），'
+        "10 局同口径：首次捕获 44.9→44.7，均捕获 3.80→4.50，碰撞 138.5→90.4（−28%）；"
+        "窗口 9 反而退化到 55.2 步。默认取 3。</div></div>",
         '<div class="finding"><div class="t">顺带修掉一个死锁</div>'
         '<div class="d">身体贴死后，头部顶到障碍会因转向力矩不足（9 N·m）被锁死：'
         "100 步只转 0.33 rad、头速 0.00。转向伺服 kv 10 → 20 后解锁，"

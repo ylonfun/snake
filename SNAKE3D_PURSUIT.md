@@ -425,3 +425,51 @@ python -m snake3d.evolve --stage full --generations 12 --population 24 --workers
 python -m snake3d.report          # 看板
 python run_snake3d_web.py         # 实时演示（默认加载 evolution_mouse_spine，不限时长）
 ```
+
+## 15. 按「复用优先」补做的检索与决策（2026-11-22 23:05）
+
+用户定的规则：遇到问题先查论文 / GitHub，能用就用、能改就改、完全不适配才自研；自研前必须说明为什么现成方案不行。本节是对第 14 节「身体控制」的补课——当时没查就自己写了，现在回头核对。
+
+### 15.1 一手核实过的来源
+
+| 来源 | 与本项目的关系 | 核实方式 |
+| --- | --- | --- |
+| Choset & Henning, *A Follow-the-Leader Approach to Serpentine Robot Motion Planning*, J. Aerospace Engineering **12(2):65–73, 1999**, DOI `10.1061/(ASCE)0893-1321(1999)12:2(65)` | **Follow-the-Leader（FTL）的原始出处**：只操控头部，其余各节沿头部走过的路径跟随 | ASCE 官网论文页 + DOI 页，确认作者、卷期、页码 |
+| Liljebäck, Pettersen, Stavdahl, Gravdahl, *Path following control of snake robots in unstructured environments*, ICRA 2011, pp. 503–510, DOI `10.1109/ICRA.2011.5979566` | 蛇形机器人路径跟随框架：body wave + 环境适应 + 航向控制三部分 | NTNU Open 全文页（含摘要与页码） |
+| Liljebäck et al., *Controllability and Stability Analysis of Planar Snake Robot Locomotion*, IEEE TAC **56(6):1365–1380, 2011**, DOI `10.1109/TAC.2010.2088830` | **关键判决**：各向同性摩擦下平面蛇形机器人不可控；靠身体摆动推进必须有各向异性摩擦 | SINTEF 论文页（摘要明确写出该结论） |
+| Liljebäck et al., *Compliant Control of the Body Shape of Snake Robots*, ICRA 2014, pp. 4548–4555, DOI `10.1109/ICRA.2014.6907523` | 身体形状控制：给形状曲线加质量-弹簧-阻尼 | NTNU Open 全文页 |
+| Mohammad et al., *An Efficient Follow-the-Leader Strategy for Continuum Robot Navigation and Coiling*, IEEE RA-L **6(4):7493–7500, 2021**, DOI `10.1109/LRA.2021.3097265` | FTL 的工程实现：在线逐步调整、16 自由度 | 诺丁汉大学机构库（含作者、卷期、页码、许可证说明） |
+| *A geometric approach for follow-the-leader motion of serpentine manipulator*, Advances in Mechanical Engineering 2019, DOI `10.1177/1729881419874638` | FTL 的几何解法：让新构型尽量贴合理想路径，10 节每步 <0.5 ms | Sage 期刊页（摘要含该数字） |
+| Hirose, *Biologically Inspired Robots: Snake-like Locomotors and Manipulators*, Oxford University Press, 1993 | Serpenoid 曲线：靠身体正弦波产生推进 | 书目信息经 Caltech 1996 论文（Ostrowski & Burdick）引用核实；**未打开出版社页**，按二手标注 |
+
+GitHub（只作为参考实现，不引入依赖）：
+
+- `XiaoJian923/Snake_Robot_Gait`：MuJoCo 蛇形机器人多种步态（serpentine / inchworm / rolling / crawler），Python + MATLAB，**仓库未声明许可证**，只能读思路不能复制代码；
+- `ERC-BPGC/SnakeBot`：模块化无轮蛇形机器人 + MuJoCo 模型，有 LICENSE；
+- `MohamedtHomsi/MuJoCoSnake`：螺旋推进，与本题无关，排除。
+
+### 15.2 决策矩阵
+
+| 候选 | 判定 | 理由 |
+| --- | --- | --- |
+| Serpenoid / CPG 身体波（Hirose 1993） | **不用** | 推进依赖各向异性摩擦（TAC 2011 已证明各向同性下不可控）；本项目根部是速度伺服（等效轮式），实测振幅 0→0.8 速度完全不变，摆动只会甩尾 |
+| 蛇形机器人路径跟随（ICRA 2011，body wave + 航向控制） | **不用** | 同上：它的 body wave 是推进手段，我们不需要推进；航向控制我们已有 `steer` |
+| 形状控制 / 柔性形状（ICRA 2014，质量-弹簧-阻尼） | **改后用了一部分** | 给关节加 `damping=0.5` 就是它的简化版；完整的形状曲线控制对 8 节离散模型过重 |
+| **Follow-the-Leader（1999）** | **采用** | 与需求完全一致：只操控头部，身体沿头部走过的路径。第 14 节的 `_spine_targets` 就是离散分段版 FTL |
+| FTL 的参考路径平滑 / 误差最小化（RA-L 2021、Sage 2019） | **采用（窗口 3）** | 实测：不平滑 44.9 步 / 均捕获 3.80 / 碰撞 138.5；窗口 3 → **44.7 / 4.50 / 90.4**；窗口 9 退化到 55.2 步 |
+
+**结论**：第 14 节不是"白造轮子"，但当时确实该先查——它对应的是 1999 年就有的 FTL；检索还额外带回一个真实的改进（路径平滑，碰撞 −28%）。**没有复制任何代码**：仓库要么无许可证、要么结构/框架不匹配；只借了机制。
+
+### 15.3 为什么不能直接搬这些实现
+
+- Liljebäck 的控制器假设**关节由力矩驱动、靠身体波推进**；我们的根部是速度伺服，身体不参与推进，直接搬会让蛇原地扭动不前进（第 13 节实测振幅无效）。
+- FTL 的原始论文是为**全局路径规划**（roadmap）设计的，我们只需要"身体跟随头部"这一层，不需要它的 roadmap。
+- GitHub 仓库面向连续/多自由度样机，段长、关节限位、执行器类型都不同；且 `XiaoJian923/Snake_Robot_Gait` 未声明许可证。
+
+### 15.4 复现
+
+```bash
+python -m snake3d.eval_pursuit --games 10 --max-episode-steps 400 \
+  --genome artifacts/evolution_mouse_spine/best_genome.npz
+# 平滑消融：把 Snake3DConfig.spine_smoothing 设为 0 / 3 / 9 再跑
+```

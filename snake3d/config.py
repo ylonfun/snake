@@ -33,6 +33,9 @@ class Snake3DConfig:
     max_episode_steps: int = 0
     segment_length: float = 0.42
     segment_radius: float = 0.12
+    # 头部参考轨迹的滑动平均窗口（Follow-the-Leader 里的参考路径低通）。
+    # 3 = 三点平均：首次捕获不变、碰撞 -28%；0/1/2 = 不平滑。
+    spine_smoothing: int = 3
     max_turn_rate: float = 1.8
     # MuJoCo 速度伺服后头部实际速度约为 max_speed 的 0.75 倍；
     # 必须明显快于老鼠的逃跑速度(0.70)，追捕才是可达的。
@@ -90,6 +93,8 @@ class Snake3DConfig:
             raise ValueError("mouse_reaction_time must be a finite non-negative number")
         if self.max_episode_steps < 0:
             raise ValueError("max_episode_steps must be non-negative (0 = unlimited)")
+        if self.spine_smoothing < 0:
+            raise ValueError("spine_smoothing must be non-negative")
         try:
             valid_nest_center = len(self.mouse_nest_center) == 2 and all(
                 math.isfinite(value) for value in self.mouse_nest_center

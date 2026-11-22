@@ -366,3 +366,32 @@ python -m venv .venv
 2. `velocity` 执行器的阻尼系数在 `biasprm[2]`，`position` 执行器才在 `biasprm[1]`。之前一轮按 `biasprm[1]` 扫 `steer kv` 得到的数据作废。
 
 新产物：`artifacts/evolution_mouse_spine/`、`artifacts/pursuit_spine_report.json`；重训的 `evolution_mouse_spine2` 末代 106 步、更差且出现数值发散警告，**不作为默认**。文档新增 `SNAKE3D_PURSUIT.md` 第 14 节。所有改动仍未提交 git 前的旧提交链见看板 footer。
+
+## 22. 按「复用优先」补课：身体控制确认为 FTL，并采用参考路径平滑（2026-11-22 23:05）
+
+用户定下工作规则：遇到问题先查论文 / GitHub，能用就用、能改就改、完全不适配才自研，自研前要说明为什么不行。第 14 节的身体控制当时没查就自己写了，本节是补课。
+
+核实到的一手来源（详见 `SNAKE3D_PURSUIT.md` 第 15 节）：
+
+- **Choset & Henning, J. Aerospace Engineering 12(2):65–73, 1999, DOI 10.1061/(ASCE)0893-1321(1999)12:2(65)** —— Follow-the-Leader 原始出处，第 14 节的 `_spine_targets` 正是其离散分段版；
+- Liljebäck et al., ICRA 2011, DOI 10.1109/ICRA.2011.5979566（蛇形路径跟随）；
+- Liljebäck et al., IEEE TAC 56(6):1365–1380, 2011, DOI 10.1109/TAC.2010.2088830 —— **各向同性摩擦下平面蛇形机器人不可控**，解释了本项目"体波振幅 0→0.8 速度不变"的实测；
+- Liljebäck et al., ICRA 2014, DOI 10.1109/ICRA.2014.6907523（形状控制的质量-弹簧-阻尼，对应我们的关节阻尼 0.5）；
+- FTL 的路径平滑 / 误差最小化：RA-L 6(4):7493–7500, 2021, DOI 10.1109/LRA.2021.3097265；Sage 2019, DOI 10.1177/1729881419874638。
+
+决策：Serpenoid / CPG 与 ICRA 2011 的 body-wave 控制器**不用**（它们靠身体推进，我们的根部是速度伺服）；形状控制**只取阻尼**；FTL **采用**；FTL 的路径平滑**采用**。
+
+代码改动：
+
+- `snake3d/config.py` 新增 `spine_smoothing: int = 3`（0/1/2 = 不平滑），并校验非负；
+- `snake3d/env.py` 新增 `_smoothed_path()`：对头部参考轨迹做窗口滑动平均、端点保持原值；`_spine_targets` 改用平滑后的轨迹，注释标注 FTL 出处。
+
+实测（10 局，进化基因，400 步窗口）：
+
+| 平滑窗口 | 首次捕获 | 均捕获 | 碰撞 |
+| --- | --- | --- | --- |
+| 0（不平滑） | 44.9 | 3.80 | 138.5 |
+| **3（默认）** | **44.7** | **4.50** | **90.4** |
+| 9 | 55.2 | 4.20 | 107.8 |
+
+直线各节横向速度仍为 0.000 m/s，头速 1.80 m/s。**没有复制任何仓库代码**（`XiaoJian923/Snake_Robot_Gait` 未声明许可证；其余框架/结构不匹配），只借机制。文档：`SNAKE3D_PURSUIT.md` 第 15 节。
