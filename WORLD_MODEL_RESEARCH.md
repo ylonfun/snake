@@ -151,7 +151,7 @@
 - 代码诊断：`latent_world_model.py`、`grid_forward_model.py`、`dreamer_agent.py`、`build_world.py`、`train_policy.py`、`rl_env.py`
 - 开发日志：`DQN开发日志.md`（W1–W6、#83–#87、#98–#103）
 - 评测：`benchmark.py`、`eval_report.json`、`README.md`「效果速览」
-- 改动交接：`CHANGES.md`
+- 改动交接：`history/CHANGES.md`（索引见 `history/README.md`）
 
 ---
 

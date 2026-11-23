@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import html
 import json
+import subprocess
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ARTIFACTS = ROOT / "artifacts"
 OUTPUT = ARTIFACTS / "pursuit_dashboard.html"
+HISTORY_STATUS = ROOT / "history" / "README.md"
 TARGET_FIRST = 160.0
 
 CSS = r"""
@@ -499,11 +501,67 @@ def render(data: dict) -> str:
     return "\n".join(parts)
 
 
+def _git_commit() -> str:
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        return result.stdout.strip() or "—"
+    except Exception:
+        return "—"
+
+
+def update_history_status(data: dict) -> bool:
+    """把当前基线刷进 history/README.md 的状态块（标记之间）。
+
+    这样每轮跑 `python -m snake3d.report` 时，改动历史里的「当前状态」自动
+    跟上，不需要手抄数字。标记缺失时静默跳过，不破坏文件。
+    """
+    if not HISTORY_STATUS.is_file():
+        return False
+    text = HISTORY_STATUS.read_text(encoding="utf-8")
+    begin = "<!-- STATUS:BEGIN"
+    end = "<!-- STATUS:END -->"
+    start = text.find(begin)
+    stop = text.find(end)
+    if start < 0 or stop < 0 or stop < start:
+        return False
+
+    best = data.get("best") or {}
+    body = (data.get("body") or {}).get("after", {})
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+    block = "\n".join(
+        [
+            f"{begin} 由 `python -m snake3d.report` 自动刷新，勿手改 -->",
+            f"- **更新时间**：{stamp}",
+            f"- **最新提交**：`{_git_commit()}`",
+            "- **2D 主线**：哈密顿回路 99.0 封顶、束搜索 98.0；`selftest.py` 7/7（本次刷新未复跑）。",
+            (
+                f"- **3D 追鼠**：10 局 **{num(best.get('first'))} 步**首次捕获 / "
+                f"均捕获 **{num(best.get('captures'), 2)}** / 碰撞 **{num(best.get('collisions'))}** / "
+                f"成功率 **{num(best.get('success'), 2)}**（最佳：{esc(best.get('name', '—'))}）；"
+                f"直线横向速度 **{num(body.get('lateral_speed_mps'), 3)} m/s**、"
+                f"头速 **{num(body.get('head_speed_mps'), 2)} m/s**。"
+            ),
+            end,
+        ]
+    )
+    HISTORY_STATUS.write_text(text[:start] + block + text[stop + len(end):], encoding="utf-8")
+    return True
+
+
 def main() -> int:
     data = collect()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(render(data), encoding="utf-8")
     print(f"dashboard written to {OUTPUT} ({OUTPUT.stat().st_size / 1024:.1f} KB)")
+    if update_history_status(data):
+        print(f"history status updated: {HISTORY_STATUS}")
     return 0
 
 

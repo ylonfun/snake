@@ -207,8 +207,8 @@ python run_snake3d_web.py
 
 ### 10.5 顺带发现的工程债（不阻塞主线）
 
-- `README.md` / `CHANGES.md` 里「36 / 37 个产品级 `.py`」已过时，顶层实有 **48 个**。
-- 43 项改动全部未提交；`CHANGES.md:5` 自述的「13 个 M + 1 个 ??」也已过期。
+- `README.md` / `history/CHANGES.md` 里「36 / 37 个产品级 `.py`」已过时，顶层实有 **48 个**。
+- 43 项改动全部未提交；`history/CHANGES.md` 第 5 行自述的「13 个 M + 1 个 ??」也已过期（该节写于 2026-11-21，仅作历史）。
 - 只写不读的产物：`successful_replay.npz`、各 `ppo*.zip`、`world_model*.pt`；`torch_models.termination_head` 训练目标恒 0（没有死亡终止）。
 - 6 份 `.codeartsdoer/plans/*/task.md` 没有状态字段，其中 `snake3d-evolution-bootstrap/task.md` 的 T2 重复两遍；这些设计文档描述旧接口，已在 README/CHANGES 声明失效。
 - `_scratch/` 仍有 168 个历史脚本带硬编码路径（上一轮有意保留）。
