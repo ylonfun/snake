@@ -184,6 +184,7 @@ snake-main/
 ├── history/                 # 全部改动记录：README.md 索引 + CHANGES.md 累计日志
 ├── SNAKE3D_PURSUIT.md       # 3D 追捕版接口、删除清单与实测（另一条独立实验线）
 ├── snake3d/                 # MuJoCo 3D 追鼠环境 + PPO / 进化 / 世界模型 + Web 视图
+├── demo_pursuit.py          # 3D 追鼠俯视实时演示（双击 启动追鼠演示.bat）
 ├── run_snake3d.py / run_snake3d_web.py  # 3D 桌面 / 网页入口
 ├── selftest.py               # 一键自检：依赖 / 存档 / 回路 / 满分局
 ├── benchmark.py              # 统一评测：三口径 × 全部训练权重
@@ -247,6 +248,7 @@ Windows 用户可双击 `启动贪吃蛇.bat`，或通过 `静默启动.vbs` 无
 | `python eval_three_goals.py` | 三目标评测（不死亡 / 吃苹果 / 路径效率） |
 | `python eval_topology_shortcuts.py` | 全局拓扑 + 抄近路的路径效率与多尺寸泛化评测 |
 | `python selftest.py` | 一键自检依赖、存档、回路与启动器 |
+| `python demo_pursuit.py` | 3D 追鼠俯视实时演示（自动随机开局，含得分/步数/路径与暂停重开） |
 | `python run_snake3d.py` / `python run_snake3d_web.py` | 3D 追捕桌面 / 网页演示（另一套依赖） |
 | `python -m snake3d.eval_pursuit --games 5` | 3D 纯追捕统一评测，主指标「首次捕获所用步数」 |
 
@@ -304,15 +306,16 @@ Windows 用户可双击 `启动贪吃蛇.bat`，或通过 `静默启动.vbs` 无
 `snake3d/` 是 2026-11-22 新增的**另一套项目**，与上面所有 2D 代码、checkpoint、评测口径互不共享：MuJoCo 物理仿真 + Gymnasium + PyTorch/SB3 + Three.js，8 节蛇身、连续动作、静态障碍物、会逃跑/返巢的老鼠，另有 GLFW 桌面视图和 WebSocket 网页仪表盘。
 
 2026-11-22 晚已按需求精简为**纯追鼠版**：删除危险区 / 奖励区 / 休息区与 health / energy / fatigue，动作从 `[转向, 速度, 休息]` 收敛为 `[转向, 速度]`，只保留「控制身体、尽快追到并吃掉老鼠」；障碍物保留。随后又修正了身体质量与关节伺服（每节 26.2→1.31 kg、关节力矩 ±2→±10 N·m、kp 5→20），直线速度 0.43→1.63 m/s。
-**2026-11-22 22:40 起，身体不再用开环正弦**：每个物理子步记录头部轨迹，各节按弧长贴在这条轨迹上跟随（path-following spine），关节加 0.5 阻尼、转向伺服 kv 10→20。直线行进时各节横向速度 **2.083 → 0.000 m/s**、头速 1.66→1.80 m/s、松舵后朝向漂移 118.4°→0°；10 局同口径：本能首次捕获 **51.4** 步、进化基因 **44.9** 步（成功率 1.0，旧纪录 63.0）。
+**2026-11-22 22:40 起，身体不再用开环正弦**：每个物理子步记录头部轨迹，各节按弧长贴在这条轨迹上跟随（path-following spine），关节加 0.5 阻尼、转向伺服 kv 10→20。直线行进时各节横向速度 **2.083 → 0.000 m/s**、头速 1.66→1.80 m/s、松舵后朝向漂移 118.4°→0°；10 局同口径：本能首次捕获 **51.2** 步、进化基因 **44.7** 步、均捕获 4.50、碰撞 90.4（成功率 1.0，旧纪录 63.0）。
 环境 `max_episode_steps` 默认改为 **0（不限时长）**，实时演示可以一直跑；评测/训练脚本的 `--max-episode-steps` 只是测量窗口。
 详细接口、两个坑（转向力矩死锁、`biasprm` 索引）与复现命令见 `SNAKE3D_PURSUIT.md` 第 14 节。
 
 ```bash
 # 依赖单独列在 snake3d/requirements.txt 与 requirements-web.txt
+python demo_pursuit.py           # 俯视实时演示（双击「启动追鼠演示.bat」等价）
 python run_snake3d.py            # 桌面 GLFW 演示
 python run_snake3d_web.py        # 网页：追鼠 + AI 自动演示 + 逐代仪表盘
-python -m snake3d.eval_pursuit --games 10 --genome artifacts/evolution_mouse_fast/best_genome.npz
+python -m snake3d.eval_pursuit --games 10 --genome artifacts/evolution_mouse_spine/best_genome.npz
 python -m snake3d.evolve --prey-type mouse --generations 20
 python -m snake3d.report         # 生成实验看板 artifacts/pursuit_dashboard.html
 ```
