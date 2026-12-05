@@ -341,7 +341,8 @@ def parse_search_plan(text: str) -> list[tuple[float, ...]]:
             actions.append(("steer", math.nan))
             continue
         values = tuple(float(value) for value in parts[1:])
-        expected = {"spin": 1, "nav": 2, "navif": 2, "navlast": 0, "steer": 1, "hold": 1}.get(kind)
+        expected = {"spin": 1, "nav": 2, "navif": 2, "navlast": 0, "steer": 1, "hold": 1,
+                    "prep": 0}.get(kind)
         if expected is None or len(values) != expected:
             raise ValueError(f"bad search plan step {token!r} in {text!r}")
         actions.append((kind, *values))  # type: ignore[arg-type]
@@ -367,6 +368,11 @@ class SearchPlan:
         self.config = config
         limit = config.max_episode_steps
         self.prep_steps = int(round(limit * config.prep_fraction)) if limit > 0 else 0
+        # ``prep`` 标记（2026-12-05）：准备阶段的目击也记下位置（`last_seen`），
+        # 但**不算**「见过鼠」——条件块该搜还是要搜。准备阶段猫被冻结、只按计划自转，
+        # 这 5.76 s 里扫到的鼠是「开场最后一次位置」，对 `navlast` 有用；若把它当成
+        # 「已经见过、不用搜了」，实测反而害了下半场的鼠（见 CHANGES 第 46 节）。
+        self.count_prep = any(step[0] == "prep" for step in self.actions)
         self._nav: NavMap | None = None
         self.follower: PathFollower | None = None
         self.reset()
@@ -495,6 +501,10 @@ class SearchPlan:
                 self.last_turn, self.last_speed = float(step[1]), 1.0
                 self.index += 1
                 break
+            if kind == "prep":
+                # 只是标记（让准备阶段的目击算数），本身不产生动作
+                self.index += 1
+                continue
             if kind == "hold":
                 if self.hold_steps < int(round(float(step[1]) / self.config.dt)):
                     self.hold_steps += 1
@@ -541,11 +551,28 @@ class CatPolicy:
         self.memory_dim = memory
         self.state = np.zeros(memory, dtype=np.float64)
         self.patrol = bool(patrol)
-        self.search = SearchPlan(plan or DEFAULT_SEARCH_PLAN, config) if patrol else None
+        # 计划循环（2026-12-05）：``plan`` 里用 ``||`` 分隔多套计划时，每局 reset 换下一套，
+        # 用于「按局混合」的稳健策略（单套计划对某类对手必胜、对另一类必败，交替能把
+        # 最差情况从 33.7% 抬到 64.3%，见 CHANGES 第 46 节）。不用随机源，评测可复现。
+        self.plan_texts = (
+            [part.strip() for part in plan.split("||") if part.strip()] if plan else []
+        )
+        self.plan_cycle = len(self.plan_texts) > 1
+        self._game_index = 0
+        self.search = (
+            SearchPlan(self.plan_texts[0] if self.plan_cycle
+                       else (plan or DEFAULT_SEARCH_PLAN), config) if patrol else None
+        )
 
     def reset(self) -> None:
         self.state[:] = 0.0
         if self.search is not None:
+            if self.plan_cycle:
+                # 每局换下一套计划：300 局正好各 150 局（按局交替，不用随机源）
+                self._game_index += 1
+                text = self.plan_texts[self._game_index % len(self.plan_texts)]
+                if text != self.search.text:
+                    self.search = SearchPlan(text, self.config)
             self.search.reset()
 
     def act(self, observation: np.ndarray) -> np.ndarray:
@@ -557,17 +584,21 @@ class CatPolicy:
             search.visible_last = True
             # clock 在 env.step 之前 +1，所以手里的观测来自第 clock-1 步；环境判定
             # 「第 s 步还在准备阶段」是 s <= prep_steps，这里等价于 clock > prep_steps + 1
-            if search.clock > search.prep_steps + 1:
-                # 只记追捕阶段的目击；鼠的绝对位置由观测反算
+            # （计划里带 ``prep`` 标记时，准备阶段的目击也记下位置，但不算「见过鼠」）
+            in_hunt = search.clock > search.prep_steps + 1
+            if in_hunt or search.count_prep:
+                # 鼠的绝对位置由观测反算
                 # （头位置尺度 = 场半径，鼠位移尺度 = 2 × 场半径）
                 arena = search.config.arena_half_size
-                search.seen_hunt = True
                 search.last_seen = (
                     (float(observation[0]) - 0.5) * 2.0 * arena
                     + (float(observation[6]) - 0.5) * 4.0 * arena,
                     (float(observation[1]) - 0.5) * 2.0 * arena
                     + (float(observation[7]) - 0.5) * 4.0 * arena,
                 )
+                if in_hunt:
+                    # 只把追捕阶段的目击算作「见过鼠」：条件块 navif 靠这个决定搜不搜
+                    search.seen_hunt = True
         features = _policy_features(observation, self.config)
         if self.memory_dim:
             sources = features[list(MEMORY_SOURCES)]

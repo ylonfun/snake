@@ -1,0 +1,2178 @@
+[
+ {
+  "name": "pure-center",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 226,
+  "win_rate": 0.7533333333333333,
+  "never_saw": 0.17,
+  "saw_but_lost": 0.07666666666666666,
+  "first_visible_median_seen": 21.0,
+  "mean_win_steps": 159.58407079646017,
+  "collisions_mean": 0.43666666666666665,
+  "replans_mean": 0.0,
+  "by_plan": {
+   "spin 6.283; steer auto": {
+    "games": 300,
+    "win_rate": 0.7533333333333333
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 6,
+   "左下": 34,
+   "右下": 31,
+   "右上": 3
+  },
+  "never_seen_clusters_1p6m": {
+   "(+6,-8)": 4,
+   "(+6,-6)": 4,
+   "(+3,-6)": 4,
+   "(+5,-6)": 3,
+   "(-6,-8)": 2,
+   "(+2,-6)": 2
+  }
+ },
+ {
+  "name": "pure-block",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 184,
+  "win_rate": 0.6133333333333333,
+  "never_saw": 0.2733333333333333,
+  "saw_but_lost": 0.11333333333333333,
+  "first_visible_median_seen": 15.5,
+  "mean_win_steps": 152.8858695652174,
+  "collisions_mean": 2.1066666666666665,
+  "replans_mean": 0.4866666666666667,
+  "by_plan": {
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto": {
+    "games": 300,
+    "win_rate": 0.6133333333333333
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右上": 32,
+   "左上": 37,
+   "左下": 29,
+   "右下": 18
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-3,+6)": 5,
+   "(+6,+2)": 3,
+   "(-5,+3)": 3,
+   "(+0,+6)": 3
+  }
+ },
+ {
+  "name": "mix5050",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; steer auto",
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto"
+  ],
+  "weights": [
+   0.5,
+   0.5
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 213,
+  "win_rate": 0.71,
+  "never_saw": 0.19,
+  "saw_but_lost": 0.1,
+  "first_visible_median_seen": 20.0,
+  "mean_win_steps": 159.33802816901408,
+  "collisions_mean": 1.4866666666666666,
+  "replans_mean": 0.23333333333333334,
+  "by_plan": {
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto": {
+    "games": 143,
+    "win_rate": 0.6223776223776224
+   },
+   "spin 6.283; steer auto": {
+    "games": 157,
+    "win_rate": 0.7898089171974523
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 16,
+   "左下": 32,
+   "右上": 17,
+   "右下": 22
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,+6)": 3,
+   "(+6,+2)": 3,
+   "(+6,-8)": 3,
+   "(-3,-5)": 2,
+   "(-3,+6)": 2,
+   "(+3,+6)": 2
+  }
+ },
+ {
+  "name": "mix3070",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; steer auto",
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto"
+  ],
+  "weights": [
+   0.3,
+   0.7
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 207,
+  "win_rate": 0.69,
+  "never_saw": 0.20333333333333334,
+  "saw_but_lost": 0.10666666666666667,
+  "first_visible_median_seen": 20.0,
+  "mean_win_steps": 158.16425120772948,
+  "collisions_mean": 1.72,
+  "replans_mean": 0.31666666666666665,
+  "by_plan": {
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto": {
+    "games": 204,
+    "win_rate": 0.6470588235294118
+   },
+   "spin 6.283; steer auto": {
+    "games": 96,
+    "win_rate": 0.78125
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 20,
+   "左下": 32,
+   "右上": 23,
+   "右下": 18
+  },
+  "never_seen_clusters_1p6m": {
+   "(-3,+6)": 4,
+   "(-8,+6)": 3,
+   "(+6,+2)": 3,
+   "(+0,+6)": 3,
+   "(-3,-5)": 2,
+   "(-6,+5)": 2
+  }
+ },
+ {
+  "name": "mix7030",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; steer auto",
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto"
+  ],
+  "weights": [
+   0.7,
+   0.3
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 217,
+  "win_rate": 0.7233333333333334,
+  "never_saw": 0.18,
+  "saw_but_lost": 0.09666666666666666,
+  "first_visible_median_seen": 20.0,
+  "mean_win_steps": 159.33179723502303,
+  "collisions_mean": 1.2066666666666668,
+  "replans_mean": 0.14666666666666667,
+  "by_plan": {
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto": {
+    "games": 90,
+    "win_rate": 0.6111111111111112
+   },
+   "spin 6.283; steer auto": {
+    "games": 210,
+    "win_rate": 0.7714285714285715
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 13,
+   "左下": 32,
+   "右上": 12,
+   "右下": 26
+  },
+  "never_seen_clusters_1p6m": {
+   "(+6,+2)": 3,
+   "(+6,-8)": 3,
+   "(+3,-6)": 3,
+   "(-8,+6)": 2,
+   "(+3,+6)": 2,
+   "(+3,-2)": 2
+  }
+ },
+ {
+  "name": "alternate",
+  "scheme": "alternate",
+  "plans": [
+   "spin 6.283; steer auto",
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto"
+  ],
+  "weights": [
+   0.5,
+   0.5
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 211,
+  "win_rate": 0.7033333333333334,
+  "never_saw": 0.2,
+  "saw_but_lost": 0.09666666666666666,
+  "first_visible_median_seen": 20.0,
+  "mean_win_steps": 157.8009478672986,
+  "collisions_mean": 1.2333333333333334,
+  "replans_mean": 0.26,
+  "by_plan": {
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto": {
+    "games": 150,
+    "win_rate": 0.6
+   },
+   "spin 6.283; steer auto": {
+    "games": 150,
+    "win_rate": 0.8066666666666666
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 21,
+   "左下": 29,
+   "右上": 16,
+   "右下": 23
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,+6)": 3,
+   "(+3,-6)": 3,
+   "(+6,+2)": 2,
+   "(-6,+6)": 2,
+   "(-3,+5)": 2,
+   "(-6,+5)": 2
+  }
+ },
+ {
+  "name": "chunked",
+  "scheme": "block",
+  "plans": [
+   "spin 6.283; steer auto",
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto"
+  ],
+  "weights": [
+   0.5,
+   0.5
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 206,
+  "win_rate": 0.6866666666666666,
+  "never_saw": 0.23,
+  "saw_but_lost": 0.08333333333333333,
+  "first_visible_median_seen": 20.0,
+  "mean_win_steps": 157.40776699029126,
+  "collisions_mean": 0.9133333333333333,
+  "replans_mean": 0.24666666666666667,
+  "by_plan": {
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto": {
+    "games": 150,
+    "win_rate": 0.6133333333333333
+   },
+   "spin 6.283; steer auto": {
+    "games": 150,
+    "win_rate": 0.76
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右下": 22,
+   "左上": 18,
+   "左下": 33,
+   "右上": 21
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 4,
+   "(+5,-6)": 3,
+   "(+6,+6)": 2,
+   "(-3,+6)": 2,
+   "(+6,+5)": 2,
+   "(+0,+3)": 2
+  }
+ },
+ {
+  "name": "randY",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": [
+   -8.0,
+   -2.0
+  ],
+  "games": 300,
+  "wins": 189,
+  "win_rate": 0.63,
+  "never_saw": 0.2733333333333333,
+  "saw_but_lost": 0.09666666666666666,
+  "first_visible_median_seen": 15.5,
+  "mean_win_steps": 152.86243386243387,
+  "collisions_mean": 1.9466666666666668,
+  "replans_mean": 0.4866666666666667,
+  "by_plan": {
+   "spin 6.283; navif 0 -2.03; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -2.04; spin 6.283; steer auto": {
+    "games": 3,
+    "win_rate": 0.3333333333333333
+   },
+   "spin 6.283; navif 0 -2.08; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.11; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.14; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.22; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.24; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.26; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -2.27; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -2.30; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.31; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -2.36; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.37; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -2.42; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -2.44; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -2.51; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.55; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -2.57; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -2.60; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -2.61; spin 6.283; steer auto": {
+    "games": 3,
+    "win_rate": 0.3333333333333333
+   },
+   "spin 6.283; navif 0 -2.62; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -2.63; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.64; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.65; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -2.67; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.73; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.78; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -2.79; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.81; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -2.84; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.86; spin 6.283; steer auto": {
+    "games": 3,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.87; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.91; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.93; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -2.96; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -3.08; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.09; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.11; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.13; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -3.17; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -3.18; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.22; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.23; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.24; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.25; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.30; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.36; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.38; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.40; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -3.41; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.48; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.52; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.53; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -3.54; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -3.57; spin 6.283; steer auto": {
+    "games": 3,
+    "win_rate": 0.6666666666666666
+   },
+   "spin 6.283; navif 0 -3.63; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.67; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -3.71; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -3.73; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -3.76; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -3.78; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -3.79; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.82; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -3.83; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -3.88; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.90; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -3.92; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.95; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.97; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -3.99; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.08; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.10; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.11; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -4.13; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -4.14; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.18; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -4.20; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.23; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.25; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.26; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.29; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.30; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.31; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -4.33; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.36; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -4.39; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -4.42; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -4.44; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.48; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.53; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -4.55; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.59; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -4.67; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -4.70; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.72; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.73; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -4.77; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.80; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -4.82; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.86; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -4.88; spin 6.283; steer auto": {
+    "games": 3,
+    "win_rate": 0.6666666666666666
+   },
+   "spin 6.283; navif 0 -4.93; spin 6.283; steer auto": {
+    "games": 3,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.14; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.16; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -5.17; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.18; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -5.23; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -5.24; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -5.26; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -5.28; spin 6.283; steer auto": {
+    "games": 3,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.34; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -5.37; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.39; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -5.42; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.43; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.47; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.50; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -5.51; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -5.53; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.54; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.58; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -5.62; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.63; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.64; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -5.74; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.76; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.77; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.78; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.80; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.81; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.84; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.87; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.89; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.90; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.91; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.97; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.98; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -5.99; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.00; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.01; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.03; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.04; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.07; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.10; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.11; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.13; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.14; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.16; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.17; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.18; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -6.19; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.20; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.21; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.26; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.29; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.31; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.34; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.36; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.37; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -6.38; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -6.39; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.41; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.42; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.45; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.46; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.48; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.49; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.55; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.61; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.63; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.65; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.69; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.70; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.71; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.76; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.77; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.78; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -6.83; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.86; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.90; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -6.93; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.95; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -6.98; spin 6.283; steer auto": {
+    "games": 3,
+    "win_rate": 0.3333333333333333
+   },
+   "spin 6.283; navif 0 -6.99; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.01; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.02; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.04; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.05; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.08; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.12; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.17; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.18; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.19; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.25; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.26; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.27; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.28; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.30; spin 6.283; steer auto": {
+    "games": 3,
+    "win_rate": 0.3333333333333333
+   },
+   "spin 6.283; navif 0 -7.32; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.33; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -7.35; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.36; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.39; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.40; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.41; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.45; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.50; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -7.52; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -7.55; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.58; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.59; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.62; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.63; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.64; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.67; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.73; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.74; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -7.75; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -7.76; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.81; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.82; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.85; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.86; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.87; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.88; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   },
+   "spin 6.283; navif 0 -7.89; spin 6.283; steer auto": {
+    "games": 2,
+    "win_rate": 0.5
+   },
+   "spin 6.283; navif 0 -7.91; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 0.0
+   },
+   "spin 6.283; navif 0 -7.93; spin 6.283; steer auto": {
+    "games": 1,
+    "win_rate": 1.0
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 37,
+   "右上": 30,
+   "左下": 30,
+   "右下": 14
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-8,-8)": 5,
+   "(-3,+6)": 5,
+   "(-5,+3)": 3,
+   "(+0,+5)": 3
+  }
+ },
+ {
+  "name": "prep-block",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 6.283; navif 0 -7; spin 6.283; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 188,
+  "win_rate": 0.6266666666666667,
+  "never_saw": 0.28,
+  "saw_but_lost": 0.09333333333333334,
+  "first_visible_median_seen": 15.0,
+  "mean_win_steps": 153.31914893617022,
+  "collisions_mean": 1.2966666666666666,
+  "replans_mean": 0.4166666666666667,
+  "by_plan": {
+   "prep; spin 6.283; navif 0 -7; spin 6.283; steer auto": {
+    "games": 300,
+    "win_rate": 0.6266666666666667
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右上": 26,
+   "左上": 36,
+   "左下": 30,
+   "右下": 20
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-3,+6)": 4,
+   "(+6,+2)": 3,
+   "(-5,+3)": 3,
+   "(+0,+5)": 3
+  }
+ },
+ {
+  "name": "prep+navlast",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 6.283; navlast; navif 0 -7; spin 6.283; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 195,
+  "win_rate": 0.65,
+  "never_saw": 0.25,
+  "saw_but_lost": 0.1,
+  "first_visible_median_seen": 19.0,
+  "mean_win_steps": 155.02051282051283,
+  "collisions_mean": 1.7433333333333334,
+  "replans_mean": 0.5133333333333333,
+  "by_plan": {
+   "prep; spin 6.283; navlast; navif 0 -7; spin 6.283; steer auto": {
+    "games": 300,
+    "win_rate": 0.65
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右上": 26,
+   "左上": 38,
+   "左下": 28,
+   "右下": 13
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-3,+6)": 5,
+   "(+6,+2)": 3,
+   "(-5,+3)": 3,
+   "(+0,+5)": 3
+  }
+ },
+ {
+  "name": "sweep34",
+  "scheme": "iid",
+  "plans": [
+   "spin 3.14; nav 0 -6; spin 3.14; nav 0 6; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 201,
+  "win_rate": 0.67,
+  "never_saw": 0.13333333333333333,
+  "saw_but_lost": 0.19666666666666666,
+  "first_visible_median_seen": 21.0,
+  "mean_win_steps": 157.55223880597015,
+  "collisions_mean": 1.68,
+  "replans_mean": 1.1166666666666667,
+  "by_plan": {
+   "spin 3.14; nav 0 -6; spin 3.14; nav 0 6; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.67
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 34,
+   "左下": 30,
+   "右上": 24,
+   "右下": 11
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-6)": 4,
+   "(-8,-8)": 4,
+   "(-8,+6)": 2,
+   "(-3,-5)": 2,
+   "(-8,-2)": 2,
+   "(-5,-3)": 2
+  }
+ },
+ {
+  "name": "sweep63",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; nav 0 -6; spin 6.283; nav 0 6; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 190,
+  "win_rate": 0.6333333333333333,
+  "never_saw": 0.2633333333333333,
+  "saw_but_lost": 0.10333333333333333,
+  "first_visible_median_seen": 18.0,
+  "mean_win_steps": 154.2842105263158,
+  "collisions_mean": 1.7233333333333334,
+  "replans_mean": 0.84,
+  "by_plan": {
+   "spin 6.283; nav 0 -6; spin 6.283; nav 0 6; steer auto": {
+    "games": 300,
+    "win_rate": 0.6333333333333333
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右上": 32,
+   "左上": 37,
+   "左下": 30,
+   "右下": 11
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-8,-8)": 5,
+   "(-3,+6)": 5,
+   "(-8,-6)": 3,
+   "(+6,+2)": 3
+  }
+ },
+ {
+  "name": "sweep31",
+  "scheme": "iid",
+  "plans": [
+   "spin 3.14; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 223,
+  "win_rate": 0.7433333333333333,
+  "never_saw": 0.11333333333333333,
+  "saw_but_lost": 0.14333333333333334,
+  "first_visible_median_seen": 22.0,
+  "mean_win_steps": 162.92376681614348,
+  "collisions_mean": 1.7933333333333332,
+  "replans_mean": 1.0466666666666666,
+  "by_plan": {
+   "spin 3.14; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.7433333333333333
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 30,
+   "左下": 30,
+   "右上": 9,
+   "右下": 8
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 4,
+   "(-8,-6)": 3,
+   "(-3,-5)": 2,
+   "(-8,-2)": 2,
+   "(-5,-3)": 2,
+   "(-8,-5)": 2
+  }
+ },
+ {
+  "name": "huntscan2s",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; spin 6.283; navif 0 -6; spin 6.283; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 189,
+  "win_rate": 0.63,
+  "never_saw": 0.27,
+  "saw_but_lost": 0.1,
+  "first_visible_median_seen": 16.0,
+  "mean_win_steps": 152.88888888888889,
+  "collisions_mean": 0.94,
+  "replans_mean": 0.4266666666666667,
+  "by_plan": {
+   "spin 6.283; spin 6.283; navif 0 -6; spin 6.283; steer auto": {
+    "games": 300,
+    "win_rate": 0.63
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右上": 30,
+   "左上": 32,
+   "左下": 28,
+   "右下": 21
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-8,-8)": 5,
+   "(-3,+6)": 4,
+   "(-5,+3)": 3,
+   "(+0,+6)": 3
+  }
+ },
+ {
+  "name": "dial90",
+  "scheme": "iid",
+  "plans": [
+   "spin 1.57; navif 0 -6; spin 6.283; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 161,
+  "win_rate": 0.5366666666666666,
+  "never_saw": 0.3466666666666667,
+  "saw_but_lost": 0.11666666666666667,
+  "first_visible_median_seen": 20.0,
+  "mean_win_steps": 154.2049689440994,
+  "collisions_mean": 2.6266666666666665,
+  "replans_mean": 0.81,
+  "by_plan": {
+   "spin 1.57; navif 0 -6; spin 6.283; steer auto": {
+    "games": 300,
+    "win_rate": 0.5366666666666666
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右上": 30,
+   "右下": 12,
+   "左上": 48,
+   "左下": 49
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,+6)": 7,
+   "(-8,-8)": 6,
+   "(-6,+5)": 6,
+   "(-3,+6)": 5,
+   "(-8,-6)": 4,
+   "(-8,-2)": 4
+  }
+ },
+ {
+  "name": "dial180",
+  "scheme": "iid",
+  "plans": [
+   "spin 3.14; navif 0 -6; spin 6.283; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 191,
+  "win_rate": 0.6366666666666667,
+  "never_saw": 0.2866666666666667,
+  "saw_but_lost": 0.07666666666666666,
+  "first_visible_median_seen": 15.0,
+  "mean_win_steps": 153.09947643979058,
+  "collisions_mean": 1.81,
+  "replans_mean": 0.65,
+  "by_plan": {
+   "spin 3.14; navif 0 -6; spin 6.283; steer auto": {
+    "games": 300,
+    "win_rate": 0.6366666666666667
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右上": 34,
+   "左上": 38,
+   "左下": 28,
+   "右下": 9
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-3,+6)": 5,
+   "(-8,-6)": 4,
+   "(-8,-8)": 4,
+   "(+3,+6)": 4
+  }
+ },
+ {
+  "name": "dial90d7",
+  "scheme": "iid",
+  "plans": [
+   "spin 1.57; navif 0 -7; spin 6.283; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 172,
+  "win_rate": 0.5733333333333334,
+  "never_saw": 0.31,
+  "saw_but_lost": 0.11666666666666667,
+  "first_visible_median_seen": 20.0,
+  "mean_win_steps": 161.01162790697674,
+  "collisions_mean": 1.97,
+  "replans_mean": 0.81,
+  "by_plan": {
+   "spin 1.57; navif 0 -7; spin 6.283; steer auto": {
+    "games": 300,
+    "win_rate": 0.5733333333333334
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右上": 33,
+   "右下": 15,
+   "左上": 48,
+   "左下": 32
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,+6)": 7,
+   "(-6,+5)": 6,
+   "(-3,+6)": 5,
+   "(-5,+3)": 4,
+   "(-3,-5)": 3,
+   "(+6,+2)": 3
+  }
+ },
+ {
+  "name": "mix3even",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; steer auto",
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto",
+   "spin 3.14; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto"
+  ],
+  "weights": [
+   0.34,
+   0.33,
+   0.33
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 223,
+  "win_rate": 0.7433333333333333,
+  "never_saw": 0.15333333333333332,
+  "saw_but_lost": 0.10333333333333333,
+  "first_visible_median_seen": 21.0,
+  "mean_win_steps": 161.28699551569505,
+  "collisions_mean": 1.5366666666666666,
+  "replans_mean": 0.46,
+  "by_plan": {
+   "spin 3.14; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto": {
+    "games": 97,
+    "win_rate": 0.7525773195876289
+   },
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto": {
+    "games": 88,
+    "win_rate": 0.6818181818181818
+   },
+   "spin 6.283; steer auto": {
+    "games": 115,
+    "win_rate": 0.782608695652174
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 18,
+   "左下": 32,
+   "右下": 15,
+   "右上": 12
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 4,
+   "(-3,+6)": 3,
+   "(+6,-8)": 3,
+   "(-3,-5)": 2,
+   "(+2,+0)": 2,
+   "(-5,-6)": 1
+  }
+ },
+ {
+  "name": "alt3",
+  "scheme": "alternate",
+  "plans": [
+   "spin 6.283; steer auto",
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto",
+   "spin 3.14; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 216,
+  "win_rate": 0.72,
+  "never_saw": 0.15666666666666668,
+  "saw_but_lost": 0.12333333333333334,
+  "first_visible_median_seen": 21.0,
+  "mean_win_steps": 160.69444444444446,
+  "collisions_mean": 1.6566666666666667,
+  "replans_mean": 0.54,
+  "by_plan": {
+   "spin 3.14; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto": {
+    "games": 100,
+    "win_rate": 0.77
+   },
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto": {
+    "games": 100,
+    "win_rate": 0.61
+   },
+   "spin 6.283; steer auto": {
+    "games": 100,
+    "win_rate": 0.78
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左下": 30,
+   "左上": 21,
+   "右下": 19,
+   "右上": 14
+  },
+  "never_seen_clusters_1p6m": {
+   "(-3,-8)": 2,
+   "(-3,-5)": 2,
+   "(-8,-8)": 2,
+   "(-3,+6)": 2,
+   "(+3,+6)": 2,
+   "(+5,-6)": 2
+  }
+ },
+ {
+  "name": "probe31",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; navif 0 -6; spin 3.14; nav 0 -1; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 193,
+  "win_rate": 0.6433333333333333,
+  "never_saw": 0.19666666666666666,
+  "saw_but_lost": 0.16,
+  "first_visible_median_seen": 20.0,
+  "mean_win_steps": 155.9222797927461,
+  "collisions_mean": 1.8066666666666666,
+  "replans_mean": 0.83,
+  "by_plan": {
+   "spin 6.283; navif 0 -6; spin 3.14; nav 0 -1; steer auto": {
+    "games": 300,
+    "win_rate": 0.6433333333333333
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右上": 29,
+   "左上": 34,
+   "左下": 30,
+   "右下": 14
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-3,+6)": 5,
+   "(+6,+2)": 3,
+   "(-5,+3)": 3,
+   "(+3,+6)": 3
+  }
+ },
+ {
+  "name": "probe63",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; navif 0 -6; spin 6.283; nav 0 0; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 190,
+  "win_rate": 0.6333333333333333,
+  "never_saw": 0.2633333333333333,
+  "saw_but_lost": 0.10333333333333333,
+  "first_visible_median_seen": 18.0,
+  "mean_win_steps": 154.18947368421053,
+  "collisions_mean": 1.88,
+  "replans_mean": 0.8133333333333334,
+  "by_plan": {
+   "spin 6.283; navif 0 -6; spin 6.283; nav 0 0; steer auto": {
+    "games": 300,
+    "win_rate": 0.6333333333333333
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右上": 31,
+   "左上": 37,
+   "左下": 30,
+   "右下": 12
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-8,-8)": 5,
+   "(-3,+6)": 5,
+   "(-8,-6)": 3,
+   "(+6,+2)": 3
+  }
+ },
+ {
+  "name": "hedge4",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; nav 0 -4; spin 3.14; nav 0 0; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 198,
+  "win_rate": 0.66,
+  "never_saw": 0.19333333333333333,
+  "saw_but_lost": 0.14666666666666667,
+  "first_visible_median_seen": 20.0,
+  "mean_win_steps": 156.3030303030303,
+  "collisions_mean": 2.1533333333333333,
+  "replans_mean": 0.8633333333333333,
+  "by_plan": {
+   "spin 6.283; nav 0 -4; spin 3.14; nav 0 0; steer auto": {
+    "games": 300,
+    "win_rate": 0.66
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 34,
+   "左下": 32,
+   "右上": 21,
+   "右下": 15
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-3,+6)": 4,
+   "(+6,+2)": 3,
+   "(+0,+5)": 3,
+   "(-5,+3)": 3
+  }
+ },
+ {
+  "name": "hedge5",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; nav 0 -5; spin 3.14; nav 0 0; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 197,
+  "win_rate": 0.6566666666666666,
+  "never_saw": 0.23666666666666666,
+  "saw_but_lost": 0.10666666666666667,
+  "first_visible_median_seen": 20.0,
+  "mean_win_steps": 157.0507614213198,
+  "collisions_mean": 3.38,
+  "replans_mean": 0.86,
+  "by_plan": {
+   "spin 6.283; nav 0 -5; spin 3.14; nav 0 0; steer auto": {
+    "games": 300,
+    "win_rate": 0.6566666666666666
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 34,
+   "左下": 32,
+   "右上": 25,
+   "右下": 12
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-8,-8)": 5,
+   "(-3,+6)": 5,
+   "(+6,+2)": 3,
+   "(-5,+3)": 3
+  }
+ },
+ {
+  "name": "sweep31s2001",
+  "scheme": "iid",
+  "plans": [
+   "spin 3.14; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 223,
+  "win_rate": 0.7433333333333333,
+  "never_saw": 0.11333333333333333,
+  "saw_but_lost": 0.14333333333333334,
+  "first_visible_median_seen": 22.0,
+  "mean_win_steps": 163.01793721973095,
+  "collisions_mean": 1.7933333333333332,
+  "replans_mean": 1.0466666666666666,
+  "by_plan": {
+   "spin 3.14; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.7433333333333333
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 30,
+   "左下": 30,
+   "右上": 9,
+   "右下": 8
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 4,
+   "(-8,-6)": 3,
+   "(-3,-5)": 2,
+   "(-8,-2)": 2,
+   "(-5,-3)": 2,
+   "(-8,-5)": 2
+  }
+ },
+ {
+  "name": "mix3even2001",
+  "scheme": "iid",
+  "plans": [
+   "spin 6.283; steer auto",
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto",
+   "spin 3.14; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto"
+  ],
+  "weights": [
+   0.34,
+   0.33,
+   0.33
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 202,
+  "win_rate": 0.6733333333333333,
+  "never_saw": 0.19333333333333333,
+  "saw_but_lost": 0.13333333333333333,
+  "first_visible_median_seen": 20.0,
+  "mean_win_steps": 156.3118811881188,
+  "collisions_mean": 2.2533333333333334,
+  "replans_mean": 0.49666666666666665,
+  "by_plan": {
+   "spin 3.14; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto": {
+    "games": 109,
+    "win_rate": 0.7431192660550459
+   },
+   "spin 6.283; navif 0 -7; spin 6.283; steer auto": {
+    "games": 79,
+    "win_rate": 0.5063291139240507
+   },
+   "spin 6.283; steer auto": {
+    "games": 112,
+    "win_rate": 0.7232142857142857
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左下": 30,
+   "左上": 28,
+   "右下": 23,
+   "右上": 17
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,+6)": 4,
+   "(+6,+2)": 3,
+   "(-8,-8)": 2,
+   "(-8,-6)": 2,
+   "(+0,-5)": 2,
+   "(-5,-3)": 2
+  }
+ },
+ {
+  "name": "prep+sweep",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 3.14; navlast; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 225,
+  "win_rate": 0.75,
+  "never_saw": 0.11666666666666667,
+  "saw_but_lost": 0.13333333333333333,
+  "first_visible_median_seen": 22.0,
+  "mean_win_steps": 161.54666666666665,
+  "collisions_mean": 1.6466666666666667,
+  "replans_mean": 1.02,
+  "by_plan": {
+   "prep; spin 3.14; navlast; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.75
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 30,
+   "左下": 30,
+   "右下": 9,
+   "右上": 6
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 4,
+   "(-8,-6)": 3,
+   "(-3,-5)": 2,
+   "(-8,-2)": 2,
+   "(-5,-3)": 2,
+   "(-8,-5)": 2
+  }
+ },
+ {
+  "name": "prep+south",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 6.283; navlast; nav 0 -6; spin 6.283; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 200,
+  "win_rate": 0.6666666666666666,
+  "never_saw": 0.27666666666666667,
+  "saw_but_lost": 0.056666666666666664,
+  "first_visible_median_seen": 15.0,
+  "mean_win_steps": 156.235,
+  "collisions_mean": 1.4733333333333334,
+  "replans_mean": 0.5166666666666667,
+  "by_plan": {
+   "prep; spin 6.283; navlast; nav 0 -6; spin 6.283; steer auto": {
+    "games": 300,
+    "win_rate": 0.6666666666666666
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右上": 25,
+   "左上": 38,
+   "左下": 29,
+   "右下": 8
+  },
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-8,-8)": 5,
+   "(-3,+6)": 5,
+   "(-8,-6)": 3,
+   "(-5,+3)": 3
+  }
+ },
+ {
+  "name": "prep+sweeps2001",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 3.14; navlast; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 225,
+  "win_rate": 0.75,
+  "never_saw": 0.11666666666666667,
+  "saw_but_lost": 0.13333333333333333,
+  "first_visible_median_seen": 22.0,
+  "mean_win_steps": 161.64,
+  "collisions_mean": 1.6466666666666667,
+  "replans_mean": 1.02,
+  "by_plan": {
+   "prep; spin 3.14; navlast; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.75
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 30,
+   "左下": 30,
+   "右下": 9,
+   "右上": 6
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 4,
+   "(-8,-6)": 3,
+   "(-3,-5)": 2,
+   "(-8,-2)": 2,
+   "(-5,-3)": 2,
+   "(-8,-5)": 2
+  }
+ },
+ {
+  "name": "prepsweep6",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 3.14; navlast; nav 0 -6; spin 3.14; nav 0 6; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 210,
+  "win_rate": 0.7,
+  "never_saw": 0.13333333333333333,
+  "saw_but_lost": 0.16666666666666666,
+  "first_visible_median_seen": 21.0,
+  "mean_win_steps": 158.05714285714285,
+  "collisions_mean": 1.55,
+  "replans_mean": 1.0533333333333332,
+  "by_plan": {
+   "prep; spin 3.14; navlast; nav 0 -6; spin 3.14; nav 0 6; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.7
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 34,
+   "左下": 30,
+   "右上": 17,
+   "右下": 9
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-6)": 4,
+   "(-8,-8)": 4,
+   "(-8,+6)": 2,
+   "(-3,-5)": 2,
+   "(-8,-2)": 2,
+   "(-5,-3)": 2
+  }
+ },
+ {
+  "name": "prepsweepN",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 3.14; navlast; nav 0 5; spin 3.14; nav 0 -5; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 199,
+  "win_rate": 0.6633333333333333,
+  "never_saw": 0.14333333333333334,
+  "saw_but_lost": 0.19333333333333333,
+  "first_visible_median_seen": 42.0,
+  "mean_win_steps": 164.22613065326632,
+  "collisions_mean": 0.8066666666666666,
+  "replans_mean": 1.1433333333333333,
+  "by_plan": {
+   "prep; spin 3.14; navlast; nav 0 5; spin 3.14; nav 0 -5; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.6633333333333333
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "右下": 48,
+   "左下": 44,
+   "左上": 9
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 5,
+   "(-8,-6)": 4,
+   "(-8,-5)": 3,
+   "(-6,-8)": 2,
+   "(-8,-2)": 2,
+   "(-5,-3)": 2
+  }
+ }
+]

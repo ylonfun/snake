@@ -74,6 +74,10 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--seed", type=int, default=2000)
     parser.add_argument("--genome", type=Path, default=None, help="可选：待评的猫基因")
     parser.add_argument(
+        "--search-plan", default=None,
+        help="覆盖 --genome 基因里的搜索计划（多套用 || 分隔、按局交替，测「按局混合」用）",
+    )
+    parser.add_argument(
         "--mouse-genome", type=Path, default=None,
         help="可选：待评的鼠基因（用内置本能猫去抓它，看它能活多少局）",
     )
@@ -204,10 +208,14 @@ def _build_policies(args: argparse.Namespace, config: CatMouseConfig, obs_dim: i
             policies.append((f"{label}({genome.parent.name})", act, None))
     if args.genome is not None:
         weights, bias = load_genome(args.genome, config)
+        plan = args.search_plan or genome_search_plan(args.genome)
+        label = f"指定猫基因({args.genome.parent.name}/{args.genome.name})"
+        if args.search_plan:
+            label += "·自定义计划"
         policies.append(
             (
-                f"指定猫基因({args.genome.parent.name}/{args.genome.name})",
-                _genome_act_fn(weights, bias, config, genome_uses_patrol(args.genome), genome_search_plan(args.genome)),
+                label,
+                _genome_act_fn(weights, bias, config, genome_uses_patrol(args.genome), plan),
                 None,
             )
         )

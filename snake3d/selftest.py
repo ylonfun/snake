@@ -784,6 +784,40 @@ def test_training_entries() -> None:
           not prep_seen and cond_policy.search.seen_hunt
           and np.allclose(cond_policy.search.last_seen, (-2.0, 3.0), atol=1e-4),
           f"prep={prep_seen} last_seen={cond_policy.search.last_seen}")
+    # 计划标记 prep（2026-12-05）：准备阶段的目击只记位置、不算「见过鼠」
+    prep_plan = CatPolicy(weights, bias, config, patrol=True,
+                          plan="prep; spin 6.283; navlast; navif 0 -5; spin 6.283; steer auto")
+    check("计划标记 prep：解析成 6 段（prep 只是标记、不产生动作），count_prep 打开",
+          prep_plan.search.count_prep and len(prep_plan.search.actions) == 6,
+          f"count_prep={prep_plan.search.count_prep} steps={len(prep_plan.search.actions)}")
+    prep_plan.search.clock = prep_plan.search.prep_steps  # 这一步手里的观测还属于准备阶段
+    prep_plan.act(sighting)
+    prep_seen = prep_plan.search.seen_hunt
+    check("计划标记 prep：准备阶段目击记下位置，但不算「见过鼠」（条件块照搜）",
+          not prep_seen and np.allclose(prep_plan.search.last_seen, (-2.0, 3.0), atol=1e-4),
+          f"seen={prep_seen} last_seen={prep_plan.search.last_seen}")
+    prep_plan.search.index = 2  # 推进到 navlast
+    prep_plan.act(plan_blind)
+    check("计划标记 prep + navlast：开场目击点成为第一个导航目标",
+          prep_plan.search.nav_active and prep_plan.search.nav_target == (-2.0, 3.0),
+          f"active={prep_plan.search.nav_active} target={prep_plan.search.nav_target}")
+    # 计划循环（2026-12-05）：``||`` 分隔多套计划，按局交替（混合策略的稳健版）
+    cycle_policy = CatPolicy(
+        weights, bias, config, patrol=True,
+        plan="spin 6.283; steer auto || spin 6.283; navif 0 -5; spin 6.283; steer auto",
+    )
+    check("计划循环：|| 分隔两套计划，初始是第一套",
+          cycle_policy.plan_cycle and len(cycle_policy.plan_texts) == 2
+          and cycle_policy.search.text == "spin 6.283; steer auto",
+          f"cycle={cycle_policy.plan_cycle} text={cycle_policy.search.text}")
+    cycle_policy.reset()
+    second_text = cycle_policy.search.text
+    cycle_policy.reset()
+    check("计划循环：每局 reset 换下一套，两局一轮换回",
+          second_text == "spin 6.283; navif 0 -5; spin 6.283; steer auto"
+          and cycle_policy.search.text == "spin 6.283; steer auto",
+          f"second={second_text} third={cycle_policy.search.text}")
+
     last_policy = CatPolicy(weights, bias, config, patrol=True, plan="spin 6.283; navlast; steer auto")
     last_policy.search.index = 1
     last_policy.act(plan_blind)

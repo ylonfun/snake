@@ -73,7 +73,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid va
 @media (max-width:560px){.kpis,.charts{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
 <header><h1>猫抓老鼠 3D 实验看板</h1>
-<div class="sub">生成于 2026-12-05 22:56 · 数据源：eval_pursuit / evolve / coevolve · 观测 19 维 · 动作 2 维</div></header>
+<div class="sub">生成于 2026-12-05 23:37 · 数据源：eval_pursuit / evolve / coevolve · 观测 19 维 · 动作 2 维</div></header>
 <div class="verdict" style="border-left-color:var(--good)"><strong>结论：</strong>对手为脚本鼠、300 局一组：内置追捕本能的猫胜率是 <strong>62.3%</strong>；最好的训练猫「进化猫·巡游」是 <strong>75.3%</strong>，高出 <strong>13 个百分点</strong>，超过噪声范围（±7），这个差距可信。注意：「巡游搜索·本能追击」（看不见鼠时用巡游搜索脚本，看见后仍是手写本能）也是 <strong>75.0%</strong>——训练猫高出的部分来自搜索脚本，不是权重；权重的作用体现在赢局均步 160 对 165、碰撞 0.4 对 0.8 次/局。共进化入选的鼠（第 9 代）对同一只本能猫的存活率是 <strong>83.3%</strong>，脚本鼠是 37.7%（都是 300 局重测）。</div>
 <section class="card"><h2>规则（下面所有数字都是这一套规则下量的）</h2><div class="chips"><div class="chip"><b>回合</b><span>240 步 × 0.1 秒 = 24 秒；抓到 = 猫胜，到时没抓到 = 鼠胜</span></div><div class="chip"><b>准备阶段</b><span>前 96 步（40%）：猫不能动，鼠可以先跑开</span></div><div class="chip"><b>猫的视野</b><span>120° / 8 米；身后和墙后看不见</span></div><div class="chip"><b>鼠的视野</b><span>270° / 6 米，正后方是盲区；猫跑出视野后还会朝原方向逃 2 秒</span></div><div class="chip"><b>猫速</b><span>1.8 米/秒</span></div><div class="chip"><b>鼠速</b><span>0.7 米/秒</span></div><div class="chip"><b>捕获距离</b><span>猫头离鼠 22 厘米以内</span></div><div class="chip"><b>巢穴</b><span>猫进不去；鼠在里面最多待 5 秒，出来 5 秒后才能再进</span></div><div class="chip"><b>地图</b><span>catmouse_v1</span></div><div class="chip"><b>观测 / 动作</b><span>猫 19 维 / 2 维（转向、油门）</span></div></div></section>
 <section class="card"><h2>关键数字</h2><div class="grid kpis"><div class="kpi"><div class="label">最好的训练猫</div><div class="value">75.3%</div><div class="hint">进化猫·巡游，对脚本鼠，300 局</div></div><div class="kpi"><div class="label">内置追捕本能</div><div class="value">62.3%</div><div class="hint">手写规则，没有学习成分，用来当及格线</div></div><div class="kpi"><div class="label">只训猫的入选代</div><div class="value">第 25 代</div><div class="hint">训练末 100 局重评抓到率 63.0%（旧规则选第 25 代，重评只有 63.0%）</div></div><div class="kpi"><div class="label">共进化的入选代</div><div class="value">猫 12 / 鼠 9</div><div class="hint">入选鼠对本能猫存活率 62.5%（训练时 40 局）</div></div></div></section>
@@ -115,5 +115,5 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid va
 
 双击项目根目录的「猫抓老鼠.lnk」→「3D 网页演示」                      # 边看边玩
 </pre></section>
-<footer>数据文件：catmouse_report.json · evolution_catmodel_v2/evolution_metrics.json · coevolution_catmodel_v2/coevolution_metrics.json · catmouse_generalization.json<br>git：22475ec（工作区可能有未提交改动）· 生成器：snake3d/report.py</footer>
+<footer>数据文件：catmouse_report.json · evolution_catmodel_v2/evolution_metrics.json · coevolution_catmodel_v2/coevolution_metrics.json · catmouse_generalization.json<br>git：cc63075（工作区可能有未提交改动）· 生成器：snake3d/report.py</footer>
 </div></body></html>
