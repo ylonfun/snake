@@ -2174,5 +2174,365 @@
    "(-8,-2)": 2,
    "(-5,-3)": 2
   }
+ },
+ {
+  "name": "prepsweep4",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 3.14; navlast; nav 0 -4; spin 3.14; nav 0 4; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 225,
+  "win_rate": 0.75,
+  "never_saw": 0.11,
+  "saw_but_lost": 0.14,
+  "first_visible_median_seen": 22.0,
+  "mean_win_steps": 160.41333333333333,
+  "collisions_mean": 1.8733333333333333,
+  "replans_mean": 1.05,
+  "by_plan": {
+   "prep; spin 3.14; navlast; nav 0 -4; spin 3.14; nav 0 4; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.75
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 28,
+   "左下": 31,
+   "右下": 10,
+   "右上": 6
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 4,
+   "(-8,-6)": 3,
+   "(-3,-5)": 2,
+   "(-3,-8)": 2,
+   "(-8,-2)": 2,
+   "(-8,-5)": 2
+  }
+ },
+ {
+  "name": "prepsweep3",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 3.14; navlast; nav 0 -3; spin 3.14; nav 0 3; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 232,
+  "win_rate": 0.7733333333333333,
+  "never_saw": 0.11,
+  "saw_but_lost": 0.11666666666666667,
+  "first_visible_median_seen": 22.0,
+  "mean_win_steps": 161.14655172413794,
+  "collisions_mean": 1.81,
+  "replans_mean": 1.01,
+  "by_plan": {
+   "prep; spin 3.14; navlast; nav 0 -3; spin 3.14; nav 0 3; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.7733333333333333
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 18,
+   "左下": 31,
+   "右下": 15,
+   "右上": 4
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 5,
+   "(-8,-6)": 3,
+   "(-6,-8)": 2,
+   "(-3,-5)": 2,
+   "(-3,-8)": 2,
+   "(-8,-5)": 2
+  }
+ },
+ {
+  "name": "prepsweep24",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 2.4; navlast; nav 0 -5; spin 2.4; nav 0 5; spin 2.4; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 226,
+  "win_rate": 0.7533333333333333,
+  "never_saw": 0.10666666666666667,
+  "saw_but_lost": 0.14,
+  "first_visible_median_seen": 22.0,
+  "mean_win_steps": 160.9867256637168,
+  "collisions_mean": 1.38,
+  "replans_mean": 1.12,
+  "by_plan": {
+   "prep; spin 2.4; navlast; nav 0 -5; spin 2.4; nav 0 5; spin 2.4; steer auto": {
+    "games": 300,
+    "win_rate": 0.7533333333333333
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 30,
+   "左下": 30,
+   "右下": 9,
+   "右上": 5
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 4,
+   "(-8,-6)": 3,
+   "(-3,-5)": 2,
+   "(-8,-2)": 2,
+   "(-5,-3)": 2,
+   "(-8,-5)": 2
+  }
+ },
+ {
+  "name": "corner66",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 3.14; navlast; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; nav -6 6; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 225,
+  "win_rate": 0.75,
+  "never_saw": 0.11666666666666667,
+  "saw_but_lost": 0.13333333333333333,
+  "first_visible_median_seen": 22.0,
+  "mean_win_steps": 161.54666666666665,
+  "collisions_mean": 1.6466666666666667,
+  "replans_mean": 1.02,
+  "by_plan": {
+   "prep; spin 3.14; navlast; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; nav -6 6; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.75
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 30,
+   "左下": 30,
+   "右下": 9,
+   "右上": 6
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 4,
+   "(-8,-6)": 3,
+   "(-3,-5)": 2,
+   "(-8,-2)": 2,
+   "(-5,-3)": 2,
+   "(-8,-5)": 2
+  }
+ },
+ {
+  "name": "diag55",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 3.14; navlast; nav -5 5; spin 3.14; nav 5 -5; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 181,
+  "win_rate": 0.6033333333333334,
+  "never_saw": 0.18333333333333332,
+  "saw_but_lost": 0.21333333333333335,
+  "first_visible_median_seen": 24.0,
+  "mean_win_steps": 155.86740331491714,
+  "collisions_mean": 0.9233333333333333,
+  "replans_mean": 1.1066666666666667,
+  "by_plan": {
+   "prep; spin 3.14; navlast; nav -5 5; spin 3.14; nav 5 -5; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.6033333333333334
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左下": 36,
+   "右上": 22,
+   "右下": 58,
+   "左上": 3
+  },
+  "never_seen_clusters_1p6m": {
+   "(+5,-6)": 5,
+   "(+6,+2)": 4,
+   "(-8,-6)": 3,
+   "(+6,-8)": 3,
+   "(+5,-8)": 3,
+   "(+6,-6)": 3
+  }
+ },
+ {
+  "name": "diag44",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 3.14; navlast; nav -4 4; spin 3.14; nav 4 -4; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 180,
+  "win_rate": 0.6,
+  "never_saw": 0.28,
+  "saw_but_lost": 0.12,
+  "first_visible_median_seen": 15.0,
+  "mean_win_steps": 155.1888888888889,
+  "collisions_mean": 1.0366666666666666,
+  "replans_mean": 1.1066666666666667,
+  "by_plan": {
+   "prep; spin 3.14; navlast; nav -4 4; spin 3.14; nav 4 -4; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.6
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左下": 37,
+   "右上": 22,
+   "右下": 58,
+   "左上": 3
+  },
+  "never_seen_clusters_1p6m": {
+   "(+3,-6)": 10,
+   "(+5,-6)": 6,
+   "(+0,-8)": 5,
+   "(+6,+2)": 4,
+   "(-2,-8)": 4,
+   "(-2,-6)": 3
+  }
+ },
+ {
+  "name": "addcorner",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 3.14; navlast; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; nav -6 6; spin 3.14"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 225,
+  "win_rate": 0.75,
+  "never_saw": 0.11666666666666667,
+  "saw_but_lost": 0.13333333333333333,
+  "first_visible_median_seen": 22.0,
+  "mean_win_steps": 161.54666666666665,
+  "collisions_mean": 1.6466666666666667,
+  "replans_mean": 1.02,
+  "by_plan": {
+   "prep; spin 3.14; navlast; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; nav -6 6; spin 3.14": {
+    "games": 300,
+    "win_rate": 0.75
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 30,
+   "左下": 30,
+   "右下": 9,
+   "右上": 6
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 4,
+   "(-8,-6)": 3,
+   "(-3,-5)": 2,
+   "(-8,-2)": 2,
+   "(-5,-3)": 2,
+   "(-8,-5)": 2
+  }
+ },
+ {
+  "name": "prepsweep4s2001",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 3.14; navlast; nav 0 -4; spin 3.14; nav 0 4; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 225,
+  "win_rate": 0.75,
+  "never_saw": 0.11,
+  "saw_but_lost": 0.14,
+  "first_visible_median_seen": 22.0,
+  "mean_win_steps": 160.50666666666666,
+  "collisions_mean": 1.8733333333333333,
+  "replans_mean": 1.05,
+  "by_plan": {
+   "prep; spin 3.14; navlast; nav 0 -4; spin 3.14; nav 0 4; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.75
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 28,
+   "左下": 31,
+   "右下": 10,
+   "右上": 6
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 4,
+   "(-8,-6)": 3,
+   "(-3,-5)": 2,
+   "(-3,-8)": 2,
+   "(-8,-2)": 2,
+   "(-8,-5)": 2
+  }
+ },
+ {
+  "name": "prepsweep5s2001",
+  "scheme": "iid",
+  "plans": [
+   "prep; spin 3.14; navlast; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto"
+  ],
+  "weights": [
+   1.0
+  ],
+  "random_y": null,
+  "games": 300,
+  "wins": 225,
+  "win_rate": 0.75,
+  "never_saw": 0.11666666666666667,
+  "saw_but_lost": 0.13333333333333333,
+  "first_visible_median_seen": 22.0,
+  "mean_win_steps": 161.64,
+  "collisions_mean": 1.6466666666666667,
+  "replans_mean": 1.02,
+  "by_plan": {
+   "prep; spin 3.14; navlast; nav 0 -5; spin 3.14; nav 0 5; spin 3.14; steer auto": {
+    "games": 300,
+    "win_rate": 0.75
+   }
+  },
+  "mouse_quadrant_when_lost": {
+   "左上": 30,
+   "左下": 30,
+   "右下": 9,
+   "右上": 6
+  },
+  "never_seen_clusters_1p6m": {
+   "(-8,-8)": 4,
+   "(-8,-6)": 3,
+   "(-3,-5)": 2,
+   "(-8,-2)": 2,
+   "(-5,-3)": 2,
+   "(-8,-5)": 2
+  }
  }
 ]
