@@ -1,0 +1,1401 @@
+{
+ "cats": 2,
+ "mice": 1,
+ "games": 100,
+ "seed": 2000,
+ "alarm": false,
+ "plan": null,
+ "all_caught": 0.81,
+ "mean_captures": 0.81,
+ "zero_capture": 0.19,
+ "first_median": 146,
+ "collisions_mean": 7.65,
+ "rows": [
+  {
+   "seed": 2000,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 128,
+   "steps": 128,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 128
+    }
+   ]
+  },
+  {
+   "seed": 2001,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 157,
+   "steps": 157,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 157
+    }
+   ]
+  },
+  {
+   "seed": 2002,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 148,
+   "steps": 148,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 148
+    }
+   ]
+  },
+  {
+   "seed": 2003,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 171,
+   "steps": 171,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 171
+    }
+   ]
+  },
+  {
+   "seed": 2004,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 158,
+   "steps": 158,
+   "collisions": 9,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 158
+    }
+   ]
+  },
+  {
+   "seed": 2005,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 160,
+   "steps": 160,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 160
+    }
+   ]
+  },
+  {
+   "seed": 2006,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 135,
+   "steps": 135,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 135
+    }
+   ]
+  },
+  {
+   "seed": 2007,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 114,
+   "steps": 114,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 114
+    }
+   ]
+  },
+  {
+   "seed": 2008,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 3,
+   "events": []
+  },
+  {
+   "seed": 2009,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 149,
+   "steps": 149,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 149
+    }
+   ]
+  },
+  {
+   "seed": 2010,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 148,
+   "steps": 148,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 148
+    }
+   ]
+  },
+  {
+   "seed": 2011,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 141,
+   "steps": 141,
+   "collisions": 5,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 141
+    }
+   ]
+  },
+  {
+   "seed": 2012,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 136,
+   "steps": 136,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 136
+    }
+   ]
+  },
+  {
+   "seed": 2013,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 42,
+   "events": []
+  },
+  {
+   "seed": 2014,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 102,
+   "steps": 102,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 102
+    }
+   ]
+  },
+  {
+   "seed": 2015,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 153,
+   "steps": 153,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 153
+    }
+   ]
+  },
+  {
+   "seed": 2016,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 114,
+   "steps": 114,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 114
+    }
+   ]
+  },
+  {
+   "seed": 2017,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 41,
+   "events": []
+  },
+  {
+   "seed": 2018,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 140,
+   "steps": 140,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 140
+    }
+   ]
+  },
+  {
+   "seed": 2019,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 3,
+   "events": []
+  },
+  {
+   "seed": 2020,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 146,
+   "steps": 146,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 146
+    }
+   ]
+  },
+  {
+   "seed": 2021,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 2,
+   "events": []
+  },
+  {
+   "seed": 2022,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 191,
+   "steps": 191,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 191
+    }
+   ]
+  },
+  {
+   "seed": 2023,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 138,
+   "steps": 138,
+   "collisions": 3,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 138
+    }
+   ]
+  },
+  {
+   "seed": 2024,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 156,
+   "steps": 156,
+   "collisions": 3,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 156
+    }
+   ]
+  },
+  {
+   "seed": 2025,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 131,
+   "steps": 131,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 131
+    }
+   ]
+  },
+  {
+   "seed": 2026,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 143,
+   "steps": 143,
+   "collisions": 3,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 143
+    }
+   ]
+  },
+  {
+   "seed": 2027,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 118,
+   "steps": 118,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 118
+    }
+   ]
+  },
+  {
+   "seed": 2028,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 182,
+   "steps": 182,
+   "collisions": 1,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 182
+    }
+   ]
+  },
+  {
+   "seed": 2029,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 24,
+   "events": []
+  },
+  {
+   "seed": 2030,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 44,
+   "events": []
+  },
+  {
+   "seed": 2031,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 150,
+   "steps": 150,
+   "collisions": 4,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 150
+    }
+   ]
+  },
+  {
+   "seed": 2032,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 202,
+   "steps": 202,
+   "collisions": 31,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 202
+    }
+   ]
+  },
+  {
+   "seed": 2033,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 109,
+   "steps": 109,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 109
+    }
+   ]
+  },
+  {
+   "seed": 2034,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 144,
+   "steps": 144,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 144
+    }
+   ]
+  },
+  {
+   "seed": 2035,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 20,
+   "events": []
+  },
+  {
+   "seed": 2036,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 9,
+   "events": []
+  },
+  {
+   "seed": 2037,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 181,
+   "steps": 181,
+   "collisions": 12,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 181
+    }
+   ]
+  },
+  {
+   "seed": 2038,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 7,
+   "events": []
+  },
+  {
+   "seed": 2039,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 164,
+   "steps": 164,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 164
+    }
+   ]
+  },
+  {
+   "seed": 2040,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 138,
+   "steps": 138,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 138
+    }
+   ]
+  },
+  {
+   "seed": 2041,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 119,
+   "steps": 119,
+   "collisions": 1,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 119
+    }
+   ]
+  },
+  {
+   "seed": 2042,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 151,
+   "steps": 151,
+   "collisions": 3,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 151
+    }
+   ]
+  },
+  {
+   "seed": 2043,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 115,
+   "steps": 115,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 115
+    }
+   ]
+  },
+  {
+   "seed": 2044,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 222,
+   "steps": 222,
+   "collisions": 4,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 222
+    }
+   ]
+  },
+  {
+   "seed": 2045,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 225,
+   "steps": 225,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 225
+    }
+   ]
+  },
+  {
+   "seed": 2046,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 9,
+   "events": []
+  },
+  {
+   "seed": 2047,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 57,
+   "events": []
+  },
+  {
+   "seed": 2048,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 0,
+   "events": []
+  },
+  {
+   "seed": 2049,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 132,
+   "steps": 132,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 132
+    }
+   ]
+  },
+  {
+   "seed": 2050,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 1,
+   "events": []
+  },
+  {
+   "seed": 2051,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 153,
+   "steps": 153,
+   "collisions": 10,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 153
+    }
+   ]
+  },
+  {
+   "seed": 2052,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 126,
+   "steps": 126,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 126
+    }
+   ]
+  },
+  {
+   "seed": 2053,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 124,
+   "steps": 124,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 124
+    }
+   ]
+  },
+  {
+   "seed": 2054,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 160,
+   "steps": 160,
+   "collisions": 2,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 160
+    }
+   ]
+  },
+  {
+   "seed": 2055,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 2,
+   "events": []
+  },
+  {
+   "seed": 2056,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 139,
+   "steps": 139,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 139
+    }
+   ]
+  },
+  {
+   "seed": 2057,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 109,
+   "steps": 109,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 109
+    }
+   ]
+  },
+  {
+   "seed": 2058,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 150,
+   "steps": 150,
+   "collisions": 17,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 150
+    }
+   ]
+  },
+  {
+   "seed": 2059,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 238,
+   "steps": 238,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 238
+    }
+   ]
+  },
+  {
+   "seed": 2060,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 142,
+   "steps": 142,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 142
+    }
+   ]
+  },
+  {
+   "seed": 2061,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 188,
+   "steps": 188,
+   "collisions": 2,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 188
+    }
+   ]
+  },
+  {
+   "seed": 2062,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 137,
+   "steps": 137,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 137
+    }
+   ]
+  },
+  {
+   "seed": 2063,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 162,
+   "steps": 162,
+   "collisions": 31,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 162
+    }
+   ]
+  },
+  {
+   "seed": 2064,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 104,
+   "steps": 104,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 104
+    }
+   ]
+  },
+  {
+   "seed": 2065,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 145,
+   "steps": 145,
+   "collisions": 12,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 145
+    }
+   ]
+  },
+  {
+   "seed": 2066,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 157,
+   "steps": 157,
+   "collisions": 2,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 157
+    }
+   ]
+  },
+  {
+   "seed": 2067,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 1,
+   "events": []
+  },
+  {
+   "seed": 2068,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 153,
+   "steps": 153,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 153
+    }
+   ]
+  },
+  {
+   "seed": 2069,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 232,
+   "steps": 232,
+   "collisions": 49,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 232
+    }
+   ]
+  },
+  {
+   "seed": 2070,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 146,
+   "steps": 146,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 146
+    }
+   ]
+  },
+  {
+   "seed": 2071,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 30,
+   "events": []
+  },
+  {
+   "seed": 2072,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 186,
+   "steps": 186,
+   "collisions": 8,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 186
+    }
+   ]
+  },
+  {
+   "seed": 2073,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 138,
+   "steps": 138,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 138
+    }
+   ]
+  },
+  {
+   "seed": 2074,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 67,
+   "events": []
+  },
+  {
+   "seed": 2075,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 183,
+   "steps": 183,
+   "collisions": 12,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 183
+    }
+   ]
+  },
+  {
+   "seed": 2076,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 142,
+   "steps": 142,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 142
+    }
+   ]
+  },
+  {
+   "seed": 2077,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 121,
+   "steps": 121,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 121
+    }
+   ]
+  },
+  {
+   "seed": 2078,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 137,
+   "steps": 137,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 137
+    }
+   ]
+  },
+  {
+   "seed": 2079,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 136,
+   "steps": 136,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 136
+    }
+   ]
+  },
+  {
+   "seed": 2080,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 140,
+   "steps": 140,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 140
+    }
+   ]
+  },
+  {
+   "seed": 2081,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 128,
+   "steps": 128,
+   "collisions": 1,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 128
+    }
+   ]
+  },
+  {
+   "seed": 2082,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 133,
+   "steps": 133,
+   "collisions": 1,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 133
+    }
+   ]
+  },
+  {
+   "seed": 2083,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 143,
+   "steps": 143,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 143
+    }
+   ]
+  },
+  {
+   "seed": 2084,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 155,
+   "steps": 155,
+   "collisions": 3,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 155
+    }
+   ]
+  },
+  {
+   "seed": 2085,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 205,
+   "steps": 205,
+   "collisions": 5,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 205
+    }
+   ]
+  },
+  {
+   "seed": 2086,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 139,
+   "steps": 139,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 139
+    }
+   ]
+  },
+  {
+   "seed": 2087,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 165,
+   "steps": 165,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 165
+    }
+   ]
+  },
+  {
+   "seed": 2088,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 155,
+   "steps": 155,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 155
+    }
+   ]
+  },
+  {
+   "seed": 2089,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 133,
+   "steps": 133,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 133
+    }
+   ]
+  },
+  {
+   "seed": 2090,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 207,
+   "steps": 207,
+   "collisions": 24,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 207
+    }
+   ]
+  },
+  {
+   "seed": 2091,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 143,
+   "steps": 143,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 143
+    }
+   ]
+  },
+  {
+   "seed": 2092,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 153,
+   "steps": 153,
+   "collisions": 4,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 153
+    }
+   ]
+  },
+  {
+   "seed": 2093,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 151,
+   "steps": 151,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 151
+    }
+   ]
+  },
+  {
+   "seed": 2094,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 131,
+   "steps": 131,
+   "collisions": 1,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 131
+    }
+   ]
+  },
+  {
+   "seed": 2095,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 161,
+   "steps": 161,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 161
+    }
+   ]
+  },
+  {
+   "seed": 2096,
+   "outcome": "mouse",
+   "captures": 0,
+   "first": null,
+   "steps": 240,
+   "collisions": 98,
+   "events": []
+  },
+  {
+   "seed": 2097,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 181,
+   "steps": 181,
+   "collisions": 0,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 181
+    }
+   ]
+  },
+  {
+   "seed": 2098,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 163,
+   "steps": 163,
+   "collisions": 11,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 0,
+     "step": 163
+    }
+   ]
+  },
+  {
+   "seed": 2099,
+   "outcome": "cat",
+   "captures": 1,
+   "first": 173,
+   "steps": 173,
+   "collisions": 31,
+   "events": [
+    {
+     "mouse": 0,
+     "cat": 1,
+     "step": 173
+    }
+   ]
+  }
+ ]
+}

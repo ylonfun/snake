@@ -1,0 +1,62 @@
+<mujoco model="catmouse3d">
+  <compiler angle="radian"/>
+  <option timestep="0.02" gravity="0 0 -9.81"/>
+  <worldbody>
+    <geom name="ground" type="plane" pos="0 0 0" size="8.0 8.0 0.1" rgba="0.32 0.42 0.28 1"/>
+    <geom name="wall_north" type="box" pos="0 8.1 0.35" size="8.2 0.1 0.35" rgba="0.35 0.32 0.28 1"/>
+    <geom name="wall_south" type="box" pos="0 -8.1 0.35" size="8.2 0.1 0.35" rgba="0.35 0.32 0.28 1"/>
+    <geom name="wall_east" type="box" pos="8.1 0 0.35" size="0.1 8.0 0.35" rgba="0.35 0.32 0.28 1"/>
+    <geom name="wall_west" type="box" pos="-8.1 0 0.35" size="0.1 8.0 0.35" rgba="0.35 0.32 0.28 1"/>
+    <geom name="obstacle_0" type="box" pos="-5.05 3.0 0.3" size="0.95 0.08 0.3" euler="0 0 0" rgba="0.42 0.30 0.20 1"/>
+    <geom name="obstacle_1" type="box" pos="-2.14 3.0 0.3" size="1.74 0.08 0.3" euler="0 0 0" rgba="0.42 0.30 0.20 1"/>
+    <geom name="obstacle_2" type="box" pos="1.2 3.0 0.3" size="0.8 0.08 0.3" euler="0 0 0" rgba="0.42 0.30 0.20 1"/>
+    <geom name="obstacle_3" type="box" pos="-2.0 -5.55 0.3" size="0.08 1.45 0.3" euler="0 0 0" rgba="0.42 0.30 0.20 1"/>
+    <geom name="obstacle_4" type="box" pos="-2.0 -2.44 0.3" size="0.08 1.44 0.3" euler="0 0 0" rgba="0.42 0.30 0.20 1"/>
+    <geom name="obstacle_5" type="cylinder" pos="-1.2 1.1 0.3" size="0.45 0.3" rgba="0.38 0.38 0.42 1"/>
+    <geom name="obstacle_6" type="box" pos="1.3 -1.4 0.3" size="0.45 0.8 0.3" euler="0 0 0" rgba="0.42 0.30 0.20 1"/>
+    <geom name="obstacle_7" type="box" pos="3.8 -2.8 0.3" size="0.7 0.4 0.3" euler="0 0 0" rgba="0.42 0.30 0.20 1"/>
+    <geom name="mouse_nest" type="cylinder" pos="6.0 -6.0 0.006" size="0.8 0.005" contype="0" conaffinity="0" rgba="0.30 0.20 0.12 0.45"/>
+    <geom name="nest_wall_0" type="box" pos="6.83 -6 0.3" size="0.179267 0.03 0.3" euler="0 0 1.5708" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_1" type="box" pos="6.76682 -5.68237 0.3" size="0.179267 0.03 0.3" euler="0 0 1.9635" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_2" type="box" pos="6.5869 -5.4131 0.3" size="0.179267 0.03 0.3" euler="0 0 2.35619" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_3" type="box" pos="6.31763 -5.23318 0.3" size="0.179267 0.03 0.3" euler="0 0 2.74889" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_4" type="box" pos="6 -5.17 0.3" size="0.179267 0.03 0.3" euler="0 0 3.14159" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_5" type="box" pos="5.68237 -5.23318 0.3" size="0.179267 0.03 0.3" euler="0 0 3.53429" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_6" type="box" pos="5.4131 -5.4131 0.3" size="0.179267 0.03 0.3" euler="0 0 3.92699" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_7" type="box" pos="5.23318 -5.68237 0.3" size="0.179267 0.03 0.3" euler="0 0 4.31969" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_8" type="box" pos="5.17 -6 0.3" size="0.179267 0.03 0.3" euler="0 0 4.71239" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_9" type="box" pos="5.23318 -6.31763 0.3" size="0.179267 0.03 0.3" euler="0 0 5.10509" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_10" type="box" pos="5.4131 -6.5869 0.3" size="0.179267 0.03 0.3" euler="0 0 5.49779" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_11" type="box" pos="5.68237 -6.76682 0.3" size="0.179267 0.03 0.3" euler="0 0 5.89049" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_12" type="box" pos="6 -6.83 0.3" size="0.179267 0.03 0.3" euler="0 0 6.28319" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_13" type="box" pos="6.31763 -6.76682 0.3" size="0.179267 0.03 0.3" euler="0 0 6.67588" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_14" type="box" pos="6.5869 -6.5869 0.3" size="0.179267 0.03 0.3" euler="0 0 7.06858" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <geom name="nest_wall_15" type="box" pos="6.76682 -6.31763 0.3" size="0.179267 0.03 0.3" euler="0 0 7.46128" contype="2" conaffinity="1" rgba="0.52 0.34 0.18 1"/>
+    <body name="prey" mocap="true" pos="1.5 2.5 0.08">
+      <geom name="prey_geom" type="sphere" size="0.08" contype="0" conaffinity="0" rgba="0.62 0.62 0.66 1"/>
+    </body>
+    <body name="root" pos="0 0 0.18">
+      <inertial pos="0 0 0" mass="1" diaginertia="0.01 0.01 0.01"/>
+      <joint name="root_x" type="slide" axis="1 0 0"/>
+      <joint name="root_y" type="slide" axis="0 1 0"/>
+      <body name="segment_0">
+        <joint name="root_yaw" type="hinge" axis="0 0 1"/>
+        <geom name="segment_0_geom" type="capsule" fromto="-0.35 0 0 0.35 0 0" size="0.12" rgba="0.96 0.60 0.20 1" density="128.517"/>
+        <camera name="head_camera" pos="0.21 0 0.08399999999999999" xyaxes="0 -1 0 0 0 1" fovy="75"/>
+        <geom name="cat_head" type="ellipsoid" pos="0.416 0 0.041999999999999996" size="0.14159999999999998 0.126 0.126" contype="0" conaffinity="0" density="0" rgba="0.96 0.60 0.20 1"/>
+        <geom name="cat_ear_left" type="ellipsoid" pos="0.39799999999999996 0.08399999999999999 0.162" size="0.054 0.0408 0.06" contype="0" conaffinity="0" density="0" rgba="0.88 0.50 0.16 1"/>
+        <geom name="cat_ear_right" type="ellipsoid" pos="0.39799999999999996 -0.08399999999999999 0.162" size="0.054 0.0408 0.06" contype="0" conaffinity="0" density="0" rgba="0.88 0.50 0.16 1"/>
+        <geom name="cat_leg_fl" type="capsule" fromto="0.1925 0.08639999999999999 -0.03 0.1925 0.08639999999999999 -0.126" size="0.03" contype="0" conaffinity="0" density="0" rgba="0.88 0.50 0.16 1"/>
+        <geom name="cat_leg_fr" type="capsule" fromto="0.1925 -0.08639999999999999 -0.03 0.1925 -0.08639999999999999 -0.126" size="0.03" contype="0" conaffinity="0" density="0" rgba="0.88 0.50 0.16 1"/>
+        <geom name="cat_leg_bl" type="capsule" fromto="-0.1925 0.08639999999999999 -0.03 -0.1925 0.08639999999999999 -0.126" size="0.03" contype="0" conaffinity="0" density="0" rgba="0.88 0.50 0.16 1"/>
+        <geom name="cat_leg_br" type="capsule" fromto="-0.1925 -0.08639999999999999 -0.03 -0.1925 -0.08639999999999999 -0.126" size="0.03" contype="0" conaffinity="0" density="0" rgba="0.88 0.50 0.16 1"/>
+        <geom name="cat_tail" type="capsule" fromto="-0.2975 0 0.018 -0.5425 0 0.108" size="0.033600000000000005" contype="0" conaffinity="0" density="0" rgba="0.88 0.50 0.16 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="drive_x" joint="root_x" kv="40" ctrlrange="-1.8 1.8"/>
+    <velocity name="drive_y" joint="root_y" kv="40" ctrlrange="-1.8 1.8"/>
+    <velocity name="steer" joint="root_yaw" kv="20" ctrlrange="-1.8 1.8"/>
+  </actuator>
+</mujoco>
