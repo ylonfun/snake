@@ -1,0 +1,62 @@
+[
+ {
+  "name": "spin 6.283; nav 0 -5; spin 3.1416; nav -3 -5; spin 3.1416; steer 0.4",
+  "plan": "spin 6.283; nav 0 -5; spin 3.1416; nav -3 -5; spin 3.1416; steer 0.4",
+  "games": 300,
+  "win_rate": 0.8066666666666666,
+  "wins": 242,
+  "never_saw": 0.043333333333333335,
+  "first_visible_median_seen": 52.0,
+  "steps_mean_win": 180.79752066115702,
+  "collisions_mean": 1.0433333333333332,
+  "nav_replans_mean": 0.8933333333333333
+ },
+ {
+  "name": "spin 6.283; nav 0 -5; spin 3.1416; nav -3 -5; steer 0.4",
+  "plan": "spin 6.283; nav 0 -5; spin 3.1416; nav -3 -5; steer 0.4",
+  "games": 300,
+  "win_rate": 0.8066666666666666,
+  "wins": 242,
+  "never_saw": 0.043333333333333335,
+  "first_visible_median_seen": 52.0,
+  "steps_mean_win": 180.79752066115702,
+  "collisions_mean": 1.0433333333333332,
+  "nav_replans_mean": 0.8933333333333333
+ },
+ {
+  "name": "spin 6.283; nav 0 -5; spin 6.283; nav -3 -5; spin 3.1416; steer 0.4",
+  "plan": "spin 6.283; nav 0 -5; spin 6.283; nav -3 -5; spin 3.1416; steer 0.4",
+  "games": 300,
+  "win_rate": 0.8233333333333334,
+  "wins": 247,
+  "never_saw": 0.12666666666666668,
+  "first_visible_median_seen": 49.5,
+  "steps_mean_win": 181.42914979757086,
+  "collisions_mean": 1.71,
+  "nav_replans_mean": 0.8266666666666667
+ },
+ {
+  "name": "spin 6.283; nav 0 -5; spin 3.1416; nav 0 0; spin 3.1416; steer 0.4",
+  "plan": "spin 6.283; nav 0 -5; spin 3.1416; nav 0 0; spin 3.1416; steer 0.4",
+  "games": 300,
+  "win_rate": 0.7733333333333333,
+  "wins": 232,
+  "never_saw": 0.08,
+  "first_visible_median_seen": 51.0,
+  "steps_mean_win": 178.60344827586206,
+  "collisions_mean": 1.3266666666666667,
+  "nav_replans_mean": 0.9
+ },
+ {
+  "name": "spin 6.283; nav 0 -5; spin 3.1416; steer 0.4",
+  "plan": "spin 6.283; nav 0 -5; spin 3.1416; steer 0.4",
+  "games": 300,
+  "win_rate": 0.7733333333333333,
+  "wins": 232,
+  "never_saw": 0.043333333333333335,
+  "first_visible_median_seen": 52.0,
+  "steps_mean_win": 178.60344827586206,
+  "collisions_mean": 4.263333333333334,
+  "nav_replans_mean": 0.66
+ }
+]

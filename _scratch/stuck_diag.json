@@ -1,0 +1,30 @@
+{
+ "巡游·本能": {
+  "games": 300,
+  "win_rate": 0.6933333333333334,
+  "seen_games": 252,
+  "games_with_stuck": 3,
+  "games_with_stuck_share_of_seen": 0.011904761904761904,
+  "games_with_long_stuck_3s": 2,
+  "stuck_steps_mean_when_stuck": 50.666666666666664,
+  "stuck_steps_mean_all_seen": 0.9404761904761905,
+  "win_rate_seen_with_stuck": 0.6666666666666666,
+  "win_rate_seen_without_stuck": 0.8273092369477911,
+  "win_rate_long_stuck": 0.5,
+  "steps_mean_win": 171.1778846153846
+ },
+ "进化猫·巡游": {
+  "games": 300,
+  "win_rate": 0.6933333333333334,
+  "seen_games": 252,
+  "games_with_stuck": 2,
+  "games_with_stuck_share_of_seen": 0.007936507936507936,
+  "games_with_long_stuck_3s": 1,
+  "stuck_steps_mean_when_stuck": 32.5,
+  "stuck_steps_mean_all_seen": 0.5873015873015873,
+  "win_rate_seen_with_stuck": 1.0,
+  "win_rate_seen_without_stuck": 0.824,
+  "win_rate_long_stuck": 1.0,
+  "steps_mean_win": 164.70192307692307
+ }
+}

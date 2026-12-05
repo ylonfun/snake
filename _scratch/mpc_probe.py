@@ -12,8 +12,8 @@ import mujoco
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from snake3d.config import Snake3DConfig, stage_overrides, observation_dim
-from snake3d.env import Snake3DEnv
+from snake3d.config import CatMouseConfig, stage_overrides, observation_dim
+from snake3d.env import CatMouseEnv
 from snake3d.evolve import _instinct_genome, _policy_action
 
 
@@ -97,10 +97,10 @@ def mpc_action(env, horizon=5, turns=(-1.0, -0.5, 0.0, 0.5, 1.0), speeds=(0.7, 1
 
 
 def run(policy, games, seed):
-    config = Snake3DConfig(
+    config = CatMouseConfig(
         **stage_overrides("full"), prey_type="mouse", max_episode_steps=400
     )
-    env = Snake3DEnv(config)
+    env = CatMouseEnv(config)
     weights, bias = _instinct_genome(observation_dim(config))
     first, captures, collisions = [], [], []
     try:

@@ -1,0 +1,90 @@
+{
+  "stage": "full",
+  "prey_type": "mouse",
+  "seed": 0,
+  "rules": {
+    "map": "catmouse_v1",
+    "episode_steps": 240,
+    "prep_steps": 96,
+    "fov_deg": 120.0,
+    "view_range": 8.0,
+    "mouse_fov_deg": 270.0,
+    "mouse_view_range": 6.0,
+    "mouse_threat_memory": 2.0,
+    "mouse_alert_distance": 3.0,
+    "mouse_flee_speed": 0.7,
+    "cat_speed": 1.8,
+    "cat_speed_range": [
+      1.4,
+      1.8
+    ],
+    "mouse_speed_range": [
+      0.5,
+      0.7
+    ],
+    "prey_radius": 0.08,
+    "capture_distance": 0.22,
+    "nest_shape": "circle",
+    "nest_max_stay": 5.0,
+    "nest_min_outside": 5.0,
+    "observation_dim": 33,
+    "population": 8,
+    "opponent_pool": 5
+  },
+  "selected": {
+    "cat_generation": 2,
+    "cat_win_vs_scripted": 0.3,
+    "mouse_generation": 1,
+    "mouse_survival_vs_instinct": 0.8
+  },
+  "generations": [
+    {
+      "generation": 0,
+      "side": "cat",
+      "best_fitness": 4.254702716386357,
+      "mean_fitness": -2.292506031491927,
+      "cat_win_vs_scripted": 0.3,
+      "cat_mean_win_steps_vs_scripted": 131.33333333333334,
+      "mouse_survival_vs_instinct": 0.5,
+      "mouse_mean_clearance_vs_instinct": 3.116632389657024,
+      "cat_win_vs_best_mouse": 0.5,
+      "cat_mean_collisions_vs_scripted": 21.5,
+      "eval_success_rate": 0.3,
+      "eval_mean_captures": 0.3,
+      "eval_mean_first_capture_steps": 131.33333333333334,
+      "eval_mean_collisions": 21.5
+    },
+    {
+      "generation": 1,
+      "side": "mouse",
+      "best_fitness": 32.0,
+      "mean_fitness": 24.312840587880164,
+      "cat_win_vs_scripted": 0.3,
+      "cat_mean_win_steps_vs_scripted": 131.33333333333334,
+      "mouse_survival_vs_instinct": 0.8,
+      "mouse_mean_clearance_vs_instinct": 4.795960099304791,
+      "cat_win_vs_best_mouse": 0.2,
+      "cat_mean_collisions_vs_scripted": 21.5,
+      "eval_success_rate": 0.3,
+      "eval_mean_captures": 0.3,
+      "eval_mean_first_capture_steps": 131.33333333333334,
+      "eval_mean_collisions": 21.5
+    },
+    {
+      "generation": 2,
+      "side": "cat",
+      "best_fitness": -0.046122556500582355,
+      "mean_fitness": -2.0799521055242005,
+      "cat_win_vs_scripted": 0.3,
+      "cat_mean_win_steps_vs_scripted": 130.66666666666666,
+      "mouse_survival_vs_instinct": 0.8,
+      "mouse_mean_clearance_vs_instinct": 4.795960099304791,
+      "cat_win_vs_best_mouse": 0.2,
+      "cat_mean_collisions_vs_scripted": 27.5,
+      "eval_success_rate": 0.3,
+      "eval_mean_captures": 0.3,
+      "eval_mean_first_capture_steps": 130.66666666666666,
+      "eval_mean_collisions": 27.5
+    }
+  ]
+}

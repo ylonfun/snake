@@ -5,7 +5,7 @@ import mujoco
 
 from .cameras import CameraController
 from .controls import ControlCommand
-from .env import Snake3DEnv
+from .env import CatMouseEnv
 
 
 _DISPLAY_ERROR = (
@@ -14,14 +14,14 @@ _DISPLAY_ERROR = (
 )
 
 
-class Snake3DViewer:
+class CatMouseViewer:
     def __init__(
         self,
-        env: Snake3DEnv,
+        env: CatMouseEnv,
         *,
         width: int = 1280,
         height: int = 720,
-        title: str = "Snake3D",
+        title: str = "CatMouse3D",
     ) -> None:
         self.env = env
         self._window = None

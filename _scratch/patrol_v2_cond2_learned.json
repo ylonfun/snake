@@ -1,0 +1,90 @@
+[
+ {
+  "name": "spin 6.283; steer 0.4; hold 3.0; goto 0 -5; steer 0.4",
+  "plan": "spin 6.283; steer 0.4; hold 3.0; goto 0 -5; steer 0.4",
+  "games": 300,
+  "win_rate": 0.4533333333333333,
+  "wins": 136,
+  "never_saw": 0.023333333333333334,
+  "first_visible_median_seen": 101.0,
+  "steps_mean_win": 166.58823529411765,
+  "collisions_mean": 0.6566666666666666
+ },
+ {
+  "name": "spin 6.283; steer 0.4; hold 3.0; goto 0 -5; spin 4.712; steer 0.4",
+  "plan": "spin 6.283; steer 0.4; hold 3.0; goto 0 -5; spin 4.712; steer 0.4",
+  "games": 300,
+  "win_rate": 0.4533333333333333,
+  "wins": 136,
+  "never_saw": 0.02666666666666667,
+  "first_visible_median_seen": 101.0,
+  "steps_mean_win": 166.58823529411765,
+  "collisions_mean": 0.6566666666666666
+ },
+ {
+  "name": "spin 6.283; steer 0.4; hold 3.0; goto 0 -5; spin 6.283; steer 0.4",
+  "plan": "spin 6.283; steer 0.4; hold 3.0; goto 0 -5; spin 6.283; steer 0.4",
+  "games": 300,
+  "win_rate": 0.4533333333333333,
+  "wins": 136,
+  "never_saw": 0.02666666666666667,
+  "first_visible_median_seen": 101.0,
+  "steps_mean_win": 166.58823529411765,
+  "collisions_mean": 0.6566666666666666
+ },
+ {
+  "name": "spin 6.283; steer 0.4; hold 3.0; goto 0 -5.5; spin 3.1416; steer 0.4",
+  "plan": "spin 6.283; steer 0.4; hold 3.0; goto 0 -5.5; spin 3.1416; steer 0.4",
+  "games": 300,
+  "win_rate": 0.45,
+  "wins": 135,
+  "never_saw": 0.016666666666666666,
+  "first_visible_median_seen": 101.0,
+  "steps_mean_win": 166.04444444444445,
+  "collisions_mean": 0.6333333333333333
+ },
+ {
+  "name": "spin 6.283; steer 0.4; hold 3.0; goto 0 -4.5; spin 3.1416; steer 0.4",
+  "plan": "spin 6.283; steer 0.4; hold 3.0; goto 0 -4.5; spin 3.1416; steer 0.4",
+  "games": 300,
+  "win_rate": 0.4533333333333333,
+  "wins": 136,
+  "never_saw": 0.03333333333333333,
+  "first_visible_median_seen": 101.0,
+  "steps_mean_win": 166.58823529411765,
+  "collisions_mean": 0.68
+ },
+ {
+  "name": "spin 6.283; steer 0.4; hold 3.5; goto 0 -5; spin 3.1416; steer 0.4",
+  "plan": "spin 6.283; steer 0.4; hold 3.5; goto 0 -5; spin 3.1416; steer 0.4",
+  "games": 300,
+  "win_rate": 0.4166666666666667,
+  "wins": 125,
+  "never_saw": 0.36333333333333334,
+  "first_visible_median_seen": 22.0,
+  "steps_mean_win": 161.352,
+  "collisions_mean": 15.586666666666666
+ },
+ {
+  "name": "spin 6.283; steer 0.4; hold 2.5; goto 0 -5; spin 3.1416; steer 0.4",
+  "plan": "spin 6.283; steer 0.4; hold 2.5; goto 0 -5; spin 3.1416; steer 0.4",
+  "games": 300,
+  "win_rate": 0.41333333333333333,
+  "wins": 124,
+  "never_saw": 0.5433333333333333,
+  "first_visible_median_seen": 20.0,
+  "steps_mean_win": 160.96774193548387,
+  "collisions_mean": 39.01
+ },
+ {
+  "name": "spin 6.283; steer 0.4; hold 3.0; goto -1 -5; spin 3.1416; steer 0.4",
+  "plan": "spin 6.283; steer 0.4; hold 3.0; goto -1 -5; spin 3.1416; steer 0.4",
+  "games": 300,
+  "win_rate": 0.45666666666666667,
+  "wins": 137,
+  "never_saw": 0.27666666666666667,
+  "first_visible_median_seen": 66.0,
+  "steps_mean_win": 166.83941605839416,
+  "collisions_mean": 0.6266666666666667
+ }
+]

@@ -121,6 +121,34 @@ button:focus-visible {
   box-shadow: 0 0 10px rgba(242, 193, 78, 0.5);
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 顶栏里通往静态实验看板（/dashboard）的入口。 */
+.dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #b8c7c1;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.dashboard-link:hover {
+  border-color: #52685e;
+  color: #e6f1ec;
+  background: rgba(255, 255, 255, 0.05);
+}
+
 .workspace {
   display: flex;
   flex: 1;
@@ -173,6 +201,25 @@ button:focus-visible {
   background: rgba(168, 255, 96, 0.045);
   font-size: 13px;
   line-height: 1.6;
+}
+
+/* 回合结果：猫胜用青绿，鼠胜用珊瑚红，一眼分清。 */
+.session-status[data-result="cat"] {
+  border-left-color: #5fe3b4;
+  background: rgba(95, 227, 180, 0.07);
+}
+
+.session-status[data-result="mouse"] {
+  border-left-color: #ff9f92;
+  background: rgba(255, 159, 146, 0.07);
+}
+
+.metric dd .score-sep {
+  font-size: 20px;
+}
+
+.metric dd .score-mouse {
+  color: #ff9f92;
 }
 
 .metrics {
@@ -265,6 +312,19 @@ button:focus-visible {
   border-color: rgba(255, 119, 104, 0.55);
   color: #ffc0b8;
   background: rgba(255, 119, 104, 0.07);
+}
+
+/* 处于「开」状态的切换按钮（例如当前用的是学习型鼠）。 */
+.control-button[aria-pressed="true"] {
+  border-color: rgba(101, 199, 255, 0.42);
+  color: #d6f1ff;
+  background: rgba(101, 199, 255, 0.08);
+}
+
+.control-button:disabled:hover {
+  border-color: #2a3935;
+  background: #131d1f;
+  transform: none;
 }
 
 kbd {

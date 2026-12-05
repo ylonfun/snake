@@ -1,0 +1,46 @@
+[
+ {
+  "name": "P1-圈4s-再转一圈",
+  "plan": "spin 6.283; steer 0.40; hold 4.0; spin 6.283; steer 0.40",
+  "games": 300,
+  "win_rate": 0.7433333333333333,
+  "wins": 223,
+  "never_saw": 0.22,
+  "first_visible_median_seen": 20.0,
+  "steps_mean_win": 163.68609865470853,
+  "collisions_mean": 1.2166666666666666
+ },
+ {
+  "name": "P2-圈3s-转-圈3s-转",
+  "plan": "spin 6.283; steer 0.40; hold 3.0; spin 6.283; steer 0.40; hold 3.0; spin 6.283; steer 0.40",
+  "games": 300,
+  "win_rate": 0.72,
+  "wins": 216,
+  "never_saw": 0.21666666666666667,
+  "first_visible_median_seen": 20.0,
+  "steps_mean_win": 161.99074074074073,
+  "collisions_mean": 2.21
+ },
+ {
+  "name": "P3-圈5s-再转一圈",
+  "plan": "spin 6.283; steer 0.40; hold 5.0; spin 6.283; steer 0.40",
+  "games": 300,
+  "win_rate": 0.7466666666666667,
+  "wins": 224,
+  "never_saw": 0.22666666666666666,
+  "first_visible_median_seen": 20.0,
+  "steps_mean_win": 164.13392857142858,
+  "collisions_mean": 1.2733333333333334
+ },
+ {
+  "name": "P4-圈2s-转×3",
+  "plan": "spin 6.283; steer 0.40; hold 2.0; spin 6.283; steer 0.40; hold 2.0; spin 6.283; steer 0.40; hold 2.0; spin 6.283; steer 0.40",
+  "games": 300,
+  "win_rate": 0.72,
+  "wins": 216,
+  "never_saw": 0.17333333333333334,
+  "first_visible_median_seen": 20.5,
+  "steps_mean_win": 163.5185185185185,
+  "collisions_mean": 1.8266666666666667
+ }
+]

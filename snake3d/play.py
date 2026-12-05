@@ -3,9 +3,9 @@ from __future__ import annotations
 import numpy as np
 
 from .controls import ControlCommand, GestureInputAdapter
-from .env import Snake3DEnv
+from .env import CatMouseEnv
 from .interactions import InteractionRouter
-from .viewer import Snake3DViewer
+from .viewer import CatMouseViewer
 
 
 def _merge_commands(
@@ -30,8 +30,8 @@ def _merge_commands(
 
 
 def run_demo(
-    env: Snake3DEnv,
-    viewer: Snake3DViewer,
+    env: CatMouseEnv,
+    viewer: CatMouseViewer,
     gesture_input: GestureInputAdapter | None = None,
     interaction_router: InteractionRouter | None = None,
 ) -> None:
@@ -76,9 +76,9 @@ def run_demo(
 
 
 def main() -> None:
-    env = Snake3DEnv()
+    env = CatMouseEnv()
     try:
-        viewer = Snake3DViewer(env)
+        viewer = CatMouseViewer(env)
     except Exception:
         env.close()
         raise

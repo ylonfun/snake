@@ -1,0 +1,47 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.13.14)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training_status: 已训练：进化猫
+PASS 点 (10,10) 不在任何卡片上
+PASS 点 (270,185) 是第 1 张卡片
+PASS 点 (270,700) 在卡片下方
+WMI 卡死、每个确认都选「否」时各入口的返回：
+  3D 网页演示 -> '系统的 WMI 服务没有响应，3D 线启动时会卡在 import mujoco，窗口空白、没有任何输出。\n\n所以网页演示现在起不来。'
+  俯视实时演示 -> '系统的 WMI 服务没有响应，3D 线启动时会卡在 import mujoco，窗口空白、没有任何输出。\n\n所以俯视演示现在打不开。'
+  训练：猫鼠共进化 -> None
+  训练：只训练猫 -> None
+  评测 300 局并刷新看板 -> None
+  运行自检 -> None
+  说明文档 -> None
+PASS 卡死态：网页演示给出 WMI 说明
+PASS 卡死态：俯视演示给出 WMI 说明
+PASS 卡死态：4 个控制台入口各问一次、都选否 → 一个都不开  [alerts=4 consoles=0]
+PASS 卡死态：说明文档照常打开
+PASS 卡死态：没有任何进程被拉起  [spawned=0]
+FAIL 卡死态：没有留下训练锁
+PASS 卡死态：选「是」后照常开控制台  [cmd /k "title 猫抓老鼠 训练中：猫鼠共进化 && "D:\Duobao-workpalce\NN-net-learn\snake-main\.ve]
+训练命令行: cmd /k "title 猫抓老鼠 训练中：猫鼠共进化 && "D:\Duobao-workpalce\NN-net-learn\snake-main\.venv\Scripts\python.exe" -m snake3d.coevolve && echo. && echo 训练结束：结果已写入 artifacts 目录，可以关掉本窗口。"
+PASS 入口「训练：只训练猫」不报错
+PASS 入口「评测 300 局并刷新看板」不报错
+PASS 入口「运行自检」不报错
+控制台命令: cmd /k "title 猫抓老鼠 训练中：只训练猫 && "D:\Duobao-workpalce\NN-net-learn\snake-main\.venv\Scripts\python.exe" -m snake3d.evolve && echo. && echo 训练结束：结果已写入 artifacts 目录，可以关掉本窗口。"
+控制台命令: cmd /k "title 猫抓老鼠 评测 300 局 && "D:\Duobao-workpalce\NN-net-learn\snake-main\.venv\Scripts\python.exe" -m snake3d.eval_pursuit --games 300 && "D:\Duobao-workpalce\NN-net-learn\snake-main\.venv\Scripts\python.exe" -m snake3d.report"
+控制台命令: cmd /k "title 猫抓老鼠 自检 && "D:\Duobao-workpalce\NN-net-learn\snake-main\.venv\Scripts\python.exe" -m snake3d.selftest"
+PASS 训练：先跑训练，跑完留一行提示
+PASS 评测：先评测 300 局（并行）再刷新看板
+PASS 自检：snake3d.selftest
+PASS 控制台都在项目根目录打开、各用新窗口
+PASS 训练锁记下 PID / 创建时间 / 名称  [29312 134407880473109729 只训练猫]
+PASS 已有训练时第二个训练被拦下
+PASS 网页服务启动成功  [None]
+PASS 就绪后打开浏览器  [['http://127.0.0.1:8000']]
+PASS 等待期间刷新过状态（窗口不会未响应）  [2 次]
+PASS /api/health 返回 ok
+PASS 已在跑时再点一次：复用、不报错  [['http://127.0.0.1:8000']]
+PASS 复用已有服务时不再拉起新进程  [spawned=1]
+PASS 俯视演示启动后保持运行  [None spawned=2]
+进程树: {22744: [22744, 29008], 22644: [22644, 9268]}
+PASS 每个 .venv 启动器下面都有一个解释器子进程  [{22744: [22744, 29008], 22644: [22644, 9268]}]
+PASS kill_tree 之后启动器和解释器都不在了  [alive=[]]
+PASS 端口 8000 已释放
+menu log: [2026-12-04 00:14:11] 没启动「猫鼠共进化」：已有训练在跑（只训练猫）
+RESULT: 1 FAILED -> ['卡死态：没有留下训练锁']

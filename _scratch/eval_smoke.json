@@ -1,0 +1,162 @@
+{
+  "prey_type": "mouse",
+  "stage": "full",
+  "seed": 2000,
+  "rules": {
+    "map": "catmouse_v1",
+    "episode_steps": 240,
+    "prep_steps": 96,
+    "fov_deg": 120.0,
+    "view_range": 8.0,
+    "mouse_fov_deg": 270.0,
+    "mouse_view_range": 6.0,
+    "mouse_threat_memory": 2.0,
+    "mouse_alert_distance": 3.0,
+    "mouse_flee_speed": 0.7,
+    "cat_speed": 1.8,
+    "cat_speed_range": null,
+    "mouse_speed_range": null,
+    "prey_radius": 0.08,
+    "capture_distance": 0.22,
+    "nest_shape": "circle",
+    "nest_max_stay": 5.0,
+    "nest_min_outside": 5.0,
+    "observation_dim": 33
+  },
+  "observation_dim": 33,
+  "action_dim": 2,
+  "policies": {
+    "解析追击(看得见才追)": {
+      "games": 4,
+      "wins": 3,
+      "win_rate": 0.75,
+      "success_rate": 0.75,
+      "mean_captures": 0.75,
+      "total_captures": 3,
+      "mean_first_capture_steps": 182.75,
+      "mean_win_steps": 163.66666666666666,
+      "mean_capture_steps": 163.66666666666666,
+      "mean_steps": 182.75,
+      "mean_reward": 0.5,
+      "mean_collisions": 10.5,
+      "mean_visible_ratio": 0.2418714523555701,
+      "captures": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "first_capture_steps": [
+        133,
+        240,
+        186,
+        172
+      ],
+      "outcomes": [
+        "cat",
+        "mouse",
+        "cat",
+        "cat"
+      ]
+    },
+    "内置追捕本能": {
+      "games": 4,
+      "wins": 3,
+      "win_rate": 0.75,
+      "success_rate": 0.75,
+      "mean_captures": 0.75,
+      "total_captures": 3,
+      "mean_first_capture_steps": 187.75,
+      "mean_win_steps": 170.33333333333334,
+      "mean_capture_steps": 170.33333333333334,
+      "mean_steps": 187.75,
+      "mean_reward": 0.5,
+      "mean_collisions": 11.0,
+      "mean_visible_ratio": 0.23583805248861772,
+      "captures": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "first_capture_steps": [
+        134,
+        240,
+        202,
+        175
+      ],
+      "outcomes": [
+        "cat",
+        "mouse",
+        "cat",
+        "cat"
+      ]
+    },
+    "随机动作": {
+      "games": 4,
+      "wins": 1,
+      "win_rate": 0.25,
+      "success_rate": 0.25,
+      "mean_captures": 0.25,
+      "total_captures": 1,
+      "mean_first_capture_steps": 227.25,
+      "mean_win_steps": 189.0,
+      "mean_capture_steps": 189.0,
+      "mean_steps": 227.25,
+      "mean_reward": -0.5,
+      "mean_collisions": 6.5,
+      "mean_visible_ratio": 0.12156084656084655,
+      "captures": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "first_capture_steps": [
+        189,
+        240,
+        240,
+        240
+      ],
+      "outcomes": [
+        "cat",
+        "mouse",
+        "mouse",
+        "mouse"
+      ]
+    },
+    "进化猫(evolution_catmouse)": {
+      "games": 4,
+      "wins": 2,
+      "win_rate": 0.5,
+      "success_rate": 0.5,
+      "mean_captures": 0.5,
+      "total_captures": 2,
+      "mean_first_capture_steps": 196.5,
+      "mean_win_steps": 153.0,
+      "mean_capture_steps": 153.0,
+      "mean_steps": 196.5,
+      "mean_reward": 0.0,
+      "mean_collisions": 23.5,
+      "mean_visible_ratio": 0.15710435117443203,
+      "captures": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "first_capture_steps": [
+        147,
+        240,
+        159,
+        240
+      ],
+      "outcomes": [
+        "cat",
+        "mouse",
+        "cat",
+        "mouse"
+      ]
+    }
+  }
+}

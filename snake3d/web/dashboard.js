@@ -9,10 +9,11 @@ function requiredElement(id) {
 const elements = {
   generationCount: requiredElement("generation-count"),
   latestGeneration: requiredElement("latest-generation"),
-  bestFitness: requiredElement("best-fitness"),
-  meanFitness: requiredElement("mean-fitness"),
+  selectedLabel: requiredElement("selected-label"),
+  selectedGeneration: requiredElement("selected-generation"),
   successRate: requiredElement("success-rate"),
-  meanCaptures: requiredElement("mean-captures"),
+  mouseSurvival: requiredElement("mouse-survival"),
+  duelRate: requiredElement("duel-rate"),
   updated: requiredElement("metrics-updated"),
   status: requiredElement("metrics-status"),
   canvas: requiredElement("evolution-chart"),
@@ -21,11 +22,16 @@ const elements = {
 const context = elements.canvas.getContext("2d");
 if (!context) throw new Error("当前浏览器无法创建 Canvas 2D 上下文");
 
-const seriesDefinitions = [
-  { key: "eval_success_rate", color: "#a8ff60" },
-  { key: "eval_mean_captures", color: "#65c7ff" },
-  { key: "best_fitness", color: "#f2c14e" },
-];
+// 这个面板读两种训练曲线：只训猫（snake3d.evolve）或猫鼠共进化（snake3d.coevolve）。
+// 共进化的每条记录多一个 mouse_survival_vs_instinct，用它判断是哪一种。
+// 三条线都是 0–100% 的胜率/存活率，所以纵轴固定 0–100%，不做归一化。
+const SERIES_COLORS = {
+  eval_success_rate: "#a8ff60", // 猫胜率（对脚本鼠）
+  mouse_survival_vs_instinct: "#65c7ff", // 鼠存活率（对本能猫）
+  cat_win_vs_best_mouse: "#f2c14e", // 互搏猫胜率（参考）
+};
+const EVOLUTION_SERIES = ["eval_success_rate"];
+const COEVOLUTION_SERIES = Object.keys(SERIES_COLORS);
 
 let generations = [];
 let pollTimer = null;
@@ -36,23 +42,9 @@ function finiteNumber(value) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
-function formatNumber(value) {
-  const number = finiteNumber(value);
-  return number === null ? "--" : number.toFixed(2);
-}
-
-function formatSuccessRate(value) {
+function formatRate(value) {
   const number = finiteNumber(value);
   return number === null ? "--" : `${(number * 100).toFixed(1)}%`;
-}
-
-function normalize(values) {
-  const numbers = values.filter((value) => value !== null);
-  if (numbers.length === 0) return values.map(() => null);
-  const minimum = Math.min(...numbers);
-  const maximum = Math.max(...numbers);
-  if (maximum === minimum) return values.map((value) => value === null ? null : 0.5);
-  return values.map((value) => value === null ? null : (value - minimum) / (maximum - minimum));
 }
 
 function drawGrid(width, height, plot) {
@@ -74,7 +66,7 @@ function drawGrid(width, height, plot) {
 
     context.fillStyle = "#71857d";
     context.textAlign = "right";
-    context.fillText(`${Math.round((1 - ratio) * 100)}`, plot.left - 7, y);
+    context.fillText(`${Math.round((1 - ratio) * 100)}%`, plot.left - 7, y);
   }
 
   context.beginPath();
@@ -93,19 +85,24 @@ function drawEmptyChart(plot) {
   context.fillText("暂无逐代训练指标", plot.left + plot.width / 2, plot.top + plot.height / 2);
 }
 
-function drawSeries(records, definition, plot) {
-  const values = records.map((record) => finiteNumber(record?.[definition.key]));
-  const normalized = normalize(values);
+function isCoevolution(records) {
+  return records.some(
+    (record) => finiteNumber(record?.mouse_survival_vs_instinct) !== null,
+  );
+}
+
+function drawSeries(records, key, plot) {
+  const values = records.map((record) => finiteNumber(record?.[key]));
   const denominator = Math.max(records.length - 1, 1);
 
   context.beginPath();
-  context.strokeStyle = definition.color;
+  context.strokeStyle = SERIES_COLORS[key];
   context.lineWidth = 1.8;
   context.lineJoin = "round";
   context.lineCap = "round";
 
   let hasPreviousPoint = false;
-  normalized.forEach((value, index) => {
+  values.forEach((value, index) => {
     if (value === null) {
       hasPreviousPoint = false;
       return;
@@ -113,6 +110,7 @@ function drawSeries(records, definition, plot) {
     const x = records.length === 1
       ? plot.left + plot.width / 2
       : plot.left + (index / denominator) * plot.width;
+    // 纵轴固定 0–100%（绝对刻度），不做最大最小归一化。
     const y = plot.top + (1 - value) * plot.height;
     if (!hasPreviousPoint) context.moveTo(x, y);
     else context.lineTo(x, y);
@@ -120,15 +118,15 @@ function drawSeries(records, definition, plot) {
   });
   context.stroke();
 
-  normalized.forEach((value, index) => {
-    if (value === null || (records.length > 24 && index !== normalized.length - 1)) return;
+  values.forEach((value, index) => {
+    if (value === null || (records.length > 24 && index !== values.length - 1)) return;
     const x = records.length === 1
       ? plot.left + plot.width / 2
       : plot.left + (index / denominator) * plot.width;
     const y = plot.top + (1 - value) * plot.height;
     context.beginPath();
-    context.fillStyle = definition.color;
-    context.arc(x, y, index === normalized.length - 1 ? 3 : 2, 0, Math.PI * 2);
+    context.fillStyle = SERIES_COLORS[key];
+    context.arc(x, y, index === values.length - 1 ? 3 : 2, 0, Math.PI * 2);
     context.fill();
   });
 }
@@ -162,9 +160,9 @@ function drawChart() {
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
   const plot = {
-    left: 34,
+    left: 40,
     top: 12,
-    width: Math.max(1, width - 46),
+    width: Math.max(1, width - 52),
     height: Math.max(1, height - 42),
   };
   drawGrid(width, height, plot);
@@ -172,7 +170,8 @@ function drawChart() {
     drawEmptyChart(plot);
     return;
   }
-  seriesDefinitions.forEach((definition) => drawSeries(generations, definition, plot));
+  const keys = isCoevolution(generations) ? COEVOLUTION_SERIES : EVOLUTION_SERIES;
+  keys.forEach((key) => drawSeries(generations, key, plot));
   drawGenerationLabels(generations, plot);
 }
 
@@ -180,15 +179,33 @@ function updateSummary(data) {
   const latest = data.latest && typeof data.latest === "object"
     ? data.latest
     : (generations[generations.length - 1] ?? null);
+  const coevolution = isCoevolution(generations);
+  const selected = coevolution && data.selected && typeof data.selected === "object"
+    ? data.selected
+    : null;
   const generationCount = finiteNumber(data.generation_count) ?? generations.length;
   elements.generationCount.textContent = String(generationCount);
   elements.latestGeneration.textContent = latest?.generation === undefined
     ? "--"
     : `G${String(latest.generation)}`;
-  elements.bestFitness.textContent = formatNumber(latest?.best_fitness);
-  elements.meanFitness.textContent = formatNumber(latest?.mean_fitness);
-  elements.successRate.textContent = formatSuccessRate(latest?.eval_success_rate);
-  elements.meanCaptures.textContent = formatNumber(latest?.eval_mean_captures);
+  elements.selectedLabel.textContent = coevolution
+    ? "入选的猫 / 鼠基因（第几代）"
+    : "入选的猫基因（第几代）";
+  elements.selectedGeneration.textContent = selected
+    ? `${selected.cat_generation ?? "--"} / ${selected.mouse_generation ?? "--"}`
+    : String(data.selected_generation ?? "--");
+  // 共进化：展示「入选的那个基因」在固定基线上的成绩（它是按这个成绩挑出来的）；
+  // 只训猫：入选代的成绩记录在 metrics 的 generations 里，按代号找出来。
+  const selectedRecord = !coevolution && Number.isInteger(data.selected_generation)
+    ? (generations.find((record) => record?.generation === data.selected_generation) ?? latest)
+    : latest;
+  elements.successRate.textContent = formatRate(
+    selected ? selected.cat_win_vs_scripted : selectedRecord?.eval_success_rate,
+  );
+  elements.mouseSurvival.textContent = formatRate(
+    selected ? selected.mouse_survival_vs_instinct : latest?.mouse_survival_vs_instinct,
+  );
+  elements.duelRate.textContent = formatRate(latest?.cat_win_vs_best_mouse);
 }
 
 function updateTimestamp(seconds) {

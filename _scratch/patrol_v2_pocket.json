@@ -1,0 +1,57 @@
+[
+ {
+  "name": "西行-3.5-全转-回心",
+  "plan": "spin 6.283; goto -3.5 0; spin 6.283; goto 0 0; steer 0.40",
+  "games": 300,
+  "win_rate": 0.67,
+  "wins": 201,
+  "never_saw": 0.20666666666666667,
+  "first_visible_median_seen": 20.0,
+  "steps_mean_win": 161.49751243781094,
+  "collisions_mean": 6.346666666666667
+ },
+ {
+  "name": "西行-4.0-全转-回心",
+  "plan": "spin 6.283; goto -4.0 0; spin 6.283; goto 0 0; steer 0.40",
+  "games": 300,
+  "win_rate": 0.6933333333333334,
+  "wins": 208,
+  "never_saw": 0.22333333333333333,
+  "first_visible_median_seen": 20.0,
+  "steps_mean_win": 162.37019230769232,
+  "collisions_mean": 3.966666666666667
+ },
+ {
+  "name": "西行-3.5-半转-回心",
+  "plan": "spin 6.283; goto -3.5 0; spin -3.1416; goto 0 0; steer 0.40",
+  "games": 300,
+  "win_rate": 0.6633333333333333,
+  "wins": 199,
+  "never_saw": 0.17666666666666667,
+  "first_visible_median_seen": 20.0,
+  "steps_mean_win": 160.73366834170855,
+  "collisions_mean": 6.666666666666667
+ },
+ {
+  "name": "先西后心",
+  "plan": "goto -3.5 0; spin 6.283; goto 0 0; spin 6.283; steer 0.40",
+  "games": 300,
+  "win_rate": 0.56,
+  "wins": 168,
+  "never_saw": 0.21666666666666667,
+  "first_visible_median_seen": 28.0,
+  "steps_mean_win": 167.74404761904762,
+  "collisions_mean": 15.07
+ },
+ {
+  "name": "对照-产品脚本",
+  "plan": "spin 6.283; steer 0.40",
+  "games": 300,
+  "win_rate": 0.7433333333333333,
+  "wins": 223,
+  "never_saw": 0.15,
+  "first_visible_median_seen": 21.0,
+  "steps_mean_win": 163.92825112107624,
+  "collisions_mean": 0.99
+ }
+]

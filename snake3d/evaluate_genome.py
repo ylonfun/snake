@@ -1,4 +1,4 @@
-"""Evaluate a saved Snake3D genome with fixed seeds and prey settings."""
+"""Evaluate a saved CatMouse3D genome with fixed seeds and prey settings."""
 
 from __future__ import annotations
 
@@ -7,20 +7,26 @@ from collections.abc import Sequence
 import json
 from pathlib import Path
 
-from snake3d.config import Snake3DConfig, stage_overrides
-from snake3d.env import Snake3DEnv
-from snake3d.evolve import _run_episode, load_genome
+from snake3d.config import CatMouseConfig, stage_overrides
+from snake3d.env import CatMouseEnv
+from snake3d.evolve import _run_episode, config_kwargs, load_genome, rule_summary
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--genome", type=Path, required=True)
-    parser.add_argument("--stage", default="stage0")
+    parser.add_argument("--stage", default="full", choices=("stage0", "full"))
     parser.add_argument("--prey-type", choices=("apple", "mouse"), default="mouse")
     parser.add_argument("--episodes", type=int, default=20)
-    parser.add_argument("--max-episode-steps", type=int, default=600)
+    parser.add_argument("--max-episode-steps", type=int, default=240)
     parser.add_argument("--seed", type=int, default=3000)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--map", default="catmouse_v1")
+    parser.add_argument("--cat-speed", type=float, default=None)
+    parser.add_argument("--cat-speed-range", type=float, nargs=2, default=None,
+                        metavar=("LOW", "HIGH"))
+    parser.add_argument("--mouse-speed-range", type=float, nargs=2, default=None,
+                        metavar=("LOW", "HIGH"))
     return parser
 
 
@@ -37,16 +43,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     _validate_args(parser, args)
     try:
         overrides = stage_overrides(args.stage)
+        config = CatMouseConfig(
+            **overrides,
+            prey_type=args.prey_type,
+            max_episode_steps=args.max_episode_steps,
+            **config_kwargs(args),
+        )
     except ValueError as exc:
         parser.error(str(exc))
 
-    config = Snake3DConfig(
-        **overrides,
-        prey_type=args.prey_type,
-        max_episode_steps=args.max_episode_steps,
-    )
     weights, bias = load_genome(args.genome, config)
-    env = Snake3DEnv(config)
+    env = CatMouseEnv(config)
     try:
         results = [
             _run_episode(env, weights, bias, args.seed + episode)
@@ -65,6 +72,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         "seed": args.seed,
         "episodes": args.episodes,
         "max_episode_steps": args.max_episode_steps,
+        "rules": rule_summary(config),
+        # 回合制下抓到即胜：胜率 = 成功率。
+        "win_rate": float(
+            sum(capture > 0 for capture in captures) / args.episodes
+        ),
         "success_rate": float(
             sum(capture > 0 for capture in captures) / args.episodes
         ),

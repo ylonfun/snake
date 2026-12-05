@@ -6,14 +6,21 @@ import math
 
 import numpy as np
 
-from snake3d.config import Snake3DConfig, stage_overrides
-from snake3d.env import Snake3DEnv
+from snake3d.config import CatMouseConfig, stage_overrides
+from snake3d.env import CatMouseEnv
 
 
 def oracle_action(obs: np.ndarray, n_segments: int) -> np.ndarray:
+    """解析追击：只用观测里的老鼠方位转向。观测最后一位是「老鼠是否可见」。
+
+    猫有扇形视角，看不见身后的老鼠——这时观测里的方位是 0，直接照着转等于
+    朝东硬拐，直行又会一头顶在墙上。所以看不见时满舵转向，用视野扫场地。
+    """
     idx = 6 + 2 * (n_segments - 1)
     dx = (float(obs[idx]) - 0.5) * 32.0
     dy = (float(obs[idx + 1]) - 0.5) * 32.0
+    if float(obs[-1]) < 0.5 or (abs(dx) < 1e-9 and abs(dy) < 1e-9):
+        return np.array([1.0, 1.0], dtype=np.float32)
     sin_yaw = 2.0 * float(obs[2]) - 1.0
     cos_yaw = 2.0 * float(obs[3]) - 1.0
     yaw = math.atan2(sin_yaw, cos_yaw)
@@ -27,8 +34,8 @@ def run(policy: str, episodes: int, seed: int, prey_speed: float | None = None, 
     overrides = stage_overrides("stage0")
     if prey_speed is not None:
         overrides["prey_speed"] = prey_speed
-    config = Snake3DConfig(**overrides, max_episode_steps=1000)
-    env = Snake3DEnv(config=config)
+    config = CatMouseConfig(**overrides)  # 回合长度用配置默认值（240 步）
+    env = CatMouseEnv(config=config)
     try:
         captures = []
         lengths = []
@@ -61,7 +68,7 @@ def run(policy: str, episodes: int, seed: int, prey_speed: float | None = None, 
             lengths.append(steps)
         success = sum(c >= 1 for c in captures) / episodes
         print(
-            f"{policy}: episodes={episodes} success_rate={success:.2f} "
+            f"{policy}: episodes={episodes} win_rate={success:.2f} "
             f"mean_captures={np.mean(captures):.2f} max_captures={max(captures)} "
             f"mean_length={np.mean(lengths):.0f} "
             f"mean_first_capture_steps={np.mean(first_steps):.1f}"
@@ -72,5 +79,5 @@ def run(policy: str, episodes: int, seed: int, prey_speed: float | None = None, 
 
 if __name__ == "__main__":
     run("oracle", episodes=1, seed=1000, detail=True)
-    run("oracle", episodes=20, seed=1000, prey_speed=1e-6)
+    run("oracle", episodes=20, seed=1000)
     run("random", episodes=20, seed=1000)

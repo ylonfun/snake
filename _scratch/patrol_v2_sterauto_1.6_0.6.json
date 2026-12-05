@@ -1,0 +1,38 @@
+[
+ {
+  "name": "spin 6.283; steer 0.4",
+  "plan": "spin 6.283; steer 0.4",
+  "games": 300,
+  "win_rate": 0.6866666666666666,
+  "wins": 206,
+  "never_saw": 0.10666666666666667,
+  "first_visible_median_seen": 22.0,
+  "steps_mean_win": 167.49514563106797,
+  "collisions_mean": 11.773333333333333,
+  "nav_replans_mean": 0.0
+ },
+ {
+  "name": "spin 6.283; steer auto",
+  "plan": "spin 6.283; steer auto",
+  "games": 300,
+  "win_rate": 0.7366666666666667,
+  "wins": 221,
+  "never_saw": 0.2,
+  "first_visible_median_seen": 20.0,
+  "steps_mean_win": 169.40271493212668,
+  "collisions_mean": 1.36,
+  "nav_replans_mean": 0.0
+ },
+ {
+  "name": "spin 6.283; nav 0 -5; spin 6.283; steer auto",
+  "plan": "spin 6.283; nav 0 -5; spin 6.283; steer auto",
+  "games": 300,
+  "win_rate": 0.6266666666666667,
+  "wins": 188,
+  "never_saw": 0.2833333333333333,
+  "first_visible_median_seen": 15.0,
+  "steps_mean_win": 163.58510638297872,
+  "collisions_mean": 2.05,
+  "nav_replans_mean": 0.49
+ }
+]

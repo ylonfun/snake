@@ -3,3 +3,4 @@ gymnasium>=0.29
 mujoco>=3.0
 fastapi>=0.110
 uvicorn>=0.29
+websockets>=12  # uvicorn 的 WebSocket 实现：网页实时画面走它

@@ -1,0 +1,139 @@
+[
+ {
+  "name": "D1下3m",
+  "plan": "spin 6.283; navif 0 -3; spin 6.283; steer auto",
+  "mouse": "_scratch\\coevolve_cma40\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.84,
+  "wins": 252,
+  "never_saw": 0.11333333333333333,
+  "saw_but_lost": 0.04666666666666667,
+  "first_visible_median_seen": 48.0,
+  "first_visible_p90_seen": 95.0,
+  "steps_mean_win": 183.85714285714286,
+  "collisions_mean": 1.9,
+  "nav_replans_mean": 0.67,
+  "mouse_quadrant_when_lost": {
+   "左上": 12,
+   "右下": 10,
+   "左下": 26
+  },
+  "mouse_dist_center_median_never_saw": 6.730155037247206
+ },
+ {
+  "name": "D2下4m",
+  "plan": "spin 6.283; navif 0 -4; spin 6.283; steer auto",
+  "mouse": "_scratch\\coevolve_cma40\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.84,
+  "wins": 252,
+  "never_saw": 0.12,
+  "saw_but_lost": 0.04,
+  "first_visible_median_seen": 47.5,
+  "first_visible_p90_seen": 86.0,
+  "steps_mean_win": 177.86904761904762,
+  "collisions_mean": 2.2466666666666666,
+  "nav_replans_mean": 0.67,
+  "mouse_quadrant_when_lost": {
+   "左上": 12,
+   "右下": 8,
+   "左下": 28
+  },
+  "mouse_dist_center_median_never_saw": 6.730081042661968
+ },
+ {
+  "name": "D3下6.5m",
+  "plan": "spin 6.283; navif 0 -6.5; spin 6.283; steer auto",
+  "mouse": "_scratch\\coevolve_cma40\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.8633333333333333,
+  "wins": 259,
+  "never_saw": 0.07666666666666666,
+  "saw_but_lost": 0.06,
+  "first_visible_median_seen": 49.0,
+  "first_visible_p90_seen": 75.0,
+  "steps_mean_win": 175.6872586872587,
+  "collisions_mean": 2.18,
+  "nav_replans_mean": 0.6733333333333333,
+  "mouse_quadrant_when_lost": {
+   "左上": 12,
+   "右下": 7,
+   "左下": 22
+  },
+  "mouse_dist_center_median_never_saw": 6.563437233724985
+ },
+ {
+  "name": "D4右下(3,-4)",
+  "plan": "spin 6.283; navif 3 -4; spin 6.283; steer auto",
+  "mouse": "_scratch\\coevolve_cma40\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.6766666666666666,
+  "wins": 203,
+  "never_saw": 0.08333333333333333,
+  "saw_but_lost": 0.24,
+  "first_visible_median_seen": 48.0,
+  "first_visible_p90_seen": 89.0,
+  "steps_mean_win": 173.48275862068965,
+  "collisions_mean": 12.393333333333333,
+  "nav_replans_mean": 0.6866666666666666,
+  "mouse_quadrant_when_lost": {
+   "左上": 12,
+   "右下": 66,
+   "左下": 19
+  },
+  "mouse_dist_center_median_never_saw": 6.18629701920678
+ },
+ {
+  "name": "D5左下(-3,-4)",
+  "plan": "spin 6.283; navif -3 -4; spin 6.283; steer auto",
+  "mouse": "_scratch\\coevolve_cma40\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.6,
+  "wins": 180,
+  "never_saw": 0.3466666666666667,
+  "saw_but_lost": 0.05333333333333334,
+  "first_visible_median_seen": 25.0,
+  "first_visible_p90_seen": 64.0,
+  "steps_mean_win": 166.3,
+  "collisions_mean": 0.8733333333333333,
+  "nav_replans_mean": 0.65,
+  "mouse_quadrant_when_lost": {
+   "左上": 12,
+   "右下": 107,
+   "左下": 1
+  },
+  "mouse_dist_center_median_never_saw": 10.603224506747065
+ },
+ {
+  "name": "D6上3m",
+  "plan": "spin 6.283; navif 0 3; spin 6.283; steer auto",
+  "mouse": "_scratch\\coevolve_cma40\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.45666666666666667,
+  "wins": 137,
+  "never_saw": 0.5233333333333333,
+  "saw_but_lost": 0.02,
+  "first_visible_median_seen": 22.0,
+  "first_visible_p90_seen": 75.8,
+  "steps_mean_win": 161.98540145985402,
+  "collisions_mean": 0.6733333333333333,
+  "nav_replans_mean": 0.6666666666666666,
+  "mouse_quadrant_when_lost": {
+   "左下": 66,
+   "右下": 97
+  },
+  "mouse_dist_center_median_never_saw": 10.133478074293249
+ }
+]

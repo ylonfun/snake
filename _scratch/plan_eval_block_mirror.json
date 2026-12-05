@@ -1,0 +1,139 @@
+[
+ {
+  "name": "A场心",
+  "plan": "spin 6.283; steer auto",
+  "mouse": "_scratch\\coevolve_cma40_nav\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.9466666666666667,
+  "wins": 284,
+  "never_saw": 0.01,
+  "saw_but_lost": 0.043333333333333335,
+  "first_visible_median_seen": 45.0,
+  "first_visible_p90_seen": 80.0,
+  "steps_mean_win": 181.79225352112675,
+  "collisions_mean": 1.9033333333333333,
+  "nav_replans_mean": 0.0,
+  "mouse_quadrant_when_lost": {
+   "左上": 10,
+   "右上": 1,
+   "左下": 5
+  },
+  "mouse_dist_center_median_never_saw": 11.200571413994913
+ },
+ {
+  "name": "B2块下半场",
+  "plan": "spin 6.283; navif 0 -5; spin 6.283; steer auto",
+  "mouse": "_scratch\\coevolve_cma40_nav\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.38666666666666666,
+  "wins": 116,
+  "never_saw": 0.57,
+  "saw_but_lost": 0.043333333333333335,
+  "first_visible_median_seen": 11.0,
+  "first_visible_p90_seen": 15.200000000000003,
+  "steps_mean_win": 151.0344827586207,
+  "collisions_mean": 1.9,
+  "nav_replans_mean": 0.5766666666666667,
+  "mouse_quadrant_when_lost": {
+   "右上": 66,
+   "左上": 113,
+   "左下": 5
+  },
+  "mouse_dist_center_median_never_saw": 9.412013509199475
+ },
+ {
+  "name": "B3块两半场",
+  "plan": "spin 6.283; navif 0 -5; spin 6.283; navif 0 5; spin 6.283; steer auto",
+  "mouse": "_scratch\\coevolve_cma40_nav\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.38666666666666666,
+  "wins": 116,
+  "never_saw": 0.56,
+  "saw_but_lost": 0.05333333333333334,
+  "first_visible_median_seen": 11.0,
+  "first_visible_p90_seen": 17.900000000000006,
+  "steps_mean_win": 151.0344827586207,
+  "collisions_mean": 1.9,
+  "nav_replans_mean": 1.1466666666666667,
+  "mouse_quadrant_when_lost": {
+   "右上": 66,
+   "左上": 113,
+   "左下": 5
+  },
+  "mouse_dist_center_median_never_saw": 9.502614389920463
+ },
+ {
+  "name": "B4块无二转",
+  "plan": "spin 6.283; navif 0 -5; steer auto",
+  "mouse": "_scratch\\coevolve_cma40_nav\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.38333333333333336,
+  "wins": 115,
+  "never_saw": 0.5733333333333334,
+  "saw_but_lost": 0.043333333333333335,
+  "first_visible_median_seen": 11.0,
+  "first_visible_p90_seen": 15.0,
+  "steps_mean_win": 150.38260869565218,
+  "collisions_mean": 3.046666666666667,
+  "nav_replans_mean": 0.5766666666666667,
+  "mouse_quadrant_when_lost": {
+   "右上": 67,
+   "左上": 113,
+   "左下": 5
+  },
+  "mouse_dist_center_median_never_saw": 9.408051238810183
+ },
+ {
+  "name": "B5回目击+块",
+  "plan": "spin 6.283; navlast; navif 0 -5; spin 6.283; steer auto",
+  "mouse": "_scratch\\coevolve_cma40_nav\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.4266666666666667,
+  "wins": 128,
+  "never_saw": 0.57,
+  "saw_but_lost": 0.0033333333333333335,
+  "first_visible_median_seen": 11.0,
+  "first_visible_p90_seen": 15.200000000000003,
+  "steps_mean_win": 156.90625,
+  "collisions_mean": 1.2766666666666666,
+  "nav_replans_mean": 0.68,
+  "mouse_quadrant_when_lost": {
+   "右上": 66,
+   "左上": 104,
+   "左下": 2
+  },
+  "mouse_dist_center_median_never_saw": 9.412013509199475
+ },
+ {
+  "name": "B6块上半场",
+  "plan": "spin 6.283; navif 0 5; spin 6.283; steer auto",
+  "mouse": "_scratch\\coevolve_cma40_nav\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.9433333333333334,
+  "wins": 283,
+  "never_saw": 0.006666666666666667,
+  "saw_but_lost": 0.05,
+  "first_visible_median_seen": 49.5,
+  "first_visible_p90_seen": 78.0,
+  "steps_mean_win": 181.2791519434629,
+  "collisions_mean": 2.6366666666666667,
+  "nav_replans_mean": 0.58,
+  "mouse_quadrant_when_lost": {
+   "左上": 12,
+   "左下": 5
+  },
+  "mouse_dist_center_median_never_saw": 11.200571413994913
+ }
+]

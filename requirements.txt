@@ -3,3 +3,9 @@
 # 实测通过：Python 3.13.14 + numpy 2.5.5 + pygame 2.6.1
 numpy>=1.26.0,<3
 pygame>=2.5.0,<3
+
+# 以上两项是 2D 主线的全部依赖。
+# 3D 线（snake3d/，猫抓老鼠）的依赖不在这里，单独列在：
+#   snake3d/requirements.txt       桌面 / 训练（mujoco、gymnasium、glfw、torch、stable-baselines3）
+#   snake3d/requirements-web.txt   网页演示（mujoco、gymnasium、fastapi、uvicorn、websockets）
+# 不装它们也能用 2D 的全部功能。

@@ -8,11 +8,19 @@ function applyTransform(object, position, quaternion) {
   }
 }
 
+function disposeGeometries(object) {
+  const geometries = new Set();
+  object.traverse((child) => {
+    if (child.geometry) geometries.add(child.geometry);
+  });
+  geometries.forEach((geometry) => geometry.dispose());
+}
+
 function removeStaleMeshes(group, meshes, seen) {
   for (const [key, mesh] of meshes) {
     if (!seen.has(key)) {
       group.remove(mesh);
-      mesh.geometry.dispose();
+      disposeGeometries(mesh);
       meshes.delete(key);
     }
   }
@@ -26,7 +34,7 @@ function segmentGeometry(config) {
   return geometry;
 }
 
-export class SnakeScene {
+export class CatScene {
   constructor(container) {
     this.container = container;
     this._cameraMode = 'free';
@@ -55,7 +63,7 @@ export class SnakeScene {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.domElement.setAttribute('aria-label', '可交互的 Snake3D 三维画布');
+    this.renderer.domElement.setAttribute('aria-label', '可交互的猫抓老鼠三维画布');
     this.container.appendChild(this.renderer.domElement);
 
     this.controls = new OrbitControls(this.freeCamera, this.renderer.domElement);
@@ -66,21 +74,22 @@ export class SnakeScene {
     this.controls.maxDistance = 90;
     this.controls.update();
 
-    this.snakeGroup = new THREE.Group();
+    this.catGroup = new THREE.Group();
     this.obstacleGroup = new THREE.Group();
-    this.scene.add(this.obstacleGroup, this.snakeGroup);
-    this.snakeMeshes = new Map();
+    this.scene.add(this.obstacleGroup, this.catGroup);
+    this.catMeshes = new Map();
     this.obstacleMeshes = new Map();
     this.preyMesh = null;
     this.nestMesh = null;
 
+    // 配色与 MuJoCo 模型一致：橘猫、灰鼠、稻草色巢穴。
     this.headMaterial = new THREE.MeshStandardMaterial({
-      color: 0xb8ef68,
+      color: 0xffb35c,
       roughness: 0.58,
       metalness: 0.04,
     });
     this.bodyMaterial = new THREE.MeshStandardMaterial({
-      color: 0x4d9f62,
+      color: 0xf08a1d,
       roughness: 0.7,
     });
     this.preyMaterial = new THREE.MeshStandardMaterial({
@@ -90,13 +99,13 @@ export class SnakeScene {
       roughness: 0.42,
     });
     this.mouseMaterial = new THREE.MeshStandardMaterial({
-      color: 0x8b5a2b,
-      roughness: 0.78,
+      color: 0xaeb7bd,
+      roughness: 0.82,
     });
     this.nestMaterial = new THREE.MeshStandardMaterial({
-      color: 0x6f4e37,
+      color: 0xe2c58f,
       transparent: true,
-      opacity: 0.32,
+      opacity: 0.22,
       depthWrite: false,
       side: THREE.DoubleSide,
       roughness: 0.9,
@@ -109,6 +118,51 @@ export class SnakeScene {
       color: 0x8c795d,
       roughness: 0.88,
     });
+    // 巢穴围墙：只挡猫、不挡鼠，用浅色和普通障碍区分。
+    this.nestWallMaterial = new THREE.MeshStandardMaterial({
+      color: 0xd8b878,
+      roughness: 0.85,
+    });
+    // 猫的扇形视野（半透明）：看得见老鼠时变亮，直观展示「视角受限」。
+    this.fovGroup = new THREE.Group();
+    this.fovMaterial = new THREE.MeshBasicMaterial({
+      color: 0xa9bccb,
+      transparent: true,
+      opacity: 0.06,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    this.fovMesh = new THREE.Mesh(new THREE.BufferGeometry(), this.fovMaterial);
+    this.fovEdge = new THREE.LineLoop(
+      new THREE.BufferGeometry(),
+      new THREE.LineBasicMaterial({ color: 0xa9bccb, transparent: true, opacity: 0.5 }),
+    );
+    this.fovGroup.add(this.fovMesh, this.fovEdge);
+    this.fovGroup.position.z = 0.012;
+    this.fovGroup.userData.signature = '';
+    this.fovGroup.visible = false;
+    this.scene.add(this.fovGroup);
+
+    // 鼠的视野扇形（270°，正后方留一个缺口 = 盲区）：看得见猫时描边变琥珀色，
+    // 观众能直接看到「猫绕到了背后，鼠没发觉」。没有扇形覆盖的那一角就是盲区。
+    this.mouseViewGroup = new THREE.Group();
+    this.mouseViewMaterial = new THREE.MeshBasicMaterial({
+      color: 0x9fb3c4,
+      transparent: true,
+      opacity: 0.05,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    this.mouseViewMesh = new THREE.Mesh(new THREE.BufferGeometry(), this.mouseViewMaterial);
+    this.mouseViewEdge = new THREE.LineLoop(
+      new THREE.BufferGeometry(),
+      new THREE.LineBasicMaterial({ color: 0x9fb3c4, transparent: true, opacity: 0.45 }),
+    );
+    this.mouseViewGroup.add(this.mouseViewMesh, this.mouseViewEdge);
+    this.mouseViewGroup.position.z = 0.011;
+    this.mouseViewGroup.userData.signature = '';
+    this.mouseViewGroup.visible = false;
+    this.scene.add(this.mouseViewGroup);
     this.ground = new THREE.Mesh(
       new THREE.PlaneGeometry(40, 40),
       new THREE.MeshStandardMaterial({ color: 0x20332d, roughness: 1 }),
@@ -160,9 +214,11 @@ export class SnakeScene {
     this.state = state;
     const config = state.config;
     this._updateArena(config.arena_half_size);
-    this._syncSnake(state.snake, config);
+    this._syncCat(state.cat, config);
     this._syncPrey(state.prey);
     this._syncObstacles(state.obstacles);
+    this._syncFov(state);
+    this._syncMouseView(state);
     this._updateHeadCamera();
   }
 
@@ -238,7 +294,7 @@ export class SnakeScene {
     });
     geometries.forEach((geometry) => geometry.dispose());
     materials.forEach((material) => material.dispose());
-    this.snakeMeshes.clear();
+    this.catMeshes.clear();
     this.obstacleMeshes.clear();
     this.renderer.dispose();
     this.renderer.domElement.remove();
@@ -265,31 +321,99 @@ export class SnakeScene {
     this.scene.add(this.grid);
   }
 
-  _syncSnake(segments, config) {
+  _syncCat(segments, config) {
+    const bodyModel = config.body_model || 'chain';
     const seen = new Set();
-    const signature = `${config.segment_length}:${config.segment_radius}`;
-    segments.forEach((segment, index) => {
-      let mesh = this.snakeMeshes.get(segment.name);
-      if (!mesh) {
-        mesh = new THREE.Mesh(
-          segmentGeometry(config),
-          index === 0 ? this.headMaterial : this.bodyMaterial,
-        );
-        mesh.userData.signature = signature;
-        this.snakeMeshes.set(segment.name, mesh);
-        this.snakeGroup.add(mesh);
-      } else if (mesh.userData.signature !== signature) {
-        mesh.geometry.dispose();
-        mesh.geometry = segmentGeometry(config);
-        mesh.userData.signature = signature;
+    const signature = `${bodyModel}:${config.segment_length}:${config.segment_radius}`;
+    const displayedSegments = bodyModel === 'cat' ? segments.slice(0, 1) : segments;
+    displayedSegments.forEach((segment, index) => {
+      let object = this.catMeshes.get(segment.name);
+      if (object && (
+        object.userData.signature !== signature || object.userData.bodyModel !== bodyModel
+      )) {
+        this.catGroup.remove(object);
+        disposeGeometries(object);
+        this.catMeshes.delete(segment.name);
+        object = null;
       }
-      mesh.material = index === 0 ? this.headMaterial : this.bodyMaterial;
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      applyTransform(mesh, segment.position, segment.quaternion);
+      if (!object) {
+        object = bodyModel === 'cat'
+          ? this._compactCat(config)
+          : new THREE.Mesh(
+            segmentGeometry(config),
+            index === 0 ? this.headMaterial : this.bodyMaterial,
+          );
+        object.userData.signature = signature;
+        object.userData.bodyModel = bodyModel;
+        this.catMeshes.set(segment.name, object);
+        this.catGroup.add(object);
+      }
+      if (bodyModel === 'chain') {
+        object.material = index === 0 ? this.headMaterial : this.bodyMaterial;
+        object.castShadow = true;
+        object.receiveShadow = true;
+      }
+      applyTransform(object, segment.position, segment.quaternion);
       seen.add(segment.name);
     });
-    removeStaleMeshes(this.snakeGroup, this.snakeMeshes, seen);
+    removeStaleMeshes(this.catGroup, this.catMeshes, seen);
+  }
+
+  _compactCat(config) {
+    const radius = Math.max(0.001, config.segment_radius);
+    const length = Math.max(2 * radius, config.segment_length);
+    const middleLength = Math.max(0.001, length - 2 * radius);
+    const group = new THREE.Group();
+    const addPart = (geometry, material, position = [0, 0, 0]) => {
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.position.fromArray(position);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      group.add(mesh);
+      return mesh;
+    };
+
+    const bodyGeometry = new THREE.CapsuleGeometry(radius, middleLength, 5, 12);
+    bodyGeometry.rotateZ(-Math.PI / 2);
+    addPart(bodyGeometry, this.bodyMaterial);
+
+    const headX = length * 0.42;
+    addPart(
+      new THREE.SphereGeometry(radius * 0.92, 20, 14),
+      this.headMaterial,
+      [headX, 0, radius * 0.28],
+    );
+
+    const earGeometry = new THREE.ConeGeometry(radius * 0.38, radius * 0.85, 4);
+    earGeometry.rotateX(Math.PI / 2);
+    for (const side of [-1, 1]) {
+      addPart(
+        earGeometry,
+        this.headMaterial,
+        [headX - radius * 0.10, side * radius * 0.50, radius * 0.95],
+      );
+    }
+
+    const legGeometry = new THREE.CapsuleGeometry(radius * 0.24, radius * 0.72, 4, 8);
+    legGeometry.rotateX(Math.PI / 2);
+    for (const legX of [-length * 0.24, length * 0.24]) {
+      for (const side of [-1, 1]) {
+        addPart(
+          legGeometry,
+          this.bodyMaterial,
+          [legX, side * radius * 0.72, -radius * 0.75],
+        );
+      }
+    }
+
+    const tailCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-length * 0.43, 0, 0),
+      new THREE.Vector3(-length * 0.60, radius * 0.15, radius * 0.25),
+      new THREE.Vector3(-length * 0.72, radius * 0.35, radius * 0.90),
+      new THREE.Vector3(-length * 0.65, radius * 0.55, radius * 1.35),
+    ]);
+    addPart(new THREE.TubeGeometry(tailCurve, 16, radius * 0.22, 8, false), this.bodyMaterial);
+    return group;
   }
 
   _syncPrey(prey) {
@@ -322,20 +446,112 @@ export class SnakeScene {
       }
       return;
     }
+    const shape = prey.nest.shape === 'box' ? 'box' : 'circle';
+    const halfSize = prey.nest.half_size ?? [1.2, 0.8];
+    const nestSignature = `${shape}:${prey.nest.radius}:${halfSize[0]}:${halfSize[1]}`;
     if (!this.nestMesh) {
-      this.nestMesh = new THREE.Mesh(
-        new THREE.CircleGeometry(prey.nest.radius, 48),
-        this.nestMaterial,
-      );
-      this.nestMesh.userData.radius = prey.nest.radius;
+      this.nestMesh = new THREE.Mesh(this._nestGeometry(shape, prey.nest, halfSize), this.nestMaterial);
+      this.nestMesh.userData.signature = nestSignature;
       this.nestMesh.renderOrder = 1;
       this.scene.add(this.nestMesh);
-    } else if (this.nestMesh.userData.radius !== prey.nest.radius) {
+    } else if (this.nestMesh.userData.signature !== nestSignature) {
       this.nestMesh.geometry.dispose();
-      this.nestMesh.geometry = new THREE.CircleGeometry(prey.nest.radius, 48);
-      this.nestMesh.userData.radius = prey.nest.radius;
+      this.nestMesh.geometry = this._nestGeometry(shape, prey.nest, halfSize);
+      this.nestMesh.userData.signature = nestSignature;
     }
     this.nestMesh.position.fromArray(prey.nest.position);
+  }
+
+  // 巢穴底面：圆形或方形（配置可切换），围墙本身在 obstacles 里按盒子画。
+  _nestGeometry(shape, nest, halfSize) {
+    if (shape === 'box') {
+      return new THREE.PlaneGeometry(2 * halfSize[0], 2 * halfSize[1]);
+    }
+    return new THREE.CircleGeometry(nest.radius, 48);
+  }
+
+  // 猫的扇形视野：圆心在猫头，朝猫头方向张开 fovDeg，半径 viewRange。
+  // 猫头位置由服务端给出（state.head，与捕获/视野判定同源）；旧快照没有这个字段时
+  // 退回到第一节身体的中心。
+  _syncFov(state) {
+    const config = state.config ?? {};
+    const head = Array.isArray(state.head) ? state.head : state.cat?.[0]?.position;
+    const show = state.prey?.kind === 'mouse'
+      && Array.isArray(head)
+      && typeof state.head_yaw === 'number'
+      && Number.isFinite(state.head_yaw);
+    this.fovGroup.visible = Boolean(show);
+    if (!show) return;
+
+    const range = Math.max(0.1, Number(config.view_range) || 8);
+    const fov = THREE.MathUtils.degToRad(
+      Math.min(360, Math.max(1, Number(config.fov_deg) || 120)),
+    );
+    const signature = `${fov.toFixed(4)}:${range.toFixed(3)}`;
+    if (this.fovGroup.userData.signature !== signature) {
+      this.fovMesh.geometry.dispose();
+      this.fovMesh.geometry = new THREE.CircleGeometry(range, 48, -fov / 2, fov);
+      const points = [new THREE.Vector3(0, 0, 0)];
+      for (let index = 0; index <= 48; index += 1) {
+        const angle = -fov / 2 + (fov * index) / 48;
+        points.push(new THREE.Vector3(Math.cos(angle) * range, Math.sin(angle) * range, 0));
+      }
+      this.fovEdge.geometry.dispose();
+      this.fovEdge.geometry = new THREE.BufferGeometry().setFromPoints(points);
+      this.fovGroup.userData.signature = signature;
+    }
+    this.fovGroup.position.set(head[0], head[1], 0.012);
+    this.fovGroup.rotation.set(0, 0, state.head_yaw);
+
+    // 老鼠在扇形里且没被墙挡住 → 亮青色；否则暗灰。
+    const seesPrey = state.info?.prey_visible === true;
+    const colour = seesPrey ? 0x5fe3b4 : 0xa9bccb;
+    this.fovMaterial.color.setHex(colour);
+    this.fovMaterial.opacity = seesPrey ? 0.17 : 0.06;
+    this.fovEdge.material.color.setHex(colour);
+    this.fovEdge.material.opacity = seesPrey ? 0.85 : 0.5;
+  }
+
+  // 鼠的视野：圆心在老鼠，朝鼠的朝向张开 mouseFovDeg（270°），半径 mouseViewRange。
+  // 朝向与「看得见猫」都由服务端算好（和判定规则用的是同一个值），前端只负责画。
+  _syncMouseView(state) {
+    const config = state.config ?? {};
+    const prey = state.prey ?? {};
+    const position = prey.position;
+    const show = prey.kind === 'mouse'
+      && Array.isArray(position)
+      && typeof prey.heading === 'number'
+      && Number.isFinite(prey.heading);
+    this.mouseViewGroup.visible = Boolean(show);
+    if (!show) return;
+
+    const range = Math.max(0.1, Number(config.mouse_view_range) || 6);
+    const fov = THREE.MathUtils.degToRad(
+      Math.min(360, Math.max(1, Number(config.mouse_fov_deg) || 270)),
+    );
+    const signature = `${fov.toFixed(4)}:${range.toFixed(3)}`;
+    if (this.mouseViewGroup.userData.signature !== signature) {
+      const segments = 64;
+      this.mouseViewMesh.geometry.dispose();
+      this.mouseViewMesh.geometry = new THREE.CircleGeometry(range, segments, -fov / 2, fov);
+      const points = [new THREE.Vector3(0, 0, 0)];
+      for (let index = 0; index <= segments; index += 1) {
+        const angle = -fov / 2 + (fov * index) / segments;
+        points.push(new THREE.Vector3(Math.cos(angle) * range, Math.sin(angle) * range, 0));
+      }
+      this.mouseViewEdge.geometry.dispose();
+      this.mouseViewEdge.geometry = new THREE.BufferGeometry().setFromPoints(points);
+      this.mouseViewGroup.userData.signature = signature;
+    }
+    this.mouseViewGroup.position.set(position[0], position[1], 0.011);
+    this.mouseViewGroup.rotation.set(0, 0, prey.heading);
+
+    const seesCat = prey.sees_cat === true;
+    const colour = seesCat ? 0xf2a23a : 0x9fb3c4;
+    this.mouseViewMaterial.color.setHex(colour);
+    this.mouseViewMaterial.opacity = seesCat ? 0.15 : 0.05;
+    this.mouseViewEdge.material.color.setHex(colour);
+    this.mouseViewEdge.material.opacity = seesCat ? 0.9 : 0.45;
   }
 
   _syncObstacles(obstacles) {
@@ -367,7 +583,9 @@ export class SnakeScene {
           );
           geometry.rotateX(Math.PI / 2);
         }
-        const material = obstacle.name.startsWith('wall_') ? this.wallMaterial : this.obstacleMaterial;
+        const material = obstacle.name.startsWith('nest_wall_')
+          ? this.nestWallMaterial
+          : (obstacle.name.startsWith('wall_') ? this.wallMaterial : this.obstacleMaterial);
         mesh = new THREE.Mesh(geometry, material);
         mesh.userData.signature = signature;
         mesh.castShadow = true;
@@ -382,9 +600,10 @@ export class SnakeScene {
   }
 
   _updateHeadCamera() {
-    const head = this.state?.snake?.[0];
+    const head = this.state?.cat?.[0];
     if (!head) return;
-    this.headCamera.position.fromArray(head.position);
+    const origin = Array.isArray(this.state.head) ? this.state.head : head.position;
+    this.headCamera.position.fromArray(origin);
     this.headCamera.position.z += Math.max(0.08, this.state.config.segment_radius * 0.65);
     const orientation = new THREE.Quaternion(
       head.quaternion[1],

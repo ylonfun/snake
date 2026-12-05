@@ -1,0 +1,101 @@
+[
+ {
+  "name": "spin 6.283; steer 0.4",
+  "plan": "spin 6.283; steer 0.4",
+  "games": 300,
+  "win_rate": 0.38333333333333336,
+  "wins": 115,
+  "never_saw": 0.5533333333333333,
+  "first_visible_median_seen": 20.0,
+  "steps_mean_win": 156.1304347826087,
+  "collisions_mean": 0.49333333333333335
+ },
+ {
+  "name": "goto 5 -5; steer 0.4",
+  "plan": "goto 5 -5; steer 0.4",
+  "games": 300,
+  "win_rate": 0.3433333333333333,
+  "wins": 103,
+  "never_saw": 0.3333333333333333,
+  "first_visible_median_seen": 59.0,
+  "steps_mean_win": 176.83495145631068,
+  "collisions_mean": 42.403333333333336
+ },
+ {
+  "name": "goto 5 -5; spin 6.283; goto -5 -5; steer 0.4",
+  "plan": "goto 5 -5; spin 6.283; goto -5 -5; steer 0.4",
+  "games": 300,
+  "win_rate": 0.37666666666666665,
+  "wins": 113,
+  "never_saw": 0.08666666666666667,
+  "first_visible_median_seen": 59.0,
+  "steps_mean_win": 182.30088495575222,
+  "collisions_mean": 41.163333333333334
+ },
+ {
+  "name": "goto 6 -6; goto -6 -6; steer 0.4",
+  "plan": "goto 6 -6; goto -6 -6; steer 0.4",
+  "games": 300,
+  "win_rate": 0.25333333333333335,
+  "wins": 76,
+  "never_saw": 0.5066666666666667,
+  "first_visible_median_seen": 22.5,
+  "steps_mean_win": 160.68421052631578,
+  "collisions_mean": 83.59666666666666
+ },
+ {
+  "name": "orbit 0 0 4.5 3.1416 -1; steer 0.4",
+  "plan": "orbit 0 0 4.5 3.1416 -1; steer 0.4",
+  "games": 300,
+  "win_rate": 0.17,
+  "wins": 51,
+  "never_saw": 0.5133333333333333,
+  "first_visible_median_seen": 99.5,
+  "steps_mean_win": 166.7843137254902,
+  "collisions_mean": 5.323333333333333
+ },
+ {
+  "name": "spin 6.283; goto 5 -5; steer 0.4",
+  "plan": "spin 6.283; goto 5 -5; steer 0.4",
+  "games": 300,
+  "win_rate": 0.43333333333333335,
+  "wins": 130,
+  "never_saw": 0.28,
+  "first_visible_median_seen": 48.0,
+  "steps_mean_win": 161.47692307692307,
+  "collisions_mean": 25.586666666666666
+ },
+ {
+  "name": "goto -5 -5; spin 6.283; goto 5 -5; steer 0.4",
+  "plan": "goto -5 -5; spin 6.283; goto 5 -5; steer 0.4",
+  "games": 300,
+  "win_rate": 0.49666666666666665,
+  "wins": 149,
+  "never_saw": 0.46,
+  "first_visible_median_seen": 19.5,
+  "steps_mean_win": 184.39597315436242,
+  "collisions_mean": 45.916666666666664
+ },
+ {
+  "name": "goto 0 -5; spin 6.283; goto -5 -5; steer 0.4",
+  "plan": "goto 0 -5; spin 6.283; goto -5 -5; steer 0.4",
+  "games": 300,
+  "win_rate": 0.5266666666666666,
+  "wins": 158,
+  "never_saw": 0.11,
+  "first_visible_median_seen": 50.0,
+  "steps_mean_win": 190.8987341772152,
+  "collisions_mean": 45.96
+ },
+ {
+  "name": "goto 5 -5; spin 6.283; goto -5 -5; spin 6.283",
+  "plan": "goto 5 -5; spin 6.283; goto -5 -5; spin 6.283",
+  "games": 300,
+  "win_rate": 0.37666666666666665,
+  "wins": 113,
+  "never_saw": 0.08666666666666667,
+  "first_visible_median_seen": 59.0,
+  "steps_mean_win": 182.30088495575222,
+  "collisions_mean": 41.163333333333334
+ }
+]

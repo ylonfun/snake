@@ -1,0 +1,6 @@
+generation=0 best_fitness=8.275924 mean_fitness=2.681513 eval_success_rate=0.500 eval_mean_captures=0.500 first_capture_steps=191.5 collisions=18.0 sigma=0.201 selected=0
+generation=1 best_fitness=-1.167450 mean_fitness=-1.542227 eval_success_rate=1.000 eval_mean_captures=1.000 first_capture_steps=140.5 collisions=0.0 sigma=0.199 selected=1
+generation=2 best_fitness=19.216084 mean_fitness=13.808363 eval_success_rate=0.000 eval_mean_captures=0.000 first_capture_steps=240.0 collisions=79.0 sigma=0.198 selected=1
+generation=3 best_fitness=19.337323 mean_fitness=8.520324 eval_success_rate=0.000 eval_mean_captures=0.000 first_capture_steps=240.0 collisions=91.5 sigma=0.197 selected=1
+重评：8 个归档候选 → 第一阶段各 2 局 → 前 8 名各 3 局；入选第 3 代（重评抓到率 0.667，平均 174.0 步）；旧规则选的是第 1 代
+完成：best_genome.npz 取第 3 代（入选依据见 evolution_metrics.json 的 selection；训练内评估抓到率 1.00 是旧规则的数字）

@@ -1,6 +1,8 @@
 numpy>=1.24
 gymnasium>=0.29
 mujoco>=3.0
-glfw>=2.6
-torch>=2.0
-stable-baselines3>=2.0
+# 前三项是核心：自检、进化 / 共进化训练、评测、看板只需要它们（俯视演示另需 pygame）。
+# 网页演示的依赖另见 requirements-web.txt。
+glfw>=2.6  # 仅桌面视图（run_snake3d.py）
+torch>=2.0  # 仅 PPO 与世界模型
+stable-baselines3>=2.0  # 仅 PPO

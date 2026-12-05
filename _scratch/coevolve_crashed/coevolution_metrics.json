@@ -1,0 +1,60 @@
+{
+  "stage": "full",
+  "prey_type": "mouse",
+  "seed": 0,
+  "rules": {
+    "map": "catmouse_v1",
+    "episode_steps": 240,
+    "prep_steps": 96,
+    "fov_deg": 120.0,
+    "view_range": 8.0,
+    "mouse_fov_deg": 270.0,
+    "mouse_view_range": 6.0,
+    "mouse_threat_memory": 2.0,
+    "mouse_alert_distance": 3.0,
+    "mouse_flee_speed": 0.7,
+    "cat_speed": 1.8,
+    "cat_speed_range": null,
+    "mouse_speed_range": null,
+    "prey_radius": 0.08,
+    "capture_distance": 0.22,
+    "nest_shape": "circle",
+    "nest_max_stay": 5.0,
+    "nest_min_outside": 5.0,
+    "observation_dim": 33,
+    "population": 32,
+    "opponent_pool": 5
+  },
+  "generations": [
+    {
+      "generation": 0,
+      "side": "cat",
+      "best_fitness": 7.211446946688552,
+      "mean_fitness": -1.3715950498134797,
+      "cat_win_vs_scripted": 0.5,
+      "cat_mean_win_steps_vs_scripted": 163.8,
+      "mouse_survival_vs_instinct": 0.7,
+      "cat_win_vs_best_mouse": 0.3,
+      "cat_mean_collisions_vs_scripted": 13.9,
+      "eval_success_rate": 0.5,
+      "eval_mean_captures": 0.5,
+      "eval_mean_first_capture_steps": 163.8,
+      "eval_mean_collisions": 13.9
+    },
+    {
+      "generation": 1,
+      "side": "mouse",
+      "best_fitness": 30.0,
+      "mean_fitness": 22.332628038194446,
+      "cat_win_vs_scripted": 0.5,
+      "cat_mean_win_steps_vs_scripted": 163.8,
+      "mouse_survival_vs_instinct": 0.8,
+      "cat_win_vs_best_mouse": 0.2,
+      "cat_mean_collisions_vs_scripted": 13.9,
+      "eval_success_rate": 0.5,
+      "eval_mean_captures": 0.5,
+      "eval_mean_first_capture_steps": 163.8,
+      "eval_mean_collisions": 13.9
+    }
+  ]
+}

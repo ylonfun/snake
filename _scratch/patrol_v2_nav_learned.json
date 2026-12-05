@@ -1,0 +1,74 @@
+[
+ {
+  "name": "spin 6.283; steer 0.4",
+  "plan": "spin 6.283; steer 0.4",
+  "games": 300,
+  "win_rate": 0.31,
+  "wins": 93,
+  "never_saw": 0.6633333333333333,
+  "first_visible_median_seen": 15.0,
+  "steps_mean_win": 152.9247311827957,
+  "collisions_mean": 1.7833333333333334,
+  "nav_replans_mean": 0.0
+ },
+ {
+  "name": "spin 6.283; nav 0 -5; spin 6.283; steer 0.4",
+  "plan": "spin 6.283; nav 0 -5; spin 6.283; steer 0.4",
+  "games": 300,
+  "win_rate": 0.68,
+  "wins": 204,
+  "never_saw": 0.26,
+  "first_visible_median_seen": 54.5,
+  "steps_mean_win": 186.33823529411765,
+  "collisions_mean": 2.3733333333333335,
+  "nav_replans_mean": 0.7466666666666667
+ },
+ {
+  "name": "spin 6.283; nav 0 -5; nav -5 -5; steer 0.4",
+  "plan": "spin 6.283; nav 0 -5; nav -5 -5; steer 0.4",
+  "games": 300,
+  "win_rate": 0.37666666666666665,
+  "wins": 113,
+  "never_saw": 0.39,
+  "first_visible_median_seen": 48.0,
+  "steps_mean_win": 165.01769911504425,
+  "collisions_mean": 1.7133333333333334,
+  "nav_replans_mean": 1.3833333333333333
+ },
+ {
+  "name": "spin 6.283; nav 0 -5; nav 5 -5; steer 0.4",
+  "plan": "spin 6.283; nav 0 -5; nav 5 -5; steer 0.4",
+  "games": 300,
+  "win_rate": 0.6866666666666666,
+  "wins": 206,
+  "never_saw": 0.25,
+  "first_visible_median_seen": 55.0,
+  "steps_mean_win": 186.49514563106797,
+  "collisions_mean": 2.243333333333333,
+  "nav_replans_mean": 1.3666666666666667
+ },
+ {
+  "name": "spin 6.283; nav 0 -5; spin 6.283; nav -5 -5; steer 0.4",
+  "plan": "spin 6.283; nav 0 -5; spin 6.283; nav -5 -5; steer 0.4",
+  "games": 300,
+  "win_rate": 0.68,
+  "wins": 204,
+  "never_saw": 0.26,
+  "first_visible_median_seen": 54.5,
+  "steps_mean_win": 186.33823529411765,
+  "collisions_mean": 2.32,
+  "nav_replans_mean": 1.0333333333333334
+ },
+ {
+  "name": "spin 6.283; nav 0 -5; spin 6.283; nav 5 -5; steer 0.4",
+  "plan": "spin 6.283; nav 0 -5; spin 6.283; nav 5 -5; steer 0.4",
+  "games": 300,
+  "win_rate": 0.68,
+  "wins": 204,
+  "never_saw": 0.26,
+  "first_visible_median_seen": 54.5,
+  "steps_mean_win": 186.33823529411765,
+  "collisions_mean": 2.3833333333333333,
+  "nav_replans_mean": 1.0333333333333334
+ }
+]

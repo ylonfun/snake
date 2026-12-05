@@ -1,15 +1,22 @@
-"""生成 Snake3D 追鼠实验看板（自包含 HTML，离线可看）。
+"""生成 猫抓老鼠 实验看板（自包含 HTML，离线可看），并刷新 history/README.md 的状态块。
 
-用法：``python -m snake3d.report``
-输出：``artifacts/pursuit_dashboard.html``
+用法（项目根目录）：
+    .venv\\Scripts\\python.exe -m snake3d.report
+输出：
+    artifacts/pursuit_dashboard.html（3D 网页演示顶栏的「实验看板」指向它）
 
-数据全部从 artifacts 下的 JSON 读取；缺失时显示 "—"，不编造。
+数据全部从 artifacts 下的 JSON 读，缺哪份就写「还没有数据」，不编造：
+    catmouse_report.json                            eval_pursuit：各策略对脚本鼠 / 学习鼠的多局胜率
+    evolution_catmodel_v2/evolution_metrics.json    只训猫：逐代评估胜率、入选代（旧目录 evolution_catmouse 作兜底）
+    coevolution_catmodel_v2/coevolution_metrics.json 共进化：对固定基线的成绩、入选的猫/鼠基因（旧目录 coevolution_catmouse 作兜底）
+    catmouse_generalization.json                    不同速度下的胜率（eval_generalization，可选）
 """
 
 from __future__ import annotations
 
 import html
 import json
+import math
 import subprocess
 from datetime import datetime
 from pathlib import Path
@@ -18,7 +25,35 @@ ROOT = Path(__file__).resolve().parent.parent
 ARTIFACTS = ROOT / "artifacts"
 OUTPUT = ARTIFACTS / "pursuit_dashboard.html"
 HISTORY_STATUS = ROOT / "history" / "README.md"
-TARGET_FIRST = 160.0
+EVAL_REPORT = ARTIFACTS / "catmouse_report.json"
+EVOLUTION_METRICS_DIRS = ("evolution_catmodel_v2", "evolution_catmouse")
+# 共进化只认紧凑猫目录：旧链式的 coevolution_catmouse 是另一种身体物理，数字和现行规则对不上，
+# 没有紧凑猫的共进化产物时看板显示「还没训练」，不拿旧数字充数。
+COEVOLUTION_METRICS_DIRS = ("coevolution_catmodel_v2",)
+
+
+def _run_metrics(directories: tuple[str, ...], name: str) -> Path:
+    """训练指标文件：按顺序取第一个存在的目录；都没有就返回第一个（load 会给空字典）。"""
+    for directory in directories:
+        candidate = ARTIFACTS / directory / name
+        if candidate.is_file():
+            return candidate
+    return ARTIFACTS / directories[0] / name
+
+
+EVOLUTION_METRICS = _run_metrics(EVOLUTION_METRICS_DIRS, "evolution_metrics.json")
+COEVOLUTION_METRICS = _run_metrics(COEVOLUTION_METRICS_DIRS, "coevolution_metrics.json")
+GENERALIZATION = ARTIFACTS / "catmouse_generalization.json"
+
+# 评测与训练里的每步时长（秒）。回合规则只记了步数，换算成秒给不熟悉步长的人看。
+DT = 0.1
+# 表格里算作「训练出来的猫」的行。对手是脚本鼠，胜率可以直接互相对比。
+# 「进化猫·记忆」这种带后缀的变体也算训练猫。
+TRAINED_LABELS = ("进化猫", "共进化猫", "指定猫基因")
+
+
+def is_trained(label: str) -> bool:
+    return any(label == item or label.startswith(item + "·") for item in TRAINED_LABELS)
 
 CSS = r"""
 :root{
@@ -41,78 +76,79 @@ header{margin-bottom:22px}
 h1{margin:0 0 4px;font-size:24px;font-weight:600;letter-spacing:.2px}
 .sub{color:var(--muted);font-size:13px}
 h2{margin:0 0 14px;font-size:16px;font-weight:600}
+h3{margin:24px 0 10px;font-size:14px;font-weight:600}
+h3:first-child{margin-top:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
 .verdict{border-left:4px solid var(--warn);background:var(--warnbg);border-radius:8px;
-  padding:14px 18px;margin-bottom:18px;font-size:14px}
+  padding:14px 18px;margin-bottom:18px}
 .verdict strong{font-weight:600}
 .grid{display:grid;gap:12px}
-.phases{grid-template-columns:repeat(4,1fr)}
-.phase{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
-.phase .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.phase .name{font-weight:600;font-size:13px}
-.phase .state{color:var(--muted);font-size:12px;margin-top:2px}
-.phase .note{color:var(--muted);font-size:12px;margin-top:8px}
-.done .dot{background:var(--good)}.partial .dot{background:var(--warn)}.todo .dot{background:var(--muted)}
 .kpis{grid-template-columns:repeat(4,1fr)}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
 .kpi .label{color:var(--muted);font-size:12px}
 .kpi .value{font-size:24px;font-weight:600;line-height:1.25;margin-top:2px}
 .kpi .hint{color:var(--muted);font-size:12px;margin-top:2px}
-.bar-row{display:grid;grid-template-columns:210px 1fr 84px;gap:12px;align-items:center;
-  padding:5px 0;font-size:13px}
-.bar-label{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar-track{height:16px;background:var(--panel2);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
-.bar-fill{height:100%;width:var(--w);border-radius:3px}
-.bar-value{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
-.tone-good .bar-fill{background:var(--good)}.tone-mid .bar-fill{background:var(--mid)}
-.tone-warn .bar-fill{background:var(--warn)}.tone-bad .bar-fill{background:var(--bad)}
-.bar-fill.empty{background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px);width:100%}
-.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px}
+.chip b{font-weight:600;margin-right:6px}
+.chip span{color:var(--muted)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:12px}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.name{font-weight:600}
+.detail{color:var(--muted);font-size:12px;font-weight:400;margin-left:6px}
+table.gen th .detail{display:block;margin-left:0}
+table.gen td.name .detail{display:block;margin-left:2px;max-width:300px;white-space:normal}
+.rate{min-width:200px}
+.rate-track{display:flex;align-items:center;gap:10px}
+.bar{flex:1;min-width:70px;height:14px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);background:var(--good);border-radius:3px}
+.bar.ref i{background:var(--mid)}
+.se{color:var(--muted);font-weight:400}
+.empty{color:var(--muted);padding:8px 0}
+.charts{grid-template-columns:1fr 1fr}
 .chart-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .chart-note{color:var(--muted);font-size:12px;margin-top:6px}
 svg{width:100%;height:auto;display:block}
-.findings{grid-template-columns:repeat(2,1fr)}
-.finding{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
-.finding .t{font-weight:600;font-size:13px;margin-bottom:4px}
-.finding .d{color:var(--muted);font-size:13px}
-.issues{margin:0;padding-left:20px}
-.issues li{margin:6px 0}
-.next{grid-template-columns:repeat(3,1fr)}
-.option{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
-.option .t{font-weight:600;font-size:13px}
-.option .d{color:var(--muted);font-size:12px;margin-top:4px}
-.option.recommended{border-color:var(--good);background:var(--goodbg)}
-.tag{display:inline-block;font-size:11px;color:var(--good);border:1px solid var(--good);
-  border-radius:20px;padding:0 8px;margin-left:6px;vertical-align:1px}
+ul.issues{margin:0;padding-left:20px}
+ul.issues li{margin:8px 0}
 pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;
   overflow-x:auto;font:12px/1.7 ui-monospace,Consolas,monospace;color:var(--text)}
 code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
   font:12px ui-monospace,Consolas,monospace}
-.live{border:1px solid var(--good);background:var(--goodbg);border-radius:10px;padding:14px;margin-bottom:12px}
-.live .t{font-weight:600;margin-bottom:4px}
 footer{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
-@media (max-width:860px){
-  .phases,.kpis,.findings,.next,.charts{grid-template-columns:1fr 1fr}
-  .bar-row{grid-template-columns:150px 1fr 72px}
-}
-@media (max-width:560px){
-  .phases,.kpis,.findings,.next,.charts{grid-template-columns:1fr}
-}
+@media (max-width:860px){.kpis,.charts{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.kpis,.charts{grid-template-columns:1fr}}
 """
 
+
+# ---------------------------------------------------------------- 读取与小工具
 
 def load(path: Path, default):
     try:
         with open(path, encoding="utf-8") as handle:
             return json.load(handle)
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
+    except (FileNotFoundError, json.JSONDecodeError, OSError, UnicodeDecodeError):
         return default
 
 
 def esc(value) -> str:
     return html.escape(str(value))
+
+
+def pct(value, digits: int = 1) -> str:
+    """0.34 → '34.0%'；None → '—'。"""
+    if value is None:
+        return "—"
+    try:
+        return f"{100.0 * float(value):.{digits}f}%"
+    except (TypeError, ValueError):
+        return "—"
 
 
 def num(value, digits: int = 1, suffix: str = "") -> str:
@@ -124,378 +160,626 @@ def num(value, digits: int = 1, suffix: str = "") -> str:
         return "—"
 
 
-def tone(first) -> str:
-    if first is None:
-        return "bad"
-    if first <= 190:
-        return "good"
-    if first <= 210:
-        return "mid"
-    return "warn"
+def g(value) -> str:
+    """数字用最短写法（1.8、240）；不是数字就写「—」。"""
+    return f"{float(value):g}" if isinstance(value, (int, float)) and not isinstance(value, bool) else "—"
 
 
-def bar_rows(rows, metric: str, maximum: float, digits: int = 1) -> str:
-    ordered = sorted(
-        rows,
-        key=lambda row: (row.get(metric) is None, row.get(metric) or 9e9),
-    )
-    out = []
-    for row in ordered:
-        value = row.get(metric)
-        name = esc(row["name"])
-        source = esc(row.get("source", ""))
-        games = row.get("games")
-        suffix = f" · {games} 局" if games else ""
-        if value is None:
-            out.append(
-                f'<div class="bar-row tone-bad"><div class="bar-label" title="{source}">{name}</div>'
-                f'<div class="bar-track"><div class="bar-fill empty"></div></div>'
-                f'<div class="bar-value">失败</div></div>'
-            )
+def standard_error(rate, games) -> float | None:
+    """比例的标准误 sqrt(p(1-p)/n)。100 局、胜率 50% 时约 0.05。"""
+    if rate is None or not games:
+        return None
+    try:
+        rate = float(rate)
+    except (TypeError, ValueError):
+        return None
+    return math.sqrt(max(rate, 0.0) * max(1.0 - rate, 0.0) / float(games))
+
+
+def find(rows: list[dict], label: str, *, learned_mouse: bool = False) -> dict | None:
+    for row in rows:
+        if row["label"] == label and row["learned_mouse"] == learned_mouse:
+            return row
+    return None
+
+
+def collect() -> dict:
+    evaluation = load(EVAL_REPORT, {})
+    rows = []
+    for name, item in (evaluation.get("policies") or {}).items():
+        if not isinstance(item, dict):
             continue
-        width = max(2.0, min(100.0, float(value) / maximum * 100.0))
-        value_text = num(value, digits)
+        # eval_pursuit 的行名形如「进化猫(evolution_catmouse)」：括号前是策略名，括号里是来源目录。
+        label, _, rest = str(name).partition("(")
+        rows.append(
+            {
+                "label": label.strip(),
+                "detail": rest.rstrip(")").strip(),
+                "full": str(name),
+                "learned_mouse": "对学习鼠" in str(name),
+                "games": item.get("games"),
+                "win": item.get("win_rate"),
+                "se": standard_error(item.get("win_rate"), item.get("games")),
+                "win_steps": item.get("mean_win_steps"),
+                "collisions": item.get("mean_collisions"),
+                "visible": item.get("mean_visible_ratio"),
+            }
+        )
+    return {
+        "rules": evaluation.get("rules") or {},
+        "games": next((row["games"] for row in rows if row["games"]), None),
+        "rows": rows,
+        "evolution": load(EVOLUTION_METRICS, {}),
+        "coevolution": load(COEVOLUTION_METRICS, {}),
+        "generalization": load(GENERALIZATION, {}),
+    }
+
+
+# ---------------------------------------------------------------- 结论与关键数字
+
+def trained_rows(rows: list[dict]) -> list[dict]:
+    return [
+        row
+        for row in rows
+        if not row["learned_mouse"] and is_trained(row["label"]) and row["win"] is not None
+    ]
+
+
+def verdict(data: dict) -> tuple[str, str]:
+    """一句话结论：训练猫相对内置本能有没有超过噪声的进步。返回 (色调, HTML)。"""
+    rows = data["rows"]
+    instinct = find(rows, "内置追捕本能")
+    if instinct is None or instinct["win"] is None:
+        return "warn", (
+            "还没有评测数据。在项目根目录运行 "
+            "<code>python -m snake3d.eval_pursuit --games 300</code>，"
+            "再运行 <code>python -m snake3d.report</code>。"
+        )
+    parts = [
+        f"对手为脚本鼠、{instinct['games']} 局一组：内置追捕本能的猫胜率是 "
+        f"<strong>{pct(instinct['win'])}</strong>"
+    ]
+    candidates = trained_rows(rows)
+    gap = 0.0
+    noise = 0.0
+    if candidates:
+        best = max(candidates, key=lambda row: row["win"])
+        gap = 100.0 * (best["win"] - instinct["win"])
+        # 两组比例之差的标准误 ×2：差距超过它才算「不是抽样波动」。
+        noise = 200.0 * math.sqrt(best["se"] ** 2 + instinct["se"] ** 2)
+        if gap > noise:
+            relation = (
+                f"高出 <strong>{gap:.0f} 个百分点</strong>，"
+                f"超过噪声范围（±{noise:.0f}），这个差距可信"
+            )
+        elif gap < -noise:
+            relation = f"反而低 {abs(gap):.0f} 个百分点，超过噪声范围（±{noise:.0f}）"
+        else:
+            relation = f"只差 {gap:+.0f} 个百分点，在噪声范围内（±{noise:.0f}），分不出高下"
+        parts.append(
+            f"；最好的训练猫「{esc(best['label'])}」是 <strong>{pct(best['win'])}</strong>，{relation}"
+        )
+        patrol = find(rows, "巡游搜索·本能追击")
+        if patrol is not None and patrol["win"] is not None:
+            # 训练猫的高出有多少来自「看不见鼠时的巡游搜索脚本」而不是权重：拿「搜索脚本 + 手写本能」
+            # 这一设计基线对照，两者在噪声内就明说。
+            trained_gap = 100.0 * (best["win"] - patrol["win"])
+            patrol_noise = 200.0 * math.sqrt(best["se"] ** 2 + patrol["se"] ** 2)
+            if abs(trained_gap) <= patrol_noise:
+                parts.append(
+                    f"。注意：「巡游搜索·本能追击」（看不见鼠时用巡游搜索脚本，看见后仍是手写本能）"
+                    f"也是 <strong>{pct(patrol['win'])}</strong>——训练猫高出的部分来自搜索脚本，"
+                    f"不是权重；权重的作用体现在赢局均步 {best['win_steps']:.0f} 对 {patrol['win_steps']:.0f}、"
+                    f"碰撞 {best['collisions']:.1f} 对 {patrol['collisions']:.1f} 次/局"
+                    if best["win_steps"] is not None and patrol["win_steps"] is not None
+                    else f"。「巡游搜索·本能追击」也是 <strong>{pct(patrol['win'])}</strong>：高出的部分来自搜索脚本，不是权重"
+                )
+            else:
+                parts.append(
+                    f"。「巡游搜索·本能追击」（搜索脚本 + 手写本能）是 {pct(patrol['win'])}，"
+                    f"训练权重比它{'高' if trained_gap > 0 else '低'} {abs(trained_gap):.0f} 个百分点"
+                )
+    else:
+        parts.append("；artifacts 下还没有训练出来的猫基因")
+
+    selected = data["coevolution"].get("selected") or {}
+    versus_learned = find(rows, "本能猫对学习鼠", learned_mouse=True)
+    if versus_learned is not None and versus_learned["win"] is not None:
+        # 结论里用同一组多局重测量出来的数，不用训练时的 10 局评估（那个噪声太大）。
+        parts.append(
+            f"。共进化入选的鼠（第 {selected.get('mouse_generation', '—')} 代）对同一只本能猫的存活率是 "
+            f"<strong>{pct(1.0 - versus_learned['win'])}</strong>，脚本鼠是 {pct(1.0 - instinct['win'])}"
+            f"（都是 {versus_learned['games']} 局重测）"
+        )
+    else:
+        survival = selected.get("mouse_survival_vs_instinct")
+        if survival is not None and "mouse_generation" in selected:
+            parts.append(
+                f"。共进化入选的鼠（第 {selected['mouse_generation']} 代）对同一只本能猫的存活率是 "
+                f"<strong>{pct(survival)}</strong>（这只是训练时的 10 局评估，噪声很大；"
+                "运行 eval_pursuit 后这里会换成多局重测的数）"
+            )
+    tone = "good" if candidates and gap > noise else "warn"
+    return tone, "".join(parts) + "。"
+
+
+def selection_note(evolution: dict, selected_record: dict | None) -> str:
+    """入选代的依据：训练末多局重评（reeval）还是旧规则（训练内 10 局评估）。"""
+    selection = evolution.get("selection") or {}
+    if selection.get("method") == "reeval":
+        rate = selection.get("selected_stage2_rate")
+        games = selection.get("stage2_episodes")
+        naive = selection.get("naive_generation")
+        return (
+            f"训练末 {games} 局重评抓到率 {pct(rate)}（旧规则选第 {naive} 代，"
+            f"重评只有 {pct(_naive_stage2_rate(selection, naive))}）"
+        )
+    if selected_record:
+        return f"训练时 10 局评估胜率 {pct(selected_record.get('eval_success_rate'))}"
+    return "还没有训练记录"
+
+
+def _naive_stage2_rate(selection: dict, generation: object) -> float | None:
+    for row in selection.get("table") or []:
+        if isinstance(row, dict) and row.get("generation") == generation:
+            return row.get("stage2_rate")
+    return None
+
+
+def kpi_items(data: dict) -> list[tuple[str, str, str]]:
+    rows = data["rows"]
+    candidates = trained_rows(rows)
+    best = max(candidates, key=lambda row: row["win"]) if candidates else None
+    instinct = find(rows, "内置追捕本能")
+    evolution = data["evolution"]
+    selected_generation = evolution.get("selected_generation")
+    selected_record = next(
+        (
+            record
+            for record in evolution.get("generations") or []
+            if isinstance(record, dict) and record.get("generation") == selected_generation
+        ),
+        None,
+    )
+    selected = data["coevolution"].get("selected") or {}
+    co_eval_n = (data["coevolution"].get("rules") or {}).get("eval_episodes") or 10
+    return [
+        (
+            "最好的训练猫",
+            pct(best["win"]) if best else "—",
+            (
+                f"{best['label']}，对脚本鼠，{best['games']} 局"
+                if best
+                else "artifacts 下还没有训练出来的基因"
+            ),
+        ),
+        (
+            "内置追捕本能",
+            pct(instinct["win"]) if instinct else "—",
+            "手写规则，没有学习成分，用来当及格线",
+        ),
+        (
+            "只训猫的入选代",
+            f"第 {selected_generation} 代" if selected_generation is not None else "—",
+            selection_note(evolution, selected_record),
+        ),
+        (
+            "共进化的入选代",
+            (
+                f"猫 {selected.get('cat_generation', '—')} / 鼠 {selected.get('mouse_generation', '—')}"
+                if selected
+                else "—"
+            ),
+            (
+                f"入选鼠对本能猫存活率 {pct(selected.get('mouse_survival_vs_instinct'))}（训练时 {co_eval_n} 局）"
+                if selected
+                else "还没有训练记录"
+            ),
+        ),
+    ]
+
+
+# ---------------------------------------------------------------- 规则与表格
+
+def _speed_text(nominal, interval) -> str:
+    if isinstance(interval, (list, tuple)) and len(interval) == 2:
+        return f"每局在 {interval[0]:g}–{interval[1]:g} 米/秒里随机取一个"
+    return f"{float(nominal):g} 米/秒" if nominal is not None else "—"
+
+
+def rule_chips(rules: dict) -> list[tuple[str, str]]:
+    if not rules:
+        return []
+    steps = rules.get("episode_steps")
+    prep = rules.get("prep_steps")
+    chips = []
+    if steps:
+        chips.append(
+            (
+                "回合",
+                f"{steps} 步 × {DT:g} 秒 = {steps * DT:.0f} 秒；抓到 = 猫胜，到时没抓到 = 鼠胜",
+            )
+        )
+    if steps and prep is not None:
+        chips.append(
+            ("准备阶段", f"前 {prep} 步（{100.0 * prep / steps:.0f}%）：猫不能动，鼠可以先跑开")
+        )
+    if rules.get("fov_deg") is not None:
+        chips.append(
+            (
+                "猫的视野",
+                f"{rules['fov_deg']:.0f}° / {rules['view_range']:g} 米；身后和墙后看不见",
+            )
+        )
+    if rules.get("mouse_fov_deg") is not None:
+        chips.append(
+            (
+                "鼠的视野",
+                f"{rules['mouse_fov_deg']:.0f}° / {rules['mouse_view_range']:g} 米，正后方是盲区；"
+                f"猫跑出视野后还会朝原方向逃 {rules.get('mouse_threat_memory', 0):g} 秒",
+            )
+        )
+    chips.append(("猫速", _speed_text(rules.get("cat_speed"), rules.get("cat_speed_range"))))
+    chips.append(("鼠速", _speed_text(rules.get("mouse_flee_speed"), rules.get("mouse_speed_range"))))
+    if rules.get("capture_distance") is not None:
+        chips.append(("捕获距离", f"猫头离鼠 {100.0 * rules['capture_distance']:.0f} 厘米以内"))
+    if rules.get("nest_max_stay") is not None:
+        chips.append(
+            (
+                "巢穴",
+                f"猫进不去；鼠在里面最多待 {rules['nest_max_stay']:g} 秒，"
+                f"出来 {rules.get('nest_min_outside', 0):g} 秒后才能再进",
+            )
+        )
+    if rules.get("map"):
+        chips.append(("地图", str(rules["map"])))
+    if rules.get("observation_dim") is not None:
+        chips.append(
+            ("观测 / 动作", f"猫 {rules['observation_dim']} 维 / 2 维（转向、油门）")
+        )
+    return chips
+
+
+def table_rows(rows: list[dict]) -> str:
+    """一行策略。训练出来的猫用绿色条，其余（解析追击、本能、随机）用蓝色条做参照。"""
+    out = []
+    for row in rows:
+        rate = row["win"]
+        bar = ""
+        value = "—"
+        if rate is not None and row["se"] is not None:
+            trained = is_trained(row["label"]) and not row["learned_mouse"]
+            width = max(1.5, 100.0 * float(rate))
+            bar = f'<div class="bar{"" if trained else " ref"}"><i style="--w:{width:.1f}%"></i></div>'
+            value = f"{pct(rate)} <span class=\"se\">± {100.0 * row['se']:.1f}</span>"
+        detail = (
+            f'<span class="detail">{esc(row["detail"])}</span>' if row["detail"] else ""
+        )
         out.append(
-            f'<div class="bar-row tone-{tone(value) if metric == "first" else "mid"}">'
-            f'<div class="bar-label" title="{source}{suffix}">{name}</div>'
-            f'<div class="bar-track"><div class="bar-fill" style="--w:{width:.1f}%"></div></div>'
-            f'<div class="bar-value">{value_text}</div></div>'
+            f'<tr title="{esc(row["full"])}">'
+            f'<td class="name">{esc(row["label"])}{detail}</td>'
+            f'<td class="n">{row["games"] if row["games"] is not None else "—"}</td>'
+            f'<td class="rate"><div class="rate-track">{bar}<span>{value}</span></div></td>'
+            f'<td class="n">{num(row["win_steps"], 1, " 步")}</td>'
+            f'<td class="n">{num(row["collisions"])}</td>'
+            f'<td class="n">{pct(row["visible"], 0)}</td></tr>'
         )
     return "\n".join(out)
 
 
-def sparkline(
-    series,
-    *,
-    width: int = 520,
-    height: int = 170,
-    y_min: float,
-    y_max: float,
-    value_fmt: str = "{:.0f}",
-) -> str:
-    pad_l, pad_r, pad_t, pad_b = 42, 14, 14, 26
+TABLE_HEAD = (
+    "<thead><tr><th>猫的策略</th><th class=\"n\">局数</th><th>猫胜率（± 标准误，百分点）</th>"
+    "<th class=\"n\">赢局平均步数</th><th class=\"n\">碰撞 / 局</th>"
+    "<th class=\"n\">看得见鼠的时间</th></tr></thead>"
+)
+
+
+# ---------------------------------------------------------------- 折线图
+
+def line_chart(series: list[dict], marks: list[dict] = (), *, width: int = 560, height: int = 210) -> str:
+    """多条 0–100% 的折线，画成 SVG。
+
+    `series[i] = {"label", "color", "points": [(横坐标, 值或 None)]}`；值缺失处断线，
+    不把缺失前后的两点连起来。`marks` = [{"x", "label", "color"}]，用竖虚线标出入选代。
+    """
+    pad_l, pad_r, pad_t, pad_b = 46, 18, 24, 28
     plot_w = width - pad_l - pad_r
     plot_h = height - pad_t - pad_b
+    xs = [point[0] for item in series for point in item["points"]]
+    if not xs:
+        return '<div class="empty">还没有数据</div>'
+    x_min, x_max = min(xs), max(xs)
+    if x_max == x_min:
+        x_min, x_max = x_min - 0.5, x_max + 0.5
+
+    def px(x: float) -> float:
+        return pad_l + (x - x_min) / (x_max - x_min) * plot_w
+
+    def py(value: float) -> float:
+        return pad_t + (1.0 - min(1.0, max(0.0, value))) * plot_h
+
     parts = [f'<svg viewBox="0 0 {width} {height}" role="img">']
     for index in range(5):
         y = pad_t + plot_h * index / 4
-        value = y_max - (y_max - y_min) * index / 4
         parts.append(
             f'<line x1="{pad_l}" y1="{y:.1f}" x2="{width - pad_r}" y2="{y:.1f}" '
             f'stroke="var(--line)" stroke-width="1"/>'
         )
         parts.append(
-            f'<text x="{pad_l - 6}" y="{y + 4:.1f}" text-anchor="end" '
-            f'font-size="10" fill="var(--muted)">{value_fmt.format(value)}</text>'
+            f'<text x="{pad_l - 8}" y="{y + 4:.1f}" text-anchor="end" font-size="10" '
+            f'fill="var(--muted)">{100 - 25 * index}%</text>'
+        )
+    for x, anchor in ((x_min, "start"), (x_max, "end")):
+        parts.append(
+            f'<text x="{px(x):.1f}" y="{height - 8}" text-anchor="{anchor}" font-size="10" '
+            f'fill="var(--muted)">第 {x:g} 代</text>'
+        )
+    for mark in marks:
+        x = px(mark["x"])
+        parts.append(
+            f'<line x1="{x:.1f}" y1="{pad_t}" x2="{x:.1f}" y2="{pad_t + plot_h}" '
+            f'stroke="{mark["color"]}" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/>'
+        )
+        anchor = "end" if mark["x"] > (x_min + x_max) / 2 else "start"
+        parts.append(
+            f'<text x="{x + (-5 if anchor == "end" else 5):.1f}" y="{pad_t - 9}" '
+            f'text-anchor="{anchor}" font-size="11" fill="{mark["color"]}">{esc(mark["label"])}</text>'
         )
     for item in series:
-        values = [v for v in item["values"] if v is not None]
-        if not values:
-            continue
-        count = len(values)
-        points = []
-        for index, value in enumerate(values):
-            x = pad_l + (plot_w * index / max(1, count - 1))
-            ratio = (float(value) - y_min) / max(1e-9, y_max - y_min)
-            y = pad_t + plot_h * (1.0 - min(1.0, max(0.0, ratio)))
-            points.append((x, y))
-        path = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-        parts.append(
-            f'<polyline points="{path}" fill="none" stroke="{item["color"]}" '
-            f'stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
-        )
-        last_x, last_y = points[-1]
-        parts.append(
-            f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="3" fill="{item["color"]}"/>'
-        )
-        parts.append(
-            f'<text x="{min(last_x + 6, width - pad_r - 30):.1f}" y="{last_y - 6:.1f}" '
-            f'font-size="11" fill="{item["color"]}">{value_fmt.format(values[-1])}</text>'
-        )
+        run: list[tuple[float, float]] = []
+
+        def flush() -> None:
+            if len(run) >= 2:
+                path = " ".join(f"{x:.1f},{y:.1f}" for x, y in run)
+                parts.append(
+                    f'<polyline points="{path}" fill="none" stroke="{item["color"]}" '
+                    f'stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+                )
+            for x, y in run:
+                parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.4" fill="{item["color"]}"/>')
+            run.clear()
+
+        for x, value in item["points"]:
+            if value is None:
+                flush()
+                continue
+            run.append((px(x), py(float(value))))
+        flush()
     parts.append("</svg>")
     return "".join(parts)
 
 
-def collect() -> dict:
-    report = load(ARTIFACTS / "pursuit_spine_report.json", {})
-    if not report.get("policies"):
-        report = load(ARTIFACTS / "pursuit_fast_report.json", {})
-    ablations = load(ARTIFACTS / "pursuit_ablations.json", {"items": []})
-    evo_spine = load(ARTIFACTS / "evolution_mouse_spine/evolution_metrics.json", {})
-    evo_fast = load(ARTIFACTS / "evolution_mouse_fast/evolution_metrics.json", {})
-    ppo = load(ARTIFACTS / "ppo_mouse_geo_metrics.json", {})
+def chart_series(payload: dict, keys: list[tuple[str, str, str]]) -> list[dict]:
+    series = []
+    for key, label, colour in keys:
+        points = [
+            (record["generation"], record.get(key))
+            for record in payload.get("generations") or []
+            if isinstance(record, dict)
+            and isinstance(record.get("generation"), (int, float))
+        ]
+        series.append({"label": label, "color": colour, "points": points})
+    return series
 
-    rows = []
-    for name, item in report.get("policies", {}).items():
-        if name.startswith("随机"):
-            continue
-        rows.append(
-            {
-                "name": "进化基因（路径跟随）" if name.startswith("进化基因") else name,
-                "first": item.get("mean_first_capture_steps"),
-                "captures": item.get("mean_captures"),
-                "success": item.get("success_rate"),
-                "collisions": item.get("mean_collisions"),
-                "games": item.get("games"),
-                "source": "eval_pursuit（路径跟随）",
-            }
-        )
 
-    # 旧物理消融只作历史对照，不进主条形图
-    legacy_rows = [
-        item
-        for item in ablations.get("items", [])
-        if str(item.get("name", "")).startswith("旧物理")
-    ]
+def legend_of(series: list[dict]) -> str:
+    return "".join(
+        f'<span><i style="background:{item["color"]}"></i>{esc(item["label"])}</span>'
+        for item in series
+    )
 
-    evo_curves = []
-    for label, payload, color in (
-        ("路径跟随 + 强转向", evo_spine, "var(--good)"),
-        ("旧物理", evo_fast, "var(--mid)"),
-    ):
-        generations = payload.get("generations", [])
-        values = [g.get("eval_mean_first_capture_steps") for g in generations]
-        if values:
-            evo_curves.append({"label": label, "values": values, "color": color})
 
-    ppo_points = ppo.get("evaluations", [])
-    ppo_values = [point.get("success_rate") for point in ppo_points]
-    return {
-        "rows": rows,
-        "legacy_rows": legacy_rows,
-        "best": min(
-            (row for row in rows if row.get("first") is not None),
-            key=lambda row: row["first"],
-            default=None,
-        ),
-        "evo_curves": evo_curves,
-        "ppo_values": ppo_values,
-        "ppo_last": ppo_points[-1] if ppo_points else {},
-        "report_meta": report,
-        "ablations_meta": ablations,
-        "physics": ablations.get("physics", {}),
-        "body": ablations.get("body", {}),
-    }
+def training_rules_text(payload: dict) -> str:
+    rules = payload.get("rules") or {}
+    cat = _speed_text(rules.get("cat_speed"), rules.get("cat_speed_range"))
+    mouse = _speed_text(rules.get("mouse_flee_speed"), rules.get("mouse_speed_range"))
+    return f"训练时猫速{cat}，鼠速{mouse}。"
 
+
+DEFAULT_SEARCH_PLAN = "spin 6.283; steer auto"  # 与 evolve.DEFAULT_SEARCH_PLAN 相同；report 不 import 训练模块
+
+
+def search_plan_text(payload: dict) -> str:
+    """训练记录里的搜索计划与默认不同时才写出来（只训猫在 search.plan，共进化在 rules.cat_search_plan）。"""
+    rules = payload.get("rules") or {}
+    plan = rules.get("cat_search_plan") or (payload.get("search") or {}).get("plan")
+    return f"搜索计划「{plan}」。" if plan and plan != DEFAULT_SEARCH_PLAN else ""
+
+
+# ---------------------------------------------------------------- 页面
 
 def render(data: dict) -> str:
     rows = data["rows"]
-    best = data["best"] or {}
-    best_first = best.get("first")
-    gap = (best_first - TARGET_FIRST) if best_first is not None else None
-    learning = min(
-        (row for row in rows if "进化" in row["name"] and row.get("first")),
-        key=lambda row: row["first"],
-        default={},
-    )
-    ppo_last = data["ppo_last"]
-    target_met = best_first is not None and best_first <= TARGET_FIRST
-    verdict_tone = "good" if target_met else "warn"
-    physics = data.get("physics", {})
-    before = physics.get("before", {})
-    after = physics.get("after", {})
-    body = data.get("body", {})
-    body_before = body.get("before", {})
-    body_after = body.get("after", {})
+    tone, conclusion = verdict(data)
+    versus_script = [row for row in rows if not row["learned_mouse"]]
+    versus_learned = [row for row in rows if row["learned_mouse"]]
 
-    evo_series = data["evo_curves"]
-    evo_values = [v for series in evo_series for v in series["values"] if v is not None]
-    evo_min = min(evo_values) if evo_values else 0
-    evo_max = max(evo_values) if evo_values else 1
-    evo_chart = sparkline(
-        evo_series,
-        y_min=max(100.0, evo_min - 20),
-        y_max=evo_max + 20,
-        value_fmt="{:.0f}",
+    evolution = data["evolution"]
+    coevolution = data["coevolution"]
+    evolution_series = chart_series(
+        evolution,
+        [("eval_success_rate", "猫胜率（对脚本鼠）", "var(--good)")],
     )
-    ppo_chart = sparkline(
-        [{"values": data["ppo_values"], "color": "var(--bad)", "label": "PPO"}],
-        y_min=0.0,
-        y_max=1.0,
-        value_fmt="{:.1f}",
+    evo_selected = evolution.get("selected_generation")
+    evo_marks = (
+        [{"x": evo_selected, "label": f"入选 第 {evo_selected} 代", "color": "var(--good)"}]
+        if isinstance(evo_selected, (int, float))
+        and any(x == evo_selected for x, _ in evolution_series[0]["points"])
+        else []
+    )
+    coevolution_series = chart_series(
+        coevolution,
+        [
+            ("cat_win_vs_scripted", "猫胜率（对脚本鼠）", "var(--good)"),
+            ("mouse_survival_vs_instinct", "鼠存活率（对本能猫）", "var(--mid)"),
+            ("cat_win_vs_best_mouse", "互搏猫胜率（参考）", "var(--warn)"),
+        ],
+    )
+    selected = coevolution.get("selected") or {}
+    co_marks = [
+        {
+            "x": selected[key],
+            "label": f"入选{label} 第 {selected[key]} 代",
+            "color": colour,
+        }
+        for key, label, colour in (
+            ("cat_generation", "猫", "var(--good)"),
+            ("mouse_generation", "鼠", "var(--mid)"),
+        )
+        if isinstance(selected.get(key), (int, float))
+    ]
+
+    chips = "".join(
+        f'<div class="chip"><b>{esc(label)}</b><span>{esc(text)}</span></div>'
+        for label, text in rule_chips(data["rules"])
+    )
+    kpis = "".join(
+        f'<div class="kpi"><div class="label">{esc(label)}</div>'
+        f'<div class="value">{esc(value)}</div><div class="hint">{esc(hint)}</div></div>'
+        for label, value, hint in kpi_items(data)
     )
 
-    evo_legend = "".join(
-        f'<span><i style="background:{series["color"]}"></i>{esc(series["label"])}</span>'
-        for series in evo_series
-    )
+    def chart_block(title: str, chart: str, series: list[dict], note: str) -> str:
+        return (
+            f'<div><div class="chart-title">{esc(title)}</div>{chart}'
+            f'<div class="legend">{legend_of(series)}</div>'
+            f'<div class="chart-note">{note}</div></div>'
+        )
 
+    evo_note = (
+        f"共 {len(evolution_series[0]['points'])} 代，每代取当代最好的个体评估 10 局（对脚本鼠）。"
+        if evolution_series[0]["points"]
+        else "还没有只训猫的训练记录。"
+    )
+    if evolution:
+        evo_note += training_rules_text(evolution) + search_plan_text(evolution)
+    co_points = coevolution_series[0]["points"]
+    co_eval_n = (coevolution.get("rules") or {}).get("eval_episodes") or 10
+    co_note = (
+        "偶数代只进化猫、奇数代只进化鼠，所以每条线都是「一方更新、另一方原地重复」的阶梯形；"
+        f"每个点 {co_eval_n} 局。" if co_points else "还没有共进化的训练记录。"
+    )
+    if coevolution:
+        co_note += training_rules_text(coevolution)
+        co_rules = coevolution.get("rules") or {}
+        if "cat_optimizer" in co_rules:
+            # 2026-12-04 起共进化的猫默认 CMA-ES + 巡游；旧记录没有这两个字段就什么都不写。
+            optimizer = "CMA-ES" if co_rules.get("cat_optimizer") == "cma" else "精英 + 高斯变异"
+            search = "巡游搜索脚本" if co_rules.get("cat_search") == "patrol" else "纯基因"
+            co_note += (
+                f"猫用 {optimizer}（λ {co_rules.get('cat_lambda')}，看不见鼠时用{search}），"
+                "鼠用精英 + 高斯变异。"
+            )
+        co_note += search_plan_text(coevolution)
+
+    generalization = data["generalization"]
+    generalization_html = ""
+    settings = generalization.get("settings") or []
+    gen_rows = [row for row in generalization.get("rows") or [] if isinstance(row, dict)]
+    if settings and gen_rows:
+        # 表头分两行（昵称 / 速度），否则四列加起来比 1080 像素的版心宽，最难的一列要横向滚动才看得到。
+        head = "".join(
+            f'<th class="n">{esc(str(setting.get("label", "")).split(" ", 1)[0])}'
+            f'<span class="detail">猫 {g(setting.get("cat_speed"))} / 鼠 '
+            f'{g(setting.get("mouse_speed"))} 米/秒</span></th>'
+            for setting in settings
+        )
+        body = ""
+        for row in gen_rows:
+            rates = row.get("win_rates") or []
+            cells = "".join(
+                f'<td class="n">{pct(rate)} <span class="se">± '
+                f'{100.0 * standard_error(rate, generalization.get("games")):.0f}</span></td>'
+                if standard_error(rate, generalization.get("games")) is not None
+                else "<td class=\"n\">—</td>"
+                for rate in rates
+            )
+            body += (
+                f'<tr><td class="name">{esc(row.get("name", ""))}'
+                f'<span class="detail">{esc(row.get("source", ""))}</span></td>{cells}</tr>'
+            )
+        generalization_html = (
+            '<section class="card"><h2>换个速度还灵不灵（泛化）</h2>'
+            '<div class="table-scroll"><table class="gen">'
+            f"<thead><tr><th>猫的策略</th>{head}</tr></thead><tbody>{body}</tbody></table></div>"
+            f'<div class="chart-note">每格 {generalization.get("games", "—")} 局。'
+            f'{esc(generalization.get("note", ""))}</div></section>'
+        )
+
+    games = data["games"] or 100
+    half_width = 100.0 * math.sqrt(0.25 / games)
     generated = datetime.now().strftime("%Y-%m-%d %H:%M")
     parts = [
         "<!DOCTYPE html>",
         '<html lang="zh-CN"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        "<title>Snake3D 追鼠实验看板</title>",
+        "<title>猫抓老鼠 3D 实验看板</title>",
         f"<style>{CSS}</style></head><body><div class=\"wrap\">",
-        "<header>",
-        "<h1>Snake3D 追鼠实验看板</h1>",
-        f'<div class="sub">生成于 {generated} · 数据源：eval_pursuit / evolve / PPO / mpc_probe · '
-        f'观测 {data["report_meta"].get("observation_dim", "—")} 维 · 动作 '
-        f'{data["report_meta"].get("action_dim", "—")} 维</div>',
-        "</header>",
-        f'<div class="verdict" style="border-left-color:var(--{verdict_tone})">'
-        f"<strong>结论：</strong>身体控制已从「开环正弦 + 无阻尼关节」换成"
-        f"<strong>沿头部轨迹的主动跟随</strong>：直线行进时各节横向速度 "
-        f"{num(body_after.get('lateral_speed_mps'), 3)} m/s（原来 {num(body_before.get('lateral_speed_mps'), 2)}），"
-        f"不再有惯性甩尾。当前最快策略首次捕获 <strong>{num(best_first)} 步</strong>"
-        f"（本能 {num(after.get('first_instinct'))} 步），"
-        f"{'验收线已达成。' if target_met else f'验收线还差 {num(gap)} 步。'}"
-        "</div>",
-        '<section class="card"><h2>执行阶段</h2><div class="grid phases">',
-        '<div class="phase done"><div class="name"><span class="dot"></span>0 · git 快照</div>'
-        '<div class="state">完成</div><div class="note">多个提交，任何改动可回退</div></div>',
-        '<div class="phase done"><div class="name"><span class="dot"></span>1a · 几何观测</div>'
-        '<div class="state">完成（未提速）</div><div class="note">观测 26 → 32 维；信息对了，但物理拖死</div></div>',
-        f'<div class="phase done"><div class="name"><span class="dot"></span>1b · 物理修正</div>'
-        f'<div class="state">完成</div><div class="note">首次捕获 {num(before.get("first_instinct"))} → '
-        f'{num(after.get("first_instinct"))} 步</div></div>',
-        '<div class="phase done"><div class="name"><span class="dot"></span>1c · 身体主动控制</div>'
-        '<div class="state">完成</div><div class="note">甩尾归零；转向伺服 kv 10 → 20 解锁障碍卡死</div></div>',
-        '<div class="phase partial"><div class="name"><span class="dot"></span>2 · 下一步</div>'
-        '<div class="state">待定</div><div class="note">重训一版适配新身体；碰撞仍偏高</div></div>',
-        "</div></section>",
-        '<section class="card"><h2>关键数字</h2><div class="grid kpis">',
-        f'<div class="kpi"><div class="label">当前最优</div><div class="value">{num(best_first)} 步</div>'
-        f'<div class="hint">{esc(best.get("name", "—"))} · {best.get("games", "—")} 局</div></div>',
-        f'<div class="kpi"><div class="label">验收线</div><div class="value">&lt; {TARGET_FIRST:.0f} 步</div>'
-        f'<div class="hint">{"已达成 · 超出 " + num(-gap) + " 步" if target_met else "未达成 · 差 " + num(gap) + " 步"}</div></div>',
-        f'<div class="kpi"><div class="label">尾部横向速度</div>'
-        f'<div class="value">{num(body_before.get("lateral_speed_mps"), 2)} → {num(body_after.get("lateral_speed_mps"), 3)}</div>'
-        f'<div class="hint">m/s · 直线行进，越小越不甩</div></div>',
-        f'<div class="kpi"><div class="label">直线速度</div>'
-        f'<div class="value">{num(body_after.get("head_speed_mps"), 2)} m/s</div>'
-        f'<div class="hint">指令 1.8 · 已发挥 {num(100 * (body_after.get("head_speed_mps") or 0) / 1.8, 0)}%</div></div>',
-        "</div></section>",
-        '<section class="card"><h2>身体控制：从「链条」到「蛇」</h2><div class="grid findings">',
-        f'<div class="finding"><div class="t">修正前：无阻尼开环摆动</div><div class="d">'
-        f'7 个关节阻尼为 0、只喂正弦目标，身体像一节无动力的链条：'
-        f'直线行进时各节横向速度 {num(body_before.get("lateral_speed_mps"), 2)} m/s'
-        f'（头部前进只有 {num(body_before.get("head_speed_mps"), 2)} m/s），'
-        f'尾部与头部速度夹角 {num(body_before.get("tail_angle_deg"), 1)}°。'
-        f'转向后松舵，朝向还会被尾巴推着继续转 {num(body_before.get("coast_drift_deg"), 0)}°。</div></div>',
-        f'<div class="finding"><div class="t">修正后：沿轨迹主动跟随（Follow-the-Leader）</div><div class="d">'
-        f'每个物理子步记录头部轨迹，第 i 节按弧长落后 i×节长，关节伺服把身体压到这条轨迹上。'
-        f'这是文献里的 Follow-the-Leader（Choset &amp; Henning, J. Aerospace Eng. 12(2):65–73, 1999）。'
-        f'直线时各节横向速度 {num(body_after.get("lateral_speed_mps"), 3)} m/s、关节角全为 0；'
-        f'转弯时身体沿头刚走过的弧线跟随，不会反向甩出。</div></div>',
-        '<div class="finding"><div class="t">参考路径平滑：白拿的碰撞收益</div>'
-        '<div class="d">对参考轨迹做窗口 3 滑动平均（文献里常见的路径低通），'
-        "10 局同口径：首次捕获 44.9→44.7，均捕获 3.80→4.50，碰撞 138.5→90.4（−28%）；"
-        "窗口 9 反而退化到 55.2 步。默认取 3。</div></div>",
-        '<div class="finding"><div class="t">顺带修掉一个死锁</div>'
-        '<div class="d">身体贴死后，头部顶到障碍会因转向力矩不足（9 N·m）被锁死：'
-        "100 步只转 0.33 rad、头速 0.00。转向伺服 kv 10 → 20 后解锁，"
-        "卡死局从 2/10 降到 0/20；30 以上会数值发散，20 是稳定上限。</div></div>",
-        '<div class="finding"><div class="t">时长上限已移除</div>'
-        '<div class="d"><code>max_episode_steps</code> 默认改为 0 = 环境不再按步数截断回合；'
-        "实时演示可以一直跑。只有评测/训练脚本显式给的「测量窗口」还会截断，"
-        "那是为了能算出指标，不是游戏规则。</div></div>",
-        "</div></section>",
-        '<section class="card"><h2>上一轮：物理修正（历史对照）</h2><div class="grid findings">',
-        f'<div class="finding"><div class="t">修正前</div><div class="d">'
-        f'每节 {num(before.get("segment_mass_kg"))} kg（全身约 {num(before.get("total_mass_kg"), 0)} kg）· '
-        f'关节 ±{num(before.get("bend_force_nm"), 0)} N·m / kp {num(before.get("bend_kp"), 0)} · '
-        f'直线 {num(before.get("straight_speed_mps"), 3)} m/s · 本能首次 {num(before.get("first_instinct"))} 步</div></div>',
-        f'<div class="finding"><div class="t">修正后</div><div class="d">'
-        f'每节 {num(after.get("segment_mass_kg"))} kg（全身约 {num(after.get("total_mass_kg"), 0)} kg）· '
-        f'关节 ±{num(after.get("bend_force_nm"), 0)} N·m / kp {num(after.get("bend_kp"), 0)} · '
-        f'直线 {num(after.get("straight_speed_mps"), 3)} m/s · 本能首次 {num(after.get("first_instinct"))} 步</div></div>',
-        '<div class="finding"><div class="t">为什么之前所有策略都失败</div>'
-        '<div class="d">老鼠逃跑 0.70 m/s，而蛇实际只有 0.43 m/s —— 不是策略不聪明，是物理上追不上。'
-        "之前把 max_speed 从 1.2 调到 1.8 只改了指令，没改实际速度。</div></div>",
-        '<div class="finding"><div class="t">身体摆动对推进没有贡献</div>'
-        '<div class="d">振幅 0 → 0.8 全部扫过，速度完全不变（0.431 m/s）；摆动只增加跟踪误差与甩尾。'
-        "因此体波振幅从 0.55 降到 0.15，只保留视觉波动。</div></div>",
-        "</div></section>",
-        '<section class="card"><h2>首次捕获步数（越小越快）</h2>',
-        bar_rows(rows, "first", 120.0, 1),
-        '<div class="legend"><span>绿 ≤190 · 蓝 ≤210 · 橙 &gt;210 · 灰条 = 未学会</span></div>',
-        "</section>",
-        '<section class="card"><h2>碰撞次数（越低越安全）</h2>',
-        bar_rows(rows, "collisions", 150.0, 1),
-        '<div class="legend"><span>碰撞降低并不等于更快：安全层把碰撞 44.4 降到 24.3，'
-        "首次捕获反而 185.9 变 190.0。</span></div>",
-        "</section>",
+        "<header><h1>猫抓老鼠 3D 实验看板</h1>",
+        f'<div class="sub">生成于 {generated} · 数据源：eval_pursuit / evolve / coevolve · '
+        f'观测 {data["rules"].get("observation_dim", "—")} 维 · 动作 2 维</div></header>',
+        f'<div class="verdict" style="border-left-color:var(--{tone})">'
+        f"<strong>结论：</strong>{conclusion}</div>",
+        '<section class="card"><h2>规则（下面所有数字都是这一套规则下量的）</h2>'
+        f'<div class="chips">{chips or "<div class=\"empty\">还没有评测数据。</div>"}</div></section>',
+        f'<section class="card"><h2>关键数字</h2><div class="grid kpis">{kpis}</div></section>',
+        '<section class="card"><h2>猫胜率（对手 = 脚本鼠，同一只鼠，各行可直接比较）</h2>',
+        '<div class="table-scroll"><table>',
+        TABLE_HEAD,
+        f"<tbody>{table_rows(versus_script) or '<tr><td colspan=\"6\" class=\"empty\">还没有评测数据。</td></tr>'}</tbody>",
+        "</table></div>",
+        '<div class="chart-note">胜率 = 这组局里猫在时限内抓到老鼠的比例。'
+        "「赢局平均步数」只统计抓到的那几局，越小越快。"
+        f"± 后面是标准误：{games} 局、胜率在 50% 附近时约 {half_width:.0f} 个百分点。</div></section>",
         '<section class="card"><h2>训练曲线</h2><div class="grid charts">',
-        '<div><div class="chart-title">进化：逐代首次捕获步数</div>',
-        evo_chart,
-        f'<div class="legend">{evo_legend}</div>',
-        '<div class="chart-note">每组 12 代、种群 24。路径跟随版从 128 步波动到 53 步，'
-        "最终末代 106 步；中间代出现过 53 步的个体，但 evolve 每代覆盖存档，没保留全局最优。</div></div>",
-        '<div><div class="chart-title">PPO：评估成功率</div>',
-        ppo_chart,
-        '<div class="chart-note">10 次评估（每 10k 步一次）从 0 升到 0.2，'
-        "100k 步仍未学会稳定追捕。</div></div>",
+        chart_block("只训猫：逐代评估胜率", line_chart(evolution_series, evo_marks),
+                    evolution_series, evo_note),
+        chart_block("猫鼠共进化：各自对固定基线的成绩",
+                    line_chart(coevolution_series, co_marks), coevolution_series, co_note),
         "</div></section>",
-        '<section class="card"><h2>关键发现</h2><div class="grid findings">',
-        '<div class="finding"><div class="t">真蛇靠身体控制，不靠惯性</div>'
-        '<div class="d">原来 7 个关节没有阻尼、只喂正弦目标，身体像链条：'
-        "直线时各节横向速度 2.08 m/s（头部前进 1.66），转向后惯性继续甩。"
-        "改成沿头部轨迹主动跟随（path-following spine）后降为 0.000。</div></div>",
-        '<div class="finding"><div class="t">身体贴到轨迹上，头速反而更高</div>'
-        '<div class="d">头速 1.66 → 1.80 m/s（指令的 100%）；'
-        "关节不再无谓摆动，能量都用在前进上。</div></div>",
-        '<div class="finding"><div class="t">贴死后暴露了转向力矩不足</div>'
-        '<div class="d">头部顶住障碍时，steer 的 9 N·m 顶不过接触约束：100 步只转 0.33 rad。'
-        "kv 10 → 20 后卡死局从 2/10 降到 0/20；30 以上会数值发散。</div></div>",
-        '<div class="finding"><div class="t">旧基因仍可用，重训收益有限</div>'
-        '<div class="d">身体动力学变了，但旧基因在新控制器下 44.9 步、成功率 1.0；'
-        "按新动力学重训的末代反而 106 步，说明进化噪声比收益大。</div></div>",
-        "</div></section>",
-        '<section class="card"><h2>已知问题</h2><ul class="issues">',
-        "<li><strong>evolve 不保存全局最优</strong>：每代覆盖 <code>best_genome.npz</code>，"
-        "本次训练中间代出现过 53 步的个体，最终文件是末代（106 步）。这是独立的小 bug。</li>",
-        "<li><strong>碰撞 92~138 次/局</strong>：速度快、转向仍只控根节点；"
-        "碰撞不影响得分，但会让贴墙动作变慢。</li>",
-        "<li><strong>关节限位 ±0.8 rad</strong>：急 S 弯时目标角会顶到限位，身体跟不上轨迹；"
-        "放宽到 ±1.2 未带来提升，暂不改。</li>",
-        "<li><strong>训练/评测仍有「测量窗口」</strong>：环境默认不限时长，"
-        "但 eval/evolve 必须给 400 步窗口才能算出指标。</li>",
-        "<li><strong>旧 26 维 checkpoint 不兼容</strong>：load_genome 会明确报错，需重训。</li>",
+        generalization_html,
+    ]
+    if versus_learned:
+        parts.append(
+            '<section class="card"><h2>对手换成学习型鼠</h2>'
+            '<div class="table-scroll"><table>'
+            "<thead><tr><th>猫的策略</th><th class=\"n\">局数</th>"
+            "<th>猫胜率（100% − 它 = 鼠存活率）</th>"
+            "<th class=\"n\">赢局平均步数</th><th class=\"n\">碰撞 / 局</th>"
+            "<th class=\"n\">看得见鼠的时间</th></tr></thead>"
+            f"<tbody>{table_rows(versus_learned)}</tbody></table></div>"
+            '<div class="chart-note">这一张表的对手是共进化训练出来的鼠，和上一张不是同一个对手，'
+            "两表的胜率不能互相比。其中「共进化猫对学习鼠」是互搏：双方胜率此消彼长，"
+            "只说明它们互相适应到了什么程度，不是进步指标。</div></section>"
+        )
+    parts += [
+        '<section class="card"><h2>怎么读这些数字</h2><ul class="issues">',
+        f"<li><strong>先看噪声</strong>：每组 {games} 局，胜率在 50% 附近时标准误约 "
+        f"{half_width:.0f} 个百分点；两行相差不到约 {2 * half_width:.0f} 个百分点时，"
+        "不能说谁更强。表里的「±」就是按这个公式算的。</li>",
+        "<li><strong>「入选代」是挑出来的最大值</strong>：训练时每代只评估 10 局，单点标准误最高约 "
+        f"16 个百分点；从几十代里挑最大的一代，训练时看到的数字通常比这里的 {games} 局重测高"
+        "（赢家诅咒）。要看真实水平，以本页表格为准。</li>",
+        "<li><strong>对手不同就不能比</strong>：对脚本鼠的几行可以互相比，也可以和内置本能比；"
+        "对学习型鼠的两行只能自己和自己比。</li>",
+        "<li><strong>线性策略的边界</strong>：猫、鼠都是「观测 × 权重」的线性策略，没有记忆。"
+        "猫看不见老鼠时没有搜索能力，只能靠持续转向扫视碰运气；"
+        "「看得见鼠的时间」这一列越低，说明越多时间花在盲目找上。</li>",
+        "<li><strong>速度</strong>：训练默认做速度域随机化（每局在区间里随机取速度），"
+        "评测固定在标称速度（猫 1.8、鼠 0.7 米/秒），这样不同策略才可比。</li>",
         "</ul></section>",
-        '<section class="card"><h2>下一步选项</h2><div class="grid next">',
-        '<div class="option recommended"><div class="t">A · 修 evolve 的全局最优保存'
-        '<span class="tag">推荐</span></div>'
-        '<div class="d">每代把最优基因和历史最优分开存，训练结束保存全局最优；'
-        "本次已看到 53 步个体被覆盖，修好即可白拿。</div></div>",
-        '<div class="option"><div class="t">B · 把身体自由度交给策略</div>'
-        '<div class="d">当前身体由轨迹跟随算法决定，策略只能通过头部的转向/速度间接影响姿态。'
-        "若要让策略自己决定步态，可把振幅/相位差作为额外动作维度。</div></div>",
-        '<div class="option"><div class="t">C · 碰撞优化</div>'
-        '<div class="d">把碰撞写进奖励或加安全层；但旧物理下安全层把碰撞 44→24 时反而变慢，'
-        "需要在新控制器下重新验证。</div></div>",
-        "</div></section>",
-        '<section class="card"><h2>实时演示（随机出生，不是录屏）</h2>',
-        '<div class="live"><div class="t">看过程：每次开局都随机，蛇和老鼠的出生位置都不固定</div>'
-        "<div>运行 <code>python run_snake3d_web.py</code> 后打开 "
-        "<code>http://127.0.0.1:8010</code>（本页对应服务已带 <code>/dashboard</code>）。"
-        "默认加载训练权重 <code>best_genome.npz</code>，AI 自动追捕；"
-        "点「复位」即换一组随机蛇头位置+朝向与老鼠位置。"
-        "本轮起环境不再有步数上限，演示会一直跑。"
-        "想对比解析本能：<code>--policy instinct</code>（51.4 步 vs 训练基因 44.9 步）。</div></div>",
-        '<div class="grid findings">',
-        '<div class="finding"><div class="t">随机出生已验证</div>'
-        '<div class="d">10 个 seed：头位置标准差 4.19 / 3.82、朝向随机；'
-        "蛇身逐节检查，最小净空 0.53 m，不会生成在墙或障碍里。</div></div>",
-        '<div class="finding"><div class="t">训练与评测仍固定出生</div>'
-        '<div class="d">只有演示传 <code>randomize_spawn=True</code>；'
-        "eval_pursuit / evolve 的默认 reset 仍是 (0,0)，保证成绩可复现。</div></div>",
-        "</div></section>",
-        '<section class="card"><h2>复现命令</h2><pre>'
-        "python -m snake3d.report                     # 重新生成这个看板\n"
-        "python -m snake3d.eval_pursuit --games 10 --max-episode-steps 400 \\\n"
-        "  --genome artifacts/evolution_mouse_spine/best_genome.npz\n"
-        "python -m snake3d.evolve --stage full --generations 12 --population 24 --workers 4 \\\n"
-        "  --save-dir artifacts/evolution_mouse_spine\n"
-        "python _scratch/mpc_probe.py                  # 短程 MPC 验证（旧物理）\n"
-        "python run_snake3d_web.py                     # 实时 3D 演示（不限时长，训练权重）\n"
-        "python run_snake3d_web.py --policy instinct   # 实时演示（解析本能）"
+        '<section class="card"><h2>复现命令（项目根目录）</h2><pre>',
+        ".venv\\Scripts\\python.exe -m snake3d.eval_pursuit --games 300      # 策略对比：每个策略一个进程并行，约 3 分钟\n",
+        ".venv\\Scripts\\python.exe -m snake3d.eval_generalization --games 60  # 换速度泛化：4 档 × 4 只猫，约 1 分钟\n",
+        ".venv\\Scripts\\python.exe -m snake3d.evolve                          # 只训猫，约 15 分钟\n",
+        ".venv\\Scripts\\python.exe -m snake3d.coevolve                        # 猫鼠共进化，约 5 分钟\n",
+        ".venv\\Scripts\\python.exe -m snake3d.report                          # 重新生成这个看板\n",
+        "双击项目根目录的「猫抓老鼠.lnk」→「3D 网页演示」                      # 边看边玩",
         "</pre></section>",
-        f'<footer>数据文件：pursuit_spine_report.json · pursuit_ablations.json · '
-        f'evolution_mouse_spine/evolution_metrics.json · ppo_mouse_geo_metrics.json<br>'
-        f'身体控制：路径跟随 + 关节阻尼 0.5 · steer kv 10→20 · 取消开环体波 · max_episode_steps 默认 0（不限时）<br>'
-        f'git：4cf12d0 快照 → 84ceffa 几何观测 → baff812 看板 → 111bcfe 实时演示 → 6403814 物理修正 · '
-        f'生成器：snake3d/report.py</footer>',
+        f"<footer>数据文件：catmouse_report.json · {EVOLUTION_METRICS.parent.name}/evolution_metrics.json · "
+        f"{COEVOLUTION_METRICS.parent.name}/coevolution_metrics.json"
+        + (" · catmouse_generalization.json" if generalization_html else "")
+        + f"<br>git：{_git_commit()}（工作区可能有未提交改动）· 生成器：snake3d/report.py</footer>",
         "</div></body></html>",
     ]
     return "\n".join(parts)
@@ -516,11 +800,69 @@ def _git_commit() -> str:
         return "—"
 
 
+def history_line(data: dict) -> str:
+    """history/README.md 状态块里 3D 这一行。"""
+    rows = data["rows"]
+    instinct = find(rows, "内置追捕本能")
+    if instinct is None or instinct["win"] is None:
+        return "- **3D 猫抓老鼠**：还没有评测数据（`python -m snake3d.eval_pursuit --games 300`）。"
+    order = ["进化猫", "共进化猫", "指定猫基因", "巡游搜索·本能追击", "解析追击", "内置追捕本能", "随机动作"]
+    found = [row for row in rows if not row["learned_mouse"] and row["win"] is not None]
+
+    def rank(row: dict) -> int:
+        label = row["label"].split("(")[0]
+        for index, prefix in enumerate(order):
+            if label == prefix or label.startswith(prefix + "·"):
+                return index
+        return len(order)
+
+    scores = "、".join(
+        f"{row['label']} **{pct(row['win'], 0)}**"
+        for row in sorted(found, key=rank)
+        if rank(row) < len(order)
+    )
+    selected = data["coevolution"].get("selected") or {}
+    text = f"- **3D 猫抓老鼠**：{instinct['games']} 局对脚本鼠——{scores}"
+    versus_learned = find(rows, "本能猫对学习鼠", learned_mouse=True)
+    if versus_learned is not None and versus_learned["win"] is not None:
+        # 用多局重测的数，不用训练时 10 局评估的那个。
+        text += (
+            f"；学习鼠对本能猫存活率 **{pct(1.0 - versus_learned['win'], 0)}**"
+            f"（脚本鼠 {pct(1.0 - instinct['win'], 0)}）"
+        )
+    if "cat_generation" in selected:
+        text += f"；共进化入选 猫第 {selected['cat_generation']} 代 / 鼠第 {selected['mouse_generation']} 代"
+    evo_selected = data["evolution"].get("selected_generation")
+    if evo_selected is not None:
+        selection = data["evolution"].get("selection") or {}
+        how = "重评入选" if selection.get("method") == "reeval" else "训练内评估入选"
+        text += f"；只训猫入选第 {evo_selected} 代（{how}）"
+    generalization = data["generalization"]
+    gen_rows = [
+        row for row in generalization.get("rows") or []
+        if isinstance(row, dict) and row.get("win_rates")
+    ]
+    if gen_rows:
+        def span(row: dict) -> str:
+            rates = [float(rate) for rate in row["win_rates"]]
+            return f"{pct(min(rates), 0)}–{pct(max(rates), 0)}"
+
+        best = max(gen_rows, key=lambda row: sum(float(rate) for rate in row["win_rates"]))
+        instinct_row = next((row for row in gen_rows if row.get("name") == "内置追捕本能"), None)
+        text += (
+            f"；换 {len(generalization.get('settings') or [])} 档速度（各 {generalization.get('games')} 局）："
+            f"{best['name']} {span(best)}"
+        )
+        if instinct_row is not None:
+            text += f"，内置本能 {span(instinct_row)}"
+    return text + "。"
+
+
 def update_history_status(data: dict) -> bool:
     """把当前基线刷进 history/README.md 的状态块（标记之间）。
 
-    这样每轮跑 `python -m snake3d.report` 时，改动历史里的「当前状态」自动
-    跟上，不需要手抄数字。标记缺失时静默跳过，不破坏文件。
+    这样每轮跑 `python -m snake3d.report` 时，「当前状态」自动跟上，不用手抄数字。
+    标记缺失时静默跳过，不破坏文件。
     """
     if not HISTORY_STATUS.is_file():
         return False
@@ -532,8 +874,6 @@ def update_history_status(data: dict) -> bool:
     if start < 0 or stop < 0 or stop < start:
         return False
 
-    best = data.get("best") or {}
-    body = (data.get("body") or {}).get("after", {})
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
     block = "\n".join(
         [
@@ -541,13 +881,7 @@ def update_history_status(data: dict) -> bool:
             f"- **更新时间**：{stamp}",
             f"- **最新提交**：`{_git_commit()}`",
             "- **2D 主线**：哈密顿回路 99.0 封顶、束搜索 98.0；`selftest.py` 7/7（本次刷新未复跑）。",
-            (
-                f"- **3D 追鼠**：10 局 **{num(best.get('first'))} 步**首次捕获 / "
-                f"均捕获 **{num(best.get('captures'), 2)}** / 碰撞 **{num(best.get('collisions'))}** / "
-                f"成功率 **{num(best.get('success'), 2)}**（最佳：{esc(best.get('name', '—'))}）；"
-                f"直线横向速度 **{num(body.get('lateral_speed_mps'), 3)} m/s**、"
-                f"头速 **{num(body.get('head_speed_mps'), 2)} m/s**。"
-            ),
+            history_line(data),
             end,
         ]
     )

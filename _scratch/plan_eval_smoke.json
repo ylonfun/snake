@@ -1,0 +1,47 @@
+[
+ {
+  "name": "场心A",
+  "plan": "spin 6.283; steer auto",
+  "mouse": null,
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 12,
+  "win_rate": 0.8333333333333334,
+  "wins": 10,
+  "never_saw": 0.08333333333333333,
+  "saw_but_lost": 0.08333333333333333,
+  "first_visible_median_seen": 4.0,
+  "first_visible_p90_seen": 75.0,
+  "steps_mean_win": 152.3,
+  "collisions_mean": 0.08333333333333333,
+  "nav_replans_mean": 0.0,
+  "mouse_quadrant_when_lost": {
+   "左上": 1,
+   "左下": 1
+  },
+  "mouse_dist_center_median_never_saw": 1.5793797524608542
+ },
+ {
+  "name": "条件B",
+  "plan": "spin 6.283; navif 0 -5; spin 6.283; steer auto",
+  "mouse": null,
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 12,
+  "win_rate": 0.75,
+  "wins": 9,
+  "never_saw": 0.25,
+  "saw_but_lost": 0.0,
+  "first_visible_median_seen": 4.0,
+  "first_visible_p90_seen": 28.0,
+  "steps_mean_win": 141.55555555555554,
+  "collisions_mean": 0.08333333333333333,
+  "nav_replans_mean": 0.3333333333333333,
+  "mouse_quadrant_when_lost": {
+   "右上": 1,
+   "左上": 1,
+   "左下": 1
+  },
+  "mouse_dist_center_median_never_saw": 5.6423101476319575
+ }
+]

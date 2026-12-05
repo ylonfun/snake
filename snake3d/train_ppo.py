@@ -1,4 +1,4 @@
-"""Train a Stable-Baselines3 PPO policy on the low-dimensional Snake3D state."""
+"""Train a Stable-Baselines3 PPO policy on the low-dimensional CatMouse3D state."""
 
 from __future__ import annotations
 
@@ -11,21 +11,21 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.vec_env import SubprocVecEnv
 
-from snake3d.config import Snake3DConfig, stage_overrides
-from snake3d.env import Snake3DEnv
+from snake3d.config import CatMouseConfig, stage_overrides
+from snake3d.env import CatMouseEnv
+from snake3d.evolve import config_kwargs, rule_summary
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    defaults = Snake3DConfig()
+    defaults = CatMouseConfig()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--total-timesteps", type=int, default=100_000)
-    parser.add_argument("--save-path", type=Path, default=Path("artifacts/ppo_snake3d.zip"))
+    parser.add_argument("--save-path", type=Path, default=Path("artifacts/ppo_catmouse.zip"))
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", default="auto", help="PyTorch device, for example cpu, cuda, or auto")
     parser.add_argument("--n-segments", type=int, default=defaults.n_segments)
-    # 环境本身不限时长（0=无上限）；PPO 的 rollout 需要一个可结束的回合，
-    # 所以训练时显式给一个窗口。
-    parser.add_argument("--max-episode-steps", type=int, default=2000)
+    # 一局的步数（0.1 s/步），默认与环境一致：240 步 = 24 秒，抓到 +1、超时 -1。
+    parser.add_argument("--max-episode-steps", type=int, default=defaults.max_episode_steps)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
     parser.add_argument("--n-steps", type=int, default=2048)
     parser.add_argument("--batch-size", type=int, default=64)
@@ -45,12 +45,18 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--target-success-rate", type=float, default=None)
     parser.add_argument("--run-name", default=None, help="Display name; defaults to the selected stage")
     parser.add_argument("--progress-shaping", type=float, default=defaults.progress_shaping)
+    parser.add_argument("--map", default=defaults.map_name)
+    parser.add_argument("--cat-speed", type=float, default=None)
+    parser.add_argument("--cat-speed-range", type=float, nargs=2, default=None,
+                        metavar=("LOW", "HIGH"))
+    parser.add_argument("--mouse-speed-range", type=float, nargs=2, default=None,
+                        metavar=("LOW", "HIGH"))
     return parser
 
 
-def _make_env(config: Snake3DConfig, seed: int):
-    def _init() -> Snake3DEnv:
-        env = Snake3DEnv(config=config)
+def _make_env(config: CatMouseConfig, seed: int):
+    def _init() -> CatMouseEnv:
+        env = CatMouseEnv(config=config)
         try:
             env.reset(seed=seed)
         except Exception:
@@ -68,7 +74,7 @@ def _write_metrics(path: Path, metrics: dict) -> None:
 class EvaluationCallback(BaseCallback):
     def __init__(
         self,
-        eval_env: Snake3DEnv,
+        eval_env: CatMouseEnv,
         eval_freq: int,
         eval_episodes: int,
         target_success_rate: float | None,
@@ -95,6 +101,7 @@ class EvaluationCallback(BaseCallback):
             "prey_type": eval_env.config.prey_type,
             "seed": seed,
             "progress_shaping": float(eval_env.config.progress_shaping),
+            "rules": rule_summary(eval_env.config),
             "evaluations": [],
             "stopped_early": False,
         }
@@ -137,10 +144,12 @@ class EvaluationCallback(BaseCallback):
             total_episode_length += episode_length
             total_reward += episode_reward
 
+        # 回合制下「这局抓到过」= 猫胜，所以 success_rate 就是胜率。
         success_rate = success_count / self.eval_episodes
         evaluation = {
             "timesteps": int(self.num_timesteps),
             "success_rate": float(success_rate),
+            "win_rate": float(success_rate),
             "mean_captures": float(total_captures / self.eval_episodes),
             "mean_episode_length": float(total_episode_length / self.eval_episodes),
             "mean_first_capture_steps": float(
@@ -166,7 +175,7 @@ class EvaluationCallback(BaseCallback):
         if self.verbose:
             print(
                 f"[{self.run_name}] evaluation at {self.num_timesteps} steps: "
-                f"success_rate={success_rate:.3f}, mean_captures={evaluation['mean_captures']:.3f}"
+                f"win_rate={success_rate:.3f}, mean_captures={evaluation['mean_captures']:.3f}"
             )
 
 
@@ -195,13 +204,17 @@ def main() -> None:
     best_path = save_path.with_name(f"{save_path.stem}_best.zip")
     metrics_path = save_path.with_name(f"{save_path.stem}_metrics.json")
 
-    config = Snake3DConfig(
-        n_segments=args.n_segments,
-        max_episode_steps=args.max_episode_steps,
-        progress_shaping=args.progress_shaping,
-        prey_type=args.prey_type,
-        **stage_overrides(args.stage),
-    )
+    try:
+        config = CatMouseConfig(
+            n_segments=args.n_segments,
+            max_episode_steps=args.max_episode_steps,
+            progress_shaping=args.progress_shaping,
+            prey_type=args.prey_type,
+            **stage_overrides(args.stage),
+            **config_kwargs(args),
+        )
+    except ValueError as exc:
+        parser.error(str(exc))
     env = None
     eval_env = None
     try:
@@ -216,11 +229,12 @@ def main() -> None:
             "prey_type": args.prey_type,
             "seed": args.seed,
             "progress_shaping": float(args.progress_shaping),
+            "rules": rule_summary(config),
             "evaluations": [],
             "stopped_early": False,
         }
         if args.eval_freq > 0:
-            eval_env = Snake3DEnv(config=config)
+            eval_env = CatMouseEnv(config=config)
             eval_env.reset(seed=args.seed + 1000)
             callback = EvaluationCallback(
                 eval_env=eval_env,

@@ -5,17 +5,17 @@ from __future__ import annotations
 import torch
 from torch import nn
 
-from .config import Snake3DConfig, observation_dim
+from .config import CatMouseConfig, observation_dim
 
 EVENT_NAMES = ("capture", "collision", "truncated")
 
 
-class SnakeWorldModel(nn.Module):
+class CatWorldModel(nn.Module):
     """编码当前观测，并以 [转向, 速度] 动作驱动 GRU 预测下一步环境状态。"""
 
     def __init__(
         self,
-        config: Snake3DConfig | None = None,
+        config: CatMouseConfig | None = None,
         latent_dim: int = 128,
         hidden_dim: int = 256,
     ) -> None:
@@ -23,7 +23,7 @@ class SnakeWorldModel(nn.Module):
         if latent_dim < 1 or hidden_dim < 1:
             raise ValueError("latent_dim and hidden_dim must be positive")
 
-        self.config = config if config is not None else Snake3DConfig()
+        self.config = config if config is not None else CatMouseConfig()
         self.observation_dim = observation_dim(self.config)
         self.action_dim = 2
         self.latent_dim = latent_dim

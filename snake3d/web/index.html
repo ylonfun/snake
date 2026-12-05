@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Snake3D MuJoCo 追捕环境的实时三维网页视图与训练仪表盘">
-  <title>Snake3D · 三维追捕观察台</title>
+  <meta name="description" content="猫抓老鼠 3D（MuJoCo）环境的实时三维网页视图与训练仪表盘">
+  <title>猫抓老鼠 3D · 对战观察台</title>
   <link rel="stylesheet" href="/static/style.css">
   <script type="importmap">
     {
@@ -19,20 +19,23 @@
   <main class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">S3</span>
+        <span class="brand-mark" aria-hidden="true">CM</span>
         <div>
-          <h1>Snake3D <span>追捕观察台</span></h1>
-          <p>MuJoCo 实时快照 · 控制身体，尽快吃掉老鼠</p>
+          <h1>猫抓老鼠 3D <span>对战观察台</span></h1>
+          <p>MuJoCo 实时快照 · 回合制：抓到老鼠算猫胜，到时没抓到算鼠胜</p>
         </div>
       </div>
-      <div class="connection-pill">
-        <span class="connection-dot" aria-hidden="true"></span>
-        <span id="connection" role="status" aria-live="polite">正在连接</span>
+      <div class="topbar-actions">
+        <a class="dashboard-link" href="/dashboard" target="_blank" rel="noopener">实验看板（胜率与训练曲线）</a>
+        <div class="connection-pill">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span id="connection" role="status" aria-live="polite">正在连接</span>
+        </div>
       </div>
     </header>
 
     <div class="workspace">
-      <aside class="side-panel" aria-label="追捕状态、训练指标与操作">
+      <aside class="side-panel" aria-label="回合状态、训练指标与操作">
         <section class="panel-section session-section">
           <div class="section-heading">
             <span class="section-index">01</span>
@@ -58,42 +61,51 @@
         <section class="panel-section">
           <div class="section-heading">
             <span class="section-index">02</span>
-            <h2>追捕状态</h2>
+            <h2>回合状态</h2>
           </div>
           <dl class="metrics">
             <div class="metric metric-wide">
-              <dt>捕获猎物</dt>
-              <dd><output id="captures">--</output><span>次</span></dd>
+              <dt>本次会话比分（猫 : 鼠）</dt>
+              <dd><output id="score-cat">0</output><span class="score-sep">:</span><output id="score-mouse" class="score-mouse">0</output></dd>
             </div>
             <div class="metric">
-              <dt>猎物类型</dt>
-              <dd><output id="prey-type">--</output></dd>
+              <dt>阶段</dt>
+              <dd><output id="round-phase">--</output></dd>
             </div>
             <div class="metric">
-              <dt>猎物状态</dt>
+              <dt>剩余时间</dt>
+              <dd><output id="time-left">--</output><span>秒</span></dd>
+            </div>
+            <div class="metric">
+              <dt>老鼠</dt>
               <dd><output id="prey-status">--</output></dd>
             </div>
             <div class="metric">
-              <dt>距老鼠</dt>
+              <dt>距老鼠（真实距离）</dt>
               <dd><output id="prey-distance">--</output><span>米</span></dd>
             </div>
             <div class="metric">
-              <dt>首次捕获</dt>
-              <dd><output id="first-capture-steps">--</output><span>步</span></dd>
+              <dt>猫看得见老鼠</dt>
+              <dd><output id="prey-visible">--</output></dd>
             </div>
             <div class="metric">
-              <dt>平均捕获用时</dt>
-              <dd><output id="mean-capture-steps">--</output><span>步</span></dd>
+              <dt>鼠看得见猫</dt>
+              <dd><output id="prey-sees-cat">--</output></dd>
             </div>
             <div class="metric">
               <dt>碰撞次数</dt>
               <dd><output id="collisions">--</output></dd>
+            </div>
+            <div class="metric">
+              <dt>本局步数</dt>
+              <dd><output id="step-count">--</output></dd>
             </div>
             <div class="metric metric-wide">
               <dt>观察视角</dt>
               <dd><output id="camera-mode">自由视角</output></dd>
             </div>
           </dl>
+          <p id="rules-line" class="policy-status">等待规则参数</p>
         </section>
 
         <section class="panel-section dashboard-section" aria-labelledby="dashboard-title">
@@ -107,31 +119,31 @@
           </div>
           <dl class="dashboard-summary">
             <div>
-              <dt>最优适应度</dt>
-              <dd><output id="best-fitness">--</output></dd>
+              <dt id="selected-label">入选的猫基因（第几代）</dt>
+              <dd><output id="selected-generation">--</output></dd>
             </div>
             <div>
-              <dt>平均适应度</dt>
-              <dd><output id="mean-fitness">--</output></dd>
-            </div>
-            <div>
-              <dt>评估成功率</dt>
+              <dt>猫胜率（对脚本鼠）</dt>
               <dd><output id="success-rate">--</output></dd>
             </div>
             <div>
-              <dt>平均捕获数</dt>
-              <dd><output id="mean-captures">--</output></dd>
+              <dt>鼠存活率（对本能猫）</dt>
+              <dd><output id="mouse-survival">--</output></dd>
+            </div>
+            <div>
+              <dt>互搏猫胜率（参考）</dt>
+              <dd><output id="duel-rate">--</output></dd>
             </div>
           </dl>
           <div class="chart-frame">
-            <canvas id="evolution-chart" role="img" aria-label="逐代成功率、平均捕获数和最优适应度归一化曲线">
+            <canvas id="evolution-chart" role="img" aria-label="逐代猫胜率、鼠存活率和互搏猫胜率曲线（0 到 100%）">
               当前浏览器不支持 Canvas，无法绘制训练曲线。
             </canvas>
           </div>
           <div class="chart-legend" aria-label="曲线图例">
-            <span><i class="legend-success" aria-hidden="true"></i>成功率</span>
-            <span><i class="legend-captures" aria-hidden="true"></i>平均捕获</span>
-            <span><i class="legend-fitness" aria-hidden="true"></i>最优适应度</span>
+            <span><i class="legend-success" aria-hidden="true"></i>猫胜率（对脚本鼠）</span>
+            <span><i class="legend-captures" aria-hidden="true"></i>鼠存活率（对本能猫）</span>
+            <span><i class="legend-fitness" aria-hidden="true"></i>互搏猫胜率（参考）</span>
           </div>
           <p id="metrics-updated" class="metrics-updated">等待指标更新时间</p>
           <p id="metrics-status" class="metrics-status" role="status" aria-live="polite">正在读取训练指标</p>
@@ -149,6 +161,9 @@
             <button id="camera-button" class="control-button" type="button">
               <span>切换视角</span><kbd>Tab</kbd>
             </button>
+            <button id="mouse-button" class="control-button" type="button" aria-pressed="false">
+              <span>老鼠：脚本鼠</span><kbd>M</kbd>
+            </button>
             <button id="reset-button" class="control-button danger" type="button">
               <span>复位环境</span><kbd>R</kbd>
             </button>
@@ -161,10 +176,24 @@
             <h2>操作指南</h2>
           </div>
           <div class="help-group">
-            <h3>蛇体控制（人工模式）</h3>
+            <h3>猫身控制（人工模式）</h3>
             <p><span><kbd>←</kbd><kbd>→</kbd></span> 转向</p>
             <p><span><kbd>↑</kbd><kbd>↓</kbd></span> 调节速度</p>
             <p><kbd>Space</kbd> 停住（松开油门）</p>
+          </div>
+          <div class="help-group">
+            <h3>回合规则</h3>
+            <p>一局 24 秒：前 9.6 秒准备，猫不能动</p>
+            <p>猫只有 120° 扇形视野，身后看不见</p>
+            <p>鼠的视野 270°、6 米，正后方是盲区</p>
+            <p>巢穴只许老鼠进，进去最多待 5 秒</p>
+          </div>
+          <div class="help-group">
+            <h3>画面里的两个扇形</h3>
+            <p>猫头前：青色 = 看得见老鼠，灰蓝 = 看不见</p>
+            <p>老鼠周围：琥珀色描边 = 看得见猫</p>
+            <p>缺口在鼠的正后方，就是它的盲区</p>
+            <p><kbd>M</kbd> 脚本鼠 / 学习型鼠（训练过才可用）</p>
           </div>
           <div class="help-group">
             <h3>自由相机</h3>
@@ -175,7 +204,7 @@
         </section>
       </aside>
 
-      <section id="scene-container" aria-label="Snake3D 三维场景">
+      <section id="scene-container" aria-label="猫抓老鼠三维场景">
         <div class="scene-caption" aria-hidden="true">
           <span>LIVE ENVIRONMENT</span>
           <span>Z-UP / LOCAL SESSION</span>

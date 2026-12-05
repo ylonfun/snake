@@ -1,0 +1,146 @@
+{
+  "stage": "full",
+  "prey_type": "mouse",
+  "seed": 0,
+  "rules": {
+    "map": "catmouse_v1",
+    "episode_steps": 240,
+    "prep_steps": 96,
+    "fov_deg": 120.0,
+    "view_range": 8.0,
+    "mouse_fov_deg": 270.0,
+    "mouse_view_range": 6.0,
+    "mouse_threat_memory": 2.0,
+    "mouse_alert_distance": 3.0,
+    "mouse_flee_speed": 0.7,
+    "cat_speed": 1.8,
+    "cat_speed_range": [
+      1.4,
+      1.8
+    ],
+    "mouse_speed_range": [
+      0.5,
+      0.7
+    ],
+    "prey_radius": 0.08,
+    "capture_distance": 0.22,
+    "nest_shape": "circle",
+    "nest_max_stay": 5.0,
+    "nest_min_outside": 5.0,
+    "observation_dim": 19
+  },
+  "policy": {
+    "memory": false,
+    "feature_version": "bearing_v1",
+    "feature_dim": 22
+  },
+  "search_reward": {
+    "mode": "none",
+    "weight": 0.0
+  },
+  "body_revision": "cat_r2",
+  "optimizer": {
+    "name": "cma",
+    "lambda": 8,
+    "mu": 4,
+    "sigma0": 0.2,
+    "sigma_final": 0.19742436794592014
+  },
+  "episodes_per_genome": 2,
+  "selected_generation": 3,
+  "selection": {
+    "method": "reeval",
+    "candidates": 8,
+    "stage1_episodes": 2,
+    "stage2_episodes": 3,
+    "selected_generation": 3,
+    "selected_stage2_rate": 0.6666666666666666,
+    "selected_stage2_steps": 174.0,
+    "naive_generation": 1,
+    "naive_training_eval_rate": 1.0,
+    "table": [
+      {
+        "generation": 1,
+        "stage1_rate": 0.0,
+        "stage2_rate": 0.6666666666666666
+      },
+      {
+        "generation": 0,
+        "stage1_rate": 0.0,
+        "stage2_rate": 0.6666666666666666
+      },
+      {
+        "generation": 0,
+        "stage1_rate": 0.0,
+        "stage2_rate": 0.6666666666666666
+      },
+      {
+        "generation": 1,
+        "stage1_rate": 1.0,
+        "stage2_rate": 0.6666666666666666
+      },
+      {
+        "generation": 2,
+        "stage1_rate": 0.0,
+        "stage2_rate": 0.0
+      },
+      {
+        "generation": 2,
+        "stage1_rate": 0.0,
+        "stage2_rate": 0.0
+      },
+      {
+        "generation": 3,
+        "stage1_rate": 0.0,
+        "stage2_rate": 0.0
+      },
+      {
+        "generation": 3,
+        "stage1_rate": 1.0,
+        "stage2_rate": 0.6666666666666666
+      }
+    ]
+  },
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": 8.275923652248752,
+      "mean_fitness": 2.681513367438792,
+      "eval_success_rate": 0.5,
+      "eval_mean_captures": 0.5,
+      "eval_mean_first_capture_steps": 191.5,
+      "eval_mean_collisions": 18.0,
+      "sigma": 0.2008816400892972
+    },
+    {
+      "generation": 1,
+      "best_fitness": -1.1674502618236204,
+      "mean_fitness": -1.5422270807960583,
+      "eval_success_rate": 1.0,
+      "eval_mean_captures": 1.0,
+      "eval_mean_first_capture_steps": 140.5,
+      "eval_mean_collisions": 0.0,
+      "sigma": 0.19915744243720304
+    },
+    {
+      "generation": 2,
+      "best_fitness": 19.216084002400038,
+      "mean_fitness": 13.808363029341212,
+      "eval_success_rate": 0.0,
+      "eval_mean_captures": 0.0,
+      "eval_mean_first_capture_steps": 240.0,
+      "eval_mean_collisions": 79.0,
+      "sigma": 0.1981285975907735
+    },
+    {
+      "generation": 3,
+      "best_fitness": 19.33732327228109,
+      "mean_fitness": 8.52032437989205,
+      "eval_success_rate": 0.0,
+      "eval_mean_captures": 0.0,
+      "eval_mean_first_capture_steps": 240.0,
+      "eval_mean_collisions": 91.5,
+      "sigma": 0.19742436794592014
+    }
+  ]
+}

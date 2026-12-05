@@ -1,0 +1,113 @@
+{
+  "stage": "full",
+  "prey_type": "mouse",
+  "seed": 0,
+  "rules": {
+    "map": "catmouse_v1",
+    "episode_steps": 240,
+    "prep_steps": 96,
+    "fov_deg": 120.0,
+    "view_range": 8.0,
+    "mouse_fov_deg": 270.0,
+    "mouse_view_range": 6.0,
+    "mouse_threat_memory": 2.0,
+    "mouse_alert_distance": 3.0,
+    "mouse_flee_speed": 0.7,
+    "cat_speed": 1.8,
+    "cat_speed_range": [
+      1.4,
+      1.8
+    ],
+    "mouse_speed_range": [
+      0.5,
+      0.7
+    ],
+    "prey_radius": 0.08,
+    "capture_distance": 0.22,
+    "nest_shape": "circle",
+    "nest_max_stay": 5.0,
+    "nest_min_outside": 5.0,
+    "observation_dim": 19
+  },
+  "policy": {
+    "memory": false,
+    "feature_version": "bearing_v1",
+    "feature_dim": 22
+  },
+  "search": {
+    "mode": "patrol",
+    "plan": "spin 6.283; nav 0 -5; spin 6.283; steer auto",
+    "patrol_turn": 0.4,
+    "patrol_spin_turns": 1.0
+  },
+  "search_reward": {
+    "mode": "none",
+    "weight": 0.0
+  },
+  "body_revision": "cat_r2",
+  "optimizer": {
+    "name": "cma",
+    "lambda": 8,
+    "mu": 4,
+    "sigma0": 0.1,
+    "sigma_final": 0.102327543640672
+  },
+  "episodes_per_genome": 4,
+  "opponent_mouse": "scripted",
+  "selected_generation": 1,
+  "selection": {
+    "method": "reeval",
+    "candidates": 4,
+    "stage1_episodes": 20,
+    "stage2_episodes": 100,
+    "selected_generation": 1,
+    "selected_stage2_rate": 0.61,
+    "selected_stage2_steps": 162.37704918032787,
+    "naive_generation": 1,
+    "naive_training_eval_rate": 0.7,
+    "table": [
+      {
+        "generation": 1,
+        "stage1_rate": 0.75,
+        "stage2_rate": 0.6
+      },
+      {
+        "generation": 0,
+        "stage1_rate": 0.75,
+        "stage2_rate": 0.6
+      },
+      {
+        "generation": 0,
+        "stage1_rate": 0.75,
+        "stage2_rate": 0.6
+      },
+      {
+        "generation": 1,
+        "stage1_rate": 0.75,
+        "stage2_rate": 0.61
+      }
+    ]
+  },
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": 8.522907616460033,
+      "mean_fitness": 5.97572833897282,
+      "eval_success_rate": 0.6,
+      "eval_mean_captures": 0.6,
+      "eval_mean_first_capture_steps": 179.6,
+      "eval_mean_collisions": 0.0,
+      "sigma": 0.10171045240523563
+    },
+    {
+      "generation": 1,
+      "best_fitness": 14.174828076082832,
+      "mean_fitness": 14.168421826082831,
+      "eval_success_rate": 0.7,
+      "eval_mean_captures": 0.7,
+      "eval_mean_first_capture_steps": 184.5,
+      "eval_mean_collisions": 0.4,
+      "sigma": 0.102327543640672
+    }
+  ]
+}

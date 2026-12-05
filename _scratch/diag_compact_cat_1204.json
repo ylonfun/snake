@@ -1,0 +1,118 @@
+{
+  "cat_kv2": {
+    "wall_turn": {
+      "turned_deg": 24.761058180025294,
+      "touch_steps": 40,
+      "nose_gap": -0.03287723666528586
+    },
+    "wall_peel": {
+      "turned_deg": -368.1148449583403,
+      "touch_steps": 1,
+      "side_gap": 0.18606151924380498
+    },
+    "free_turn": {
+      "yaw_rate_max": 1.8000000000000003,
+      "yaw_rate_last": 1.8
+    },
+    "oracle": {
+      "win_rate": 0.2,
+      "collisions": 92.78333333333333,
+      "visible": 0.161875,
+      "win_steps": 133.58333333333334
+    },
+    "instinct": {
+      "win_rate": 0.18333333333333332,
+      "collisions": 91.83333333333333,
+      "visible": 0.17847222222222223,
+      "win_steps": 136.27272727272728
+    },
+    "seconds": 8.545803900000465
+  },
+  "cat_kv20": {
+    "wall_turn": {
+      "turned_deg": -71.50061875929242,
+      "touch_steps": 0,
+      "nose_gap": 7.55135040226808
+    },
+    "wall_peel": {
+      "turned_deg": 212320.740958511,
+      "touch_steps": 1,
+      "side_gap": 7.861225129197201
+    },
+    "free_turn": {
+      "yaw_rate_max": 30254.4,
+      "yaw_rate_last": 0.0
+    },
+    "oracle": {
+      "win_rate": 0.0,
+      "collisions": 0.0,
+      "visible": 0.6368055555555555,
+      "win_steps": NaN
+    },
+    "instinct": {
+      "win_rate": 0.0,
+      "collisions": 0.0,
+      "visible": 0.6663194444444445,
+      "win_steps": NaN
+    },
+    "seconds": 9.711619400000927
+  },
+  "cat_kv40": {
+    "wall_turn": {
+      "turned_deg": -35.5309380919866,
+      "touch_steps": 1,
+      "nose_gap": 7.5296018335545725
+    },
+    "wall_peel": {
+      "turned_deg": -6534.469061908013,
+      "touch_steps": 0,
+      "side_gap": 7.880398166445427
+    },
+    "free_turn": {
+      "yaw_rate_max": 20503123.200000003,
+      "yaw_rate_last": 28.8
+    },
+    "oracle": {
+      "win_rate": 0.0,
+      "collisions": 0.0,
+      "visible": 0.5413888888888889,
+      "win_steps": NaN
+    },
+    "instinct": {
+      "win_rate": 0.0,
+      "collisions": 0.0,
+      "visible": 0.336875,
+      "win_steps": NaN
+    },
+    "seconds": 9.97749019999901
+  },
+  "chain_kv20": {
+    "wall_turn": {
+      "turned_deg": 173.38613599101336,
+      "touch_steps": 8,
+      "nose_gap": 2.462081045434063
+    },
+    "wall_peel": {
+      "turned_deg": -270.3123501368193,
+      "touch_steps": 2,
+      "side_gap": 2.486467073713074
+    },
+    "free_turn": {
+      "yaw_rate_max": 1.3441255077782155,
+      "yaw_rate_last": 1.333596551951062
+    },
+    "oracle": {
+      "win_rate": 0.3333333333333333,
+      "collisions": 78.46666666666667,
+      "visible": 0.18555555555555556,
+      "win_steps": 161.25
+    },
+    "instinct": {
+      "win_rate": 0.35,
+      "collisions": 75.91666666666667,
+      "visible": 0.18534722222222222,
+      "win_steps": 163.9047619047619
+    },
+    "seconds": 56.51175160000275
+  }
+}

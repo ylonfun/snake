@@ -1,0 +1,47 @@
+{
+ "arc35": {
+  "win_rate": 0.5066666666666667,
+  "se": 0.028864947344230254,
+  "wins": 152,
+  "mean_first_capture": 154.45394736842104,
+  "mean_collisions": 15.153333333333334,
+  "mean_visible_ratio": 0.39139935158294853,
+  "never_saw": 0.4766666666666667
+ },
+ "arc20": {
+  "win_rate": 0.38,
+  "se": 0.0280237994093116,
+  "wins": 114,
+  "mean_first_capture": 157.51754385964912,
+  "mean_collisions": 21.183333333333334,
+  "mean_visible_ratio": 0.3255394067556676,
+  "never_saw": 0.5033333333333333
+ },
+ "arc15": {
+  "win_rate": 0.27,
+  "se": 0.025632011235952594,
+  "wins": 81,
+  "mean_first_capture": 140.85185185185185,
+  "mean_collisions": 58.60333333333333,
+  "mean_visible_ratio": 0.25108470785639203,
+  "never_saw": 0.72
+ },
+ "spin_arc35": {
+  "win_rate": 0.6866666666666666,
+  "se": 0.026780313388479703,
+  "wins": 206,
+  "mean_first_capture": 166.3009708737864,
+  "mean_collisions": 9.15,
+  "mean_visible_ratio": 0.47962998238445587,
+  "never_saw": 0.3
+ },
+ "quad_spin": {
+  "win_rate": 0.4766666666666667,
+  "se": 0.02883606281236255,
+  "wins": 143,
+  "mean_first_capture": 150.72027972027973,
+  "mean_collisions": 39.64666666666667,
+  "mean_visible_ratio": 0.40169800640369807,
+  "never_saw": 0.4166666666666667
+ }
+}

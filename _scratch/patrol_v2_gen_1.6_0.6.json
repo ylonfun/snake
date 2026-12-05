@@ -1,0 +1,24 @@
+[
+ {
+  "name": "spin 6.283; steer 0.4",
+  "plan": "spin 6.283; steer 0.4",
+  "games": 100,
+  "win_rate": 0.58,
+  "wins": 58,
+  "never_saw": 0.16,
+  "first_visible_median_seen": 22.5,
+  "steps_mean_win": 165.36206896551724,
+  "collisions_mean": 13.75
+ },
+ {
+  "name": "spin 6.283; steer 0.4; hold 3.0; goto 0 -5; steer 0.4",
+  "plan": "spin 6.283; steer 0.4; hold 3.0; goto 0 -5; steer 0.4",
+  "games": 100,
+  "win_rate": 0.57,
+  "wins": 57,
+  "never_saw": 0.32,
+  "first_visible_median_seen": 16.0,
+  "steps_mean_win": 164.12280701754386,
+  "collisions_mean": 24.5
+ }
+]

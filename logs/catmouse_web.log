@@ -1,0 +1,275 @@
+INFO:     Started server process [24528]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64052 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64053 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64054 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64055 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56329 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51742 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54048 - "GET /static/dashboard.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55903 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55903 - "GET /static/scene.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54048 - "GET /static/controls.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54527 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60117 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56301 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__4f9226f1_f83a_4dcb_b1c6_b4bd4bac932c__0 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51346 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56301 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64779 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64842 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56216 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64779 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__9e281ea7_41e2_4791_92aa_0046865ba935__0 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60117 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__6fc87e7d_a12e_431e_baa9_c265b9c4ecaa__0 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56301 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__10b483f1_eb8e_427c_b59e_48d9a6d5a69f__0 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56301 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__7645a310_6039_4758_8ceb_7fdc234c33ae__1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60596 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60596 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__fe9c9033_e156_49ba_ba67_ccd8fbb58bb3__1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60596 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__58168aa0_08b8_41f3_aef5_50186c8cef49__1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60596 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__1fdcc7f5_ad32_40b9_9461_b240098a7fdf__1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62176 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49503 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65208 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65208 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65208 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65208 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65208 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65208 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59855 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51007 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51007 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51007 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57483 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /static/dashboard.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57483 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51007 - "GET /static/dashboard.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51007 - "GET /static/controls.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /static/scene.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55980 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61207 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61207 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61735 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /static/dashboard.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61735 - "GET /static/controls.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /static/scene.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57088 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58347 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57018 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64566 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64566 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__808c77c5_2ed0_4f83_b09e_ebb14343b549__0 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64566 - "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__23c195fb_2cb7_49d0_90e9_ece0f4d45396__1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64566 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64566 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59070 - "GET /api/evolution HTTP/1.1" 200 OK
+INFO:     Started server process [29008]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52129 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52130 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52131 - "GET /api/health HTTP/1.1" 200 OK

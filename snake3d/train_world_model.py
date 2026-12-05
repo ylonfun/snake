@@ -1,4 +1,4 @@
-"""从真实 Snake3D 环境经验监督训练单步世界模型。"""
+"""从真实 CatMouse3D 环境经验监督训练单步世界模型。"""
 
 from __future__ import annotations
 
@@ -10,13 +10,13 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from .config import Snake3DConfig
-from .env import Snake3DEnv
-from .torch_models import EVENT_NAMES, SnakeWorldModel
+from .config import CatMouseConfig
+from .env import CatMouseEnv
+from .torch_models import EVENT_NAMES, CatWorldModel
 
 
 def _collect_experience(
-    config: Snake3DConfig,
+    config: CatMouseConfig,
     steps: int,
     seed: int,
 ) -> dict[str, np.ndarray]:
@@ -27,7 +27,7 @@ def _collect_experience(
     terminations = []
     events = []
 
-    env = Snake3DEnv(config)
+    env = CatMouseEnv(config)
     try:
         env.action_space.seed(seed)
         observation, _ = env.reset(seed=seed)
@@ -76,7 +76,7 @@ def _collect_experience(
 
 
 def _batch_loss(
-    model: SnakeWorldModel,
+    model: CatWorldModel,
     batch: dict[str, torch.Tensor],
     indices: torch.Tensor,
 ) -> torch.Tensor:
@@ -95,7 +95,7 @@ def _batch_loss(
 
 
 def _train_epoch(
-    model: SnakeWorldModel,
+    model: CatWorldModel,
     batch: dict[str, torch.Tensor],
     indices: torch.Tensor,
     optimizer: torch.optim.Optimizer,
@@ -120,7 +120,7 @@ def _train_epoch(
 
 
 def _validation_loss(
-    model: SnakeWorldModel,
+    model: CatWorldModel,
     batch: dict[str, torch.Tensor],
     indices: torch.Tensor,
     batch_size: int,
@@ -176,7 +176,7 @@ def main() -> None:
             "cuda" if torch.cuda.is_available() else "cpu"
         )
     )
-    config = Snake3DConfig()
+    config = CatMouseConfig()
     experience = _collect_experience(config, args.steps, args.seed)
     batch = {
         name: torch.from_numpy(values).to(device)
@@ -191,7 +191,7 @@ def main() -> None:
     if train_indices.numel() == 0:
         parser.error("training split is empty; increase --steps or lower --validation-split")
 
-    model = SnakeWorldModel(config, args.latent_dim, args.hidden_dim).to(device)
+    model = CatWorldModel(config, args.latent_dim, args.hidden_dim).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate)
     shuffle_generator = torch.Generator().manual_seed(args.seed + 2)
     validation_loss = float("nan")

@@ -1,0 +1,200 @@
+[
+ {
+  "name": "E1下7m",
+  "plan": "spin 6.283; navif 0 -7; spin 6.283; steer auto",
+  "mouse": null,
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.6133333333333333,
+  "wins": 184,
+  "never_saw": 0.2733333333333333,
+  "saw_but_lost": 0.11333333333333333,
+  "first_visible_median_seen": 15.5,
+  "first_visible_p90_seen": 89.30000000000001,
+  "steps_mean_win": 152.8858695652174,
+  "collisions_mean": 2.1066666666666665,
+  "nav_replans_mean": 0.4866666666666667,
+  "mouse_quadrant_when_lost": {
+   "右上": 32,
+   "左上": 37,
+   "左下": 29,
+   "右下": 18
+  },
+  "block_entered_games": 143,
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-3,+6)": 5,
+   "(+6,+2)": 3,
+   "(-5,+3)": 3,
+   "(+0,+6)": 3
+  },
+  "mouse_dist_center_median_never_saw": 6.931277886079984
+ },
+ {
+  "name": "E2右下(3,-7)",
+  "plan": "spin 6.283; navif 3 -7; spin 6.283; steer auto",
+  "mouse": null,
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.6366666666666667,
+  "wins": 191,
+  "never_saw": 0.31333333333333335,
+  "saw_but_lost": 0.05,
+  "first_visible_median_seen": 14.5,
+  "first_visible_p90_seen": 74.5,
+  "steps_mean_win": 155.66492146596858,
+  "collisions_mean": 2.14,
+  "nav_replans_mean": 0.48333333333333334,
+  "mouse_quadrant_when_lost": {
+   "右上": 31,
+   "左上": 38,
+   "左下": 28,
+   "右下": 12
+  },
+  "block_entered_games": 143,
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-8,-8)": 5,
+   "(-3,+6)": 5,
+   "(-8,-6)": 3,
+   "(+6,+2)": 3
+  },
+  "mouse_dist_center_median_never_saw": 7.57129082946622
+ },
+ {
+  "name": "E3(-1,-7)",
+  "plan": "spin 6.283; navif -1 -7; spin 6.283; steer auto",
+  "mouse": null,
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.6166666666666667,
+  "wins": 185,
+  "never_saw": 0.2866666666666667,
+  "saw_but_lost": 0.09666666666666666,
+  "first_visible_median_seen": 15.0,
+  "first_visible_p90_seen": 87.0,
+  "steps_mean_win": 153.82162162162163,
+  "collisions_mean": 1.5066666666666666,
+  "nav_replans_mean": 0.49666666666666665,
+  "mouse_quadrant_when_lost": {
+   "右上": 33,
+   "左上": 36,
+   "左下": 27,
+   "右下": 19
+  },
+  "block_entered_games": 143,
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-3,+6)": 5,
+   "(+6,+2)": 3,
+   "(-5,+3)": 3,
+   "(+6,-2)": 3
+  },
+  "mouse_dist_center_median_never_saw": 7.086672501903552
+ },
+ {
+  "name": "E4两站(-5)→(-4,-6)",
+  "plan": "spin 6.283; navif 0 -5; navif -4 -6; spin 6.283; steer auto",
+  "mouse": null,
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.6133333333333333,
+  "wins": 184,
+  "never_saw": 0.2733333333333333,
+  "saw_but_lost": 0.11333333333333333,
+  "first_visible_median_seen": 15.5,
+  "first_visible_p90_seen": 103.60000000000002,
+  "steps_mean_win": 152.91304347826087,
+  "collisions_mean": 2.2066666666666666,
+  "nav_replans_mean": 0.9466666666666667,
+  "mouse_quadrant_when_lost": {
+   "右上": 27,
+   "左上": 34,
+   "左下": 28,
+   "右下": 27
+  },
+  "block_entered_games": 143,
+  "never_seen_clusters_1p6m": {
+   "(-8,+6)": 5,
+   "(-3,+6)": 5,
+   "(-6,+5)": 5,
+   "(+6,+2)": 3,
+   "(-5,+3)": 3,
+   "(+6,-2)": 3
+  },
+  "mouse_dist_center_median_never_saw": 7.58710620471148
+ },
+ {
+  "name": "E5两站→(-3,-7)",
+  "plan": "spin 6.283; navif 0 -5; navif -3 -7; spin 6.283; steer auto",
+  "mouse": null,
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.6133333333333333,
+  "wins": 184,
+  "never_saw": 0.2733333333333333,
+  "saw_but_lost": 0.11333333333333333,
+  "first_visible_median_seen": 15.5,
+  "first_visible_p90_seen": 103.60000000000002,
+  "steps_mean_win": 152.9076086956522,
+  "collisions_mean": 2.2,
+  "nav_replans_mean": 0.9466666666666667,
+  "mouse_quadrant_when_lost": {
+   "右上": 27,
+   "左上": 34,
+   "左下": 28,
+   "右下": 27
+  },
+  "block_entered_games": 143,
+  "never_seen_clusters_1p6m": {
+   "(-8,+6)": 5,
+   "(-3,+6)": 5,
+   "(-6,+5)": 5,
+   "(+6,+2)": 3,
+   "(-5,+3)": 3,
+   "(+6,-2)": 3
+  },
+  "mouse_dist_center_median_never_saw": 7.58710620471148
+ },
+ {
+  "name": "E6两站→(4,-7)",
+  "plan": "spin 6.283; navif 0 -5; navif 4 -7; spin 6.283; steer auto",
+  "mouse": null,
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.6133333333333333,
+  "wins": 184,
+  "never_saw": 0.3233333333333333,
+  "saw_but_lost": 0.06333333333333334,
+  "first_visible_median_seen": 14.0,
+  "first_visible_p90_seen": 68.0,
+  "steps_mean_win": 153.16304347826087,
+  "collisions_mean": 1.91,
+  "nav_replans_mean": 0.91,
+  "mouse_quadrant_when_lost": {
+   "右上": 31,
+   "左上": 38,
+   "左下": 31,
+   "右下": 16
+  },
+  "block_entered_games": 143,
+  "never_seen_clusters_1p6m": {
+   "(-6,+5)": 6,
+   "(-8,+6)": 5,
+   "(-8,-8)": 5,
+   "(-3,+6)": 5,
+   "(-8,-6)": 3,
+   "(+6,+2)": 3
+  },
+  "mouse_dist_center_median_never_saw": 7.474879725247029
+ }
+]

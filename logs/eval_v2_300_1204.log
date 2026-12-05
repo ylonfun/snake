@@ -1,0 +1,29 @@
+跳过不兼容的旧候选基因 D:\Duobao-workpalce\NN-net-learn\snake-main\artifacts\evolution_catmouse\best_genome.npz: genome is incompatible with the environment configuration: genome obs_dim=33, expected 19. Genomes saved before 2026-11-24 used the old 32-dim all-seeing observation and the 0.44 m mouse; re-run `python -m snake3d.evolve` to regenerate it.
+跳过不兼容的旧候选基因 D:\Duobao-workpalce\NN-net-learn\snake-main\artifacts\coevolution_catmouse\cat_best_genome.npz: genome is incompatible with the environment configuration: genome obs_dim=33, expected 19. Genomes saved before 2026-11-24 used the old 32-dim all-seeing observation and the 0.44 m mouse; re-run `python -m snake3d.evolve` to regenerate it.
+跳过不兼容的旧候选基因 D:\Duobao-workpalce\NN-net-learn\snake-main\artifacts\evolution_catmouse\best_genome.npz: genome is incompatible with the environment configuration: genome obs_dim=33, expected 19. Genomes saved before 2026-11-24 used the old 32-dim all-seeing observation and the 0.44 m mouse; re-run `python -m snake3d.evolve` to regenerate it.
+跳过不兼容的旧候选基因 D:\Duobao-workpalce\NN-net-learn\snake-main\artifacts\coevolution_catmouse\cat_best_genome.npz: genome is incompatible with the environment configuration: genome obs_dim=33, expected 19. Genomes saved before 2026-11-24 used the old 32-dim all-seeing observation and the 0.44 m mouse; re-run `python -m snake3d.evolve` to regenerate it.
+跳过不兼容的旧候选基因 D:\Duobao-workpalce\NN-net-learn\snake-main\artifacts\evolution_catmouse\best_genome.npz: genome is incompatible with the environment configuration: genome obs_dim=33, expected 19. Genomes saved before 2026-11-24 used the old 32-dim all-seeing observation and the 0.44 m mouse; re-run `python -m snake3d.evolve` to regenerate it.
+跳过不兼容的旧候选基因 D:\Duobao-workpalce\NN-net-learn\snake-main\artifacts\coevolution_catmouse\cat_best_genome.npz: genome is incompatible with the environment configuration: genome obs_dim=33, expected 19. Genomes saved before 2026-11-24 used the old 32-dim all-seeing observation and the 0.44 m mouse; re-run `python -m snake3d.evolve` to regenerate it.
+跳过不兼容的旧候选基因 D:\Duobao-workpalce\NN-net-learn\snake-main\artifacts\evolution_catmouse\best_genome.npz: genome is incompatible with the environment configuration: genome obs_dim=33, expected 19. Genomes saved before 2026-11-24 used the old 32-dim all-seeing observation and the 0.44 m mouse; re-run `python -m snake3d.evolve` to regenerate it.
+跳过不兼容的旧候选基因 D:\Duobao-workpalce\NN-net-learn\snake-main\artifacts\coevolution_catmouse\cat_best_genome.npz: genome is incompatible with the environment configuration: genome obs_dim=33, expected 19. Genomes saved before 2026-11-24 used the old 32-dim all-seeing observation and the 0.44 m mouse; re-run `python -m snake3d.evolve` to regenerate it.
+跳过不兼容的旧候选基因 D:\Duobao-workpalce\NN-net-learn\snake-main\artifacts\evolution_catmouse\best_genome.npz: genome is incompatible with the environment configuration: genome obs_dim=33, expected 19. Genomes saved before 2026-11-24 used the old 32-dim all-seeing observation and the 0.44 m mouse; re-run `python -m snake3d.evolve` to regenerate it.
+跳过不兼容的旧候选基因 D:\Duobao-workpalce\NN-net-learn\snake-main\artifacts\coevolution_catmouse\cat_best_genome.npz: genome is incompatible with the environment configuration: genome obs_dim=33, expected 19. Genomes saved before 2026-11-24 used the old 32-dim all-seeing observation and the 0.44 m mouse; re-run `python -m snake3d.evolve` to regenerate it.
+跳过不兼容的旧候选基因 D:\Duobao-workpalce\NN-net-learn\snake-main\artifacts\evolution_catmouse\best_genome.npz: genome is incompatible with the environment configuration: genome obs_dim=33, expected 19. Genomes saved before 2026-11-24 used the old 32-dim all-seeing observation and the 0.44 m mouse; re-run `python -m snake3d.evolve` to regenerate it.
+跳过不兼容的旧候选基因 D:\Duobao-workpalce\NN-net-learn\snake-main\artifacts\coevolution_catmouse\cat_best_genome.npz: genome is incompatible with the environment configuration: genome obs_dim=33, expected 19. Genomes saved before 2026-11-24 used the old 32-dim all-seeing observation and the 0.44 m mouse; re-run `python -m snake3d.evolve` to regenerate it.
+  还在跑：5 个策略未完成，已用时 20 秒
+  [1/5] 解析追击(看得见才追)：胜率 53.3%（160/300），已用时 28 秒
+  [2/5] 指定猫基因(evolution_catmodel_v2/naive_best_genome.npz)：胜率 55.0%（165/300），已用时 30 秒
+  [3/5] 内置追捕本能：胜率 53.7%（161/300），已用时 30 秒
+  [4/5] 进化猫(evolution_catmodel_v2)：胜率 52.7%（158/300），已用时 30 秒
+  [5/5] 随机动作：胜率 1.0%（3/300），已用时 33 秒
+共 5 个策略 × 300 局，并行 5 个进程，用时 33 秒
+
+策略                                           胜率      赢局均步     均步(含输)       看见老鼠占比     碰撞
+--------------------------------------------------------------------------------------------
+解析追击(看得见才追)                                0.53     162.4      198.6         0.27    4.3
+内置追捕本能                                     0.54     169.2      202.0         0.28    5.9
+随机动作                                       0.01     178.3      239.4         0.15    3.9
+进化猫(evolution_catmodel_v2)                 0.53     174.4      205.5         0.33   12.4
+指定猫基因(evolution_catmodel_v2/naive_best_genome.npz)   0.55     165.1      198.8         0.28    1.5
+
+报告已写入 artifacts\catmouse_report.json

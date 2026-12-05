@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Snake3D 追鼠实验看板</title>
+<title>猫抓老鼠 3D 实验看板</title>
 <style>
 :root{
   --bg:#f5f6f8;--panel:#ffffff;--panel2:#fafbfc;--text:#1b2028;--muted:#5f6b7a;
@@ -23,149 +23,97 @@ header{margin-bottom:22px}
 h1{margin:0 0 4px;font-size:24px;font-weight:600;letter-spacing:.2px}
 .sub{color:var(--muted);font-size:13px}
 h2{margin:0 0 14px;font-size:16px;font-weight:600}
+h3{margin:24px 0 10px;font-size:14px;font-weight:600}
+h3:first-child{margin-top:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
 .verdict{border-left:4px solid var(--warn);background:var(--warnbg);border-radius:8px;
-  padding:14px 18px;margin-bottom:18px;font-size:14px}
+  padding:14px 18px;margin-bottom:18px}
 .verdict strong{font-weight:600}
 .grid{display:grid;gap:12px}
-.phases{grid-template-columns:repeat(4,1fr)}
-.phase{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
-.phase .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.phase .name{font-weight:600;font-size:13px}
-.phase .state{color:var(--muted);font-size:12px;margin-top:2px}
-.phase .note{color:var(--muted);font-size:12px;margin-top:8px}
-.done .dot{background:var(--good)}.partial .dot{background:var(--warn)}.todo .dot{background:var(--muted)}
 .kpis{grid-template-columns:repeat(4,1fr)}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
 .kpi .label{color:var(--muted);font-size:12px}
 .kpi .value{font-size:24px;font-weight:600;line-height:1.25;margin-top:2px}
 .kpi .hint{color:var(--muted);font-size:12px;margin-top:2px}
-.bar-row{display:grid;grid-template-columns:210px 1fr 84px;gap:12px;align-items:center;
-  padding:5px 0;font-size:13px}
-.bar-label{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar-track{height:16px;background:var(--panel2);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
-.bar-fill{height:100%;width:var(--w);border-radius:3px}
-.bar-value{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
-.tone-good .bar-fill{background:var(--good)}.tone-mid .bar-fill{background:var(--mid)}
-.tone-warn .bar-fill{background:var(--warn)}.tone-bad .bar-fill{background:var(--bad)}
-.bar-fill.empty{background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px);width:100%}
-.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px}
+.chip b{font-weight:600;margin-right:6px}
+.chip span{color:var(--muted)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:12px}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.name{font-weight:600}
+.detail{color:var(--muted);font-size:12px;font-weight:400;margin-left:6px}
+table.gen th .detail{display:block;margin-left:0}
+table.gen td.name .detail{display:block;margin-left:2px;max-width:300px;white-space:normal}
+.rate{min-width:200px}
+.rate-track{display:flex;align-items:center;gap:10px}
+.bar{flex:1;min-width:70px;height:14px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);background:var(--good);border-radius:3px}
+.bar.ref i{background:var(--mid)}
+.se{color:var(--muted);font-weight:400}
+.empty{color:var(--muted);padding:8px 0}
+.charts{grid-template-columns:1fr 1fr}
 .chart-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .chart-note{color:var(--muted);font-size:12px;margin-top:6px}
 svg{width:100%;height:auto;display:block}
-.findings{grid-template-columns:repeat(2,1fr)}
-.finding{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
-.finding .t{font-weight:600;font-size:13px;margin-bottom:4px}
-.finding .d{color:var(--muted);font-size:13px}
-.issues{margin:0;padding-left:20px}
-.issues li{margin:6px 0}
-.next{grid-template-columns:repeat(3,1fr)}
-.option{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
-.option .t{font-weight:600;font-size:13px}
-.option .d{color:var(--muted);font-size:12px;margin-top:4px}
-.option.recommended{border-color:var(--good);background:var(--goodbg)}
-.tag{display:inline-block;font-size:11px;color:var(--good);border:1px solid var(--good);
-  border-radius:20px;padding:0 8px;margin-left:6px;vertical-align:1px}
+ul.issues{margin:0;padding-left:20px}
+ul.issues li{margin:8px 0}
 pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;
   overflow-x:auto;font:12px/1.7 ui-monospace,Consolas,monospace;color:var(--text)}
 code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
   font:12px ui-monospace,Consolas,monospace}
-.live{border:1px solid var(--good);background:var(--goodbg);border-radius:10px;padding:14px;margin-bottom:12px}
-.live .t{font-weight:600;margin-bottom:4px}
 footer{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
-@media (max-width:860px){
-  .phases,.kpis,.findings,.next,.charts{grid-template-columns:1fr 1fr}
-  .bar-row{grid-template-columns:150px 1fr 72px}
-}
-@media (max-width:560px){
-  .phases,.kpis,.findings,.next,.charts{grid-template-columns:1fr}
-}
+@media (max-width:860px){.kpis,.charts{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.kpis,.charts{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
-<header>
-<h1>Snake3D 追鼠实验看板</h1>
-<div class="sub">生成于 2026-11-23 22:26 · 数据源：eval_pursuit / evolve / PPO / mpc_probe · 观测 32 维 · 动作 2 维</div>
-</header>
-<div class="verdict" style="border-left-color:var(--good)"><strong>结论：</strong>身体控制已从「开环正弦 + 无阻尼关节」换成<strong>沿头部轨迹的主动跟随</strong>：直线行进时各节横向速度 0.000 m/s（原来 2.08），不再有惯性甩尾。当前最快策略首次捕获 <strong>44.7 步</strong>（本能 63.0 步），验收线已达成。</div>
-<section class="card"><h2>执行阶段</h2><div class="grid phases">
-<div class="phase done"><div class="name"><span class="dot"></span>0 · git 快照</div><div class="state">完成</div><div class="note">多个提交，任何改动可回退</div></div>
-<div class="phase done"><div class="name"><span class="dot"></span>1a · 几何观测</div><div class="state">完成（未提速）</div><div class="note">观测 26 → 32 维；信息对了，但物理拖死</div></div>
-<div class="phase done"><div class="name"><span class="dot"></span>1b · 物理修正</div><div class="state">完成</div><div class="note">首次捕获 185.9 → 63.0 步</div></div>
-<div class="phase done"><div class="name"><span class="dot"></span>1c · 身体主动控制</div><div class="state">完成</div><div class="note">甩尾归零；转向伺服 kv 10 → 20 解锁障碍卡死</div></div>
-<div class="phase partial"><div class="name"><span class="dot"></span>2 · 下一步</div><div class="state">待定</div><div class="note">重训一版适配新身体；碰撞仍偏高</div></div>
-</div></section>
-<section class="card"><h2>关键数字</h2><div class="grid kpis">
-<div class="kpi"><div class="label">当前最优</div><div class="value">44.7 步</div><div class="hint">进化基因（路径跟随） · 10 局</div></div>
-<div class="kpi"><div class="label">验收线</div><div class="value">&lt; 160 步</div><div class="hint">已达成 · 超出 115.3 步</div></div>
-<div class="kpi"><div class="label">尾部横向速度</div><div class="value">2.08 → 0.000</div><div class="hint">m/s · 直线行进，越小越不甩</div></div>
-<div class="kpi"><div class="label">直线速度</div><div class="value">1.80 m/s</div><div class="hint">指令 1.8 · 已发挥 100%</div></div>
-</div></section>
-<section class="card"><h2>身体控制：从「链条」到「蛇」</h2><div class="grid findings">
-<div class="finding"><div class="t">修正前：无阻尼开环摆动</div><div class="d">7 个关节阻尼为 0、只喂正弦目标，身体像一节无动力的链条：直线行进时各节横向速度 2.08 m/s（头部前进只有 1.66 m/s），尾部与头部速度夹角 38.6°。转向后松舵，朝向还会被尾巴推着继续转 118°。</div></div>
-<div class="finding"><div class="t">修正后：沿轨迹主动跟随（Follow-the-Leader）</div><div class="d">每个物理子步记录头部轨迹，第 i 节按弧长落后 i×节长，关节伺服把身体压到这条轨迹上。这是文献里的 Follow-the-Leader（Choset &amp; Henning, J. Aerospace Eng. 12(2):65–73, 1999）。直线时各节横向速度 0.000 m/s、关节角全为 0；转弯时身体沿头刚走过的弧线跟随，不会反向甩出。</div></div>
-<div class="finding"><div class="t">参考路径平滑：白拿的碰撞收益</div><div class="d">对参考轨迹做窗口 3 滑动平均（文献里常见的路径低通），10 局同口径：首次捕获 44.9→44.7，均捕获 3.80→4.50，碰撞 138.5→90.4（−28%）；窗口 9 反而退化到 55.2 步。默认取 3。</div></div>
-<div class="finding"><div class="t">顺带修掉一个死锁</div><div class="d">身体贴死后，头部顶到障碍会因转向力矩不足（9 N·m）被锁死：100 步只转 0.33 rad、头速 0.00。转向伺服 kv 10 → 20 后解锁，卡死局从 2/10 降到 0/20；30 以上会数值发散，20 是稳定上限。</div></div>
-<div class="finding"><div class="t">时长上限已移除</div><div class="d"><code>max_episode_steps</code> 默认改为 0 = 环境不再按步数截断回合；实时演示可以一直跑。只有评测/训练脚本显式给的「测量窗口」还会截断，那是为了能算出指标，不是游戏规则。</div></div>
-</div></section>
-<section class="card"><h2>上一轮：物理修正（历史对照）</h2><div class="grid findings">
-<div class="finding"><div class="t">修正前</div><div class="d">每节 26.2 kg（全身约 211 kg）· 关节 ±2 N·m / kp 5 · 直线 0.431 m/s · 本能首次 185.9 步</div></div>
-<div class="finding"><div class="t">修正后</div><div class="d">每节 1.3 kg（全身约 10 kg）· 关节 ±10 N·m / kp 20 · 直线 1.631 m/s · 本能首次 63.0 步</div></div>
-<div class="finding"><div class="t">为什么之前所有策略都失败</div><div class="d">老鼠逃跑 0.70 m/s，而蛇实际只有 0.43 m/s —— 不是策略不聪明，是物理上追不上。之前把 max_speed 从 1.2 调到 1.8 只改了指令，没改实际速度。</div></div>
-<div class="finding"><div class="t">身体摆动对推进没有贡献</div><div class="d">振幅 0 → 0.8 全部扫过，速度完全不变（0.431 m/s）；摆动只增加跟踪误差与甩尾。因此体波振幅从 0.55 降到 0.15，只保留视觉波动。</div></div>
-</div></section>
-<section class="card"><h2>首次捕获步数（越小越快）</h2>
-<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">进化基因（路径跟随）</div><div class="bar-track"><div class="bar-fill" style="--w:37.2%"></div></div><div class="bar-value">44.7</div></div>
-<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">oracle 解析追击</div><div class="bar-track"><div class="bar-fill" style="--w:38.8%"></div></div><div class="bar-value">46.5</div></div>
-<div class="bar-row tone-good"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">内置追食本能</div><div class="bar-track"><div class="bar-fill" style="--w:42.7%"></div></div><div class="bar-value">51.2</div></div>
-<div class="legend"><span>绿 ≤190 · 蓝 ≤210 · 橙 &gt;210 · 灰条 = 未学会</span></div>
-</section>
-<section class="card"><h2>碰撞次数（越低越安全）</h2>
-<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">进化基因（路径跟随）</div><div class="bar-track"><div class="bar-fill" style="--w:60.3%"></div></div><div class="bar-value">90.4</div></div>
-<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">内置追食本能</div><div class="bar-track"><div class="bar-fill" style="--w:81.9%"></div></div><div class="bar-value">122.8</div></div>
-<div class="bar-row tone-mid"><div class="bar-label" title="eval_pursuit（路径跟随） · 10 局">oracle 解析追击</div><div class="bar-track"><div class="bar-fill" style="--w:96.4%"></div></div><div class="bar-value">144.6</div></div>
-<div class="legend"><span>碰撞降低并不等于更快：安全层把碰撞 44.4 降到 24.3，首次捕获反而 185.9 变 190.0。</span></div>
-</section>
+<header><h1>猫抓老鼠 3D 实验看板</h1>
+<div class="sub">生成于 2026-12-04 19:02 · 数据源：eval_pursuit / evolve / coevolve · 观测 19 维 · 动作 2 维</div></header>
+<div class="verdict" style="border-left-color:var(--good)"><strong>结论：</strong>对手为脚本鼠、300 局一组：内置追捕本能的猫胜率是 <strong>62.3%</strong>；最好的训练猫「进化猫·巡游」是 <strong>75.3%</strong>，高出 <strong>13 个百分点</strong>，超过噪声范围（±7），这个差距可信。注意：「巡游搜索·本能追击」（看不见鼠时用巡游搜索脚本，看见后仍是手写本能）也是 <strong>75.0%</strong>——训练猫高出的部分来自搜索脚本，不是权重；权重的作用体现在赢局均步 160 对 165、碰撞 0.4 对 0.8 次/局。共进化入选的鼠（第 9 代）对同一只本能猫的存活率是 <strong>83.3%</strong>，脚本鼠是 37.7%（都是 300 局重测）。</div>
+<section class="card"><h2>规则（下面所有数字都是这一套规则下量的）</h2><div class="chips"><div class="chip"><b>回合</b><span>240 步 × 0.1 秒 = 24 秒；抓到 = 猫胜，到时没抓到 = 鼠胜</span></div><div class="chip"><b>准备阶段</b><span>前 96 步（40%）：猫不能动，鼠可以先跑开</span></div><div class="chip"><b>猫的视野</b><span>120° / 8 米；身后和墙后看不见</span></div><div class="chip"><b>鼠的视野</b><span>270° / 6 米，正后方是盲区；猫跑出视野后还会朝原方向逃 2 秒</span></div><div class="chip"><b>猫速</b><span>1.8 米/秒</span></div><div class="chip"><b>鼠速</b><span>0.7 米/秒</span></div><div class="chip"><b>捕获距离</b><span>猫头离鼠 22 厘米以内</span></div><div class="chip"><b>巢穴</b><span>猫进不去；鼠在里面最多待 5 秒，出来 5 秒后才能再进</span></div><div class="chip"><b>地图</b><span>catmouse_v1</span></div><div class="chip"><b>观测 / 动作</b><span>猫 19 维 / 2 维（转向、油门）</span></div></div></section>
+<section class="card"><h2>关键数字</h2><div class="grid kpis"><div class="kpi"><div class="label">最好的训练猫</div><div class="value">75.3%</div><div class="hint">进化猫·巡游，对脚本鼠，300 局</div></div><div class="kpi"><div class="label">内置追捕本能</div><div class="value">62.3%</div><div class="hint">手写规则，没有学习成分，用来当及格线</div></div><div class="kpi"><div class="label">只训猫的入选代</div><div class="value">第 25 代</div><div class="hint">训练末 100 局重评抓到率 63.0%（旧规则选第 25 代，重评只有 63.0%）</div></div><div class="kpi"><div class="label">共进化的入选代</div><div class="value">猫 12 / 鼠 9</div><div class="hint">入选鼠对本能猫存活率 62.5%（训练时 40 局）</div></div></div></section>
+<section class="card"><h2>猫胜率（对手 = 脚本鼠，同一只鼠，各行可直接比较）</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>猫的策略</th><th class="n">局数</th><th>猫胜率（± 标准误，百分点）</th><th class="n">赢局平均步数</th><th class="n">碰撞 / 局</th><th class="n">看得见鼠的时间</th></tr></thead>
+<tbody><tr title="解析追击(看得见才追)"><td class="name">解析追击<span class="detail">看得见才追</span></td><td class="n">300</td><td class="rate"><div class="rate-track"><div class="bar ref"><i style="--w:62.7%"></i></div><span>62.7% <span class="se">± 2.8</span></span></div></td><td class="n">162.2 步</td><td class="n">3.9</td><td class="n">27%</td></tr>
+<tr title="内置追捕本能"><td class="name">内置追捕本能</td><td class="n">300</td><td class="rate"><div class="rate-track"><div class="bar ref"><i style="--w:62.3%"></i></div><span>62.3% <span class="se">± 2.8</span></span></div></td><td class="n">167.7 步</td><td class="n">5.9</td><td class="n">29%</td></tr>
+<tr title="巡游搜索·本能追击"><td class="name">巡游搜索·本能追击</td><td class="n">300</td><td class="rate"><div class="rate-track"><div class="bar ref"><i style="--w:75.0%"></i></div><span>75.0% <span class="se">± 2.5</span></span></div></td><td class="n">165.5 步</td><td class="n">0.8</td><td class="n">32%</td></tr>
+<tr title="随机动作"><td class="name">随机动作</td><td class="n">300</td><td class="rate"><div class="rate-track"><div class="bar ref"><i style="--w:1.5%"></i></div><span>0.7% <span class="se">± 0.5</span></span></div></td><td class="n">165.5 步</td><td class="n">4.0</td><td class="n">15%</td></tr>
+<tr title="进化猫·巡游(evolution_catmodel_v2)"><td class="name">进化猫·巡游<span class="detail">evolution_catmodel_v2</span></td><td class="n">300</td><td class="rate"><div class="rate-track"><div class="bar"><i style="--w:75.3%"></i></div><span>75.3% <span class="se">± 2.5</span></span></div></td><td class="n">159.6 步</td><td class="n">0.4</td><td class="n">30%</td></tr>
+<tr title="共进化猫(coevolution_catmodel_v2)"><td class="name">共进化猫<span class="detail">coevolution_catmodel_v2</span></td><td class="n">300</td><td class="rate"><div class="rate-track"><div class="bar"><i style="--w:75.3%"></i></div><span>75.3% <span class="se">± 2.5</span></span></div></td><td class="n">159.9 步</td><td class="n">0.4</td><td class="n">30%</td></tr></tbody>
+</table></div>
+<div class="chart-note">胜率 = 这组局里猫在时限内抓到老鼠的比例。「赢局平均步数」只统计抓到的那几局，越小越快。± 后面是标准误：300 局、胜率在 50% 附近时约 3 个百分点。</div></section>
 <section class="card"><h2>训练曲线</h2><div class="grid charts">
-<div><div class="chart-title">进化：逐代首次捕获步数</div>
-<svg viewBox="0 0 520 170" role="img"><line x1="42" y1="14.0" x2="506" y2="14.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="18.0" text-anchor="end" font-size="10" fill="var(--muted)">229</text><line x1="42" y1="46.5" x2="506" y2="46.5" stroke="var(--line)" stroke-width="1"/><text x="36" y="50.5" text-anchor="end" font-size="10" fill="var(--muted)">197</text><line x1="42" y1="79.0" x2="506" y2="79.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="83.0" text-anchor="end" font-size="10" fill="var(--muted)">164</text><line x1="42" y1="111.5" x2="506" y2="111.5" stroke="var(--line)" stroke-width="1"/><text x="36" y="115.5" text-anchor="end" font-size="10" fill="var(--muted)">132</text><line x1="42" y1="144.0" x2="506" y2="144.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="148.0" text-anchor="end" font-size="10" fill="var(--muted)">100</text><polyline points="42.0,34.2 84.2,144.0 126.4,144.0 168.5,79.1 210.7,93.5 252.9,144.0 295.1,144.0 337.3,144.0 379.5,115.5 421.6,54.6 463.8,102.3 506.0,144.0" fill="none" stroke="var(--good)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="506.0" cy="144.0" r="3" fill="var(--good)"/><text x="476.0" y="138.0" font-size="11" fill="var(--good)">63</text><polyline points="42.0,127.0 66.4,144.0 90.8,144.0 115.3,144.0 139.7,143.6 164.1,144.0 188.5,130.5 212.9,128.7 237.4,56.0 261.8,142.4 286.2,130.1 310.6,144.0 335.1,144.0 359.5,36.8 383.9,95.5 408.3,108.1 432.7,125.6 457.2,144.0 481.6,144.0 506.0,89.7" fill="none" stroke="var(--mid)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="506.0" cy="89.7" r="3" fill="var(--mid)"/><text x="476.0" y="83.7" font-size="11" fill="var(--mid)">154</text></svg>
-<div class="legend"><span><i style="background:var(--good)"></i>路径跟随 + 强转向</span><span><i style="background:var(--mid)"></i>旧物理</span></div>
-<div class="chart-note">每组 12 代、种群 24。路径跟随版从 128 步波动到 53 步，最终末代 106 步；中间代出现过 53 步的个体，但 evolve 每代覆盖存档，没保留全局最优。</div></div>
-<div><div class="chart-title">PPO：评估成功率</div>
-<svg viewBox="0 0 520 170" role="img"><line x1="42" y1="14.0" x2="506" y2="14.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="18.0" text-anchor="end" font-size="10" fill="var(--muted)">1.0</text><line x1="42" y1="46.5" x2="506" y2="46.5" stroke="var(--line)" stroke-width="1"/><text x="36" y="50.5" text-anchor="end" font-size="10" fill="var(--muted)">0.8</text><line x1="42" y1="79.0" x2="506" y2="79.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="83.0" text-anchor="end" font-size="10" fill="var(--muted)">0.5</text><line x1="42" y1="111.5" x2="506" y2="111.5" stroke="var(--line)" stroke-width="1"/><text x="36" y="115.5" text-anchor="end" font-size="10" fill="var(--muted)">0.2</text><line x1="42" y1="144.0" x2="506" y2="144.0" stroke="var(--line)" stroke-width="1"/><text x="36" y="148.0" text-anchor="end" font-size="10" fill="var(--muted)">0.0</text><polyline points="42.0,144.0 93.6,144.0 145.1,144.0 196.7,144.0 248.2,118.0 299.8,118.0 351.3,118.0 402.9,144.0 454.4,118.0 506.0,118.0" fill="none" stroke="var(--bad)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="506.0" cy="118.0" r="3" fill="var(--bad)"/><text x="476.0" y="112.0" font-size="11" fill="var(--bad)">0.2</text></svg>
-<div class="chart-note">10 次评估（每 10k 步一次）从 0 升到 0.2，100k 步仍未学会稳定追捕。</div></div>
+<div><div class="chart-title">只训猫：逐代评估胜率</div><svg viewBox="0 0 560 210" role="img"><line x1="46" y1="24.0" x2="542" y2="24.0" stroke="var(--line)" stroke-width="1"/><text x="38" y="28.0" text-anchor="end" font-size="10" fill="var(--muted)">100%</text><line x1="46" y1="63.5" x2="542" y2="63.5" stroke="var(--line)" stroke-width="1"/><text x="38" y="67.5" text-anchor="end" font-size="10" fill="var(--muted)">75%</text><line x1="46" y1="103.0" x2="542" y2="103.0" stroke="var(--line)" stroke-width="1"/><text x="38" y="107.0" text-anchor="end" font-size="10" fill="var(--muted)">50%</text><line x1="46" y1="142.5" x2="542" y2="142.5" stroke="var(--line)" stroke-width="1"/><text x="38" y="146.5" text-anchor="end" font-size="10" fill="var(--muted)">25%</text><line x1="46" y1="182.0" x2="542" y2="182.0" stroke="var(--line)" stroke-width="1"/><text x="38" y="186.0" text-anchor="end" font-size="10" fill="var(--muted)">0%</text><text x="46.0" y="202" text-anchor="start" font-size="10" fill="var(--muted)">第 0 代</text><text x="542.0" y="202" text-anchor="end" font-size="10" fill="var(--muted)">第 29 代</text><line x1="473.6" y1="24" x2="473.6" y2="182" stroke="var(--good)" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/><text x="468.6" y="15" text-anchor="end" font-size="11" fill="var(--good)">入选 第 25 代</text><polyline points="46.0,55.6 63.1,71.4 80.2,87.2 97.3,71.4 114.4,87.2 131.5,87.2 148.6,87.2 165.7,39.8 182.8,55.6 199.9,87.2 217.0,71.4 234.1,39.8 251.2,103.0 268.3,71.4 285.4,55.6 302.6,103.0 319.7,134.6 336.8,39.8 353.9,55.6 371.0,103.0 388.1,118.8 405.2,71.4 422.3,103.0 439.4,55.6 456.5,87.2 473.6,39.8 490.7,71.4 507.8,55.6 524.9,71.4 542.0,39.8" fill="none" stroke="var(--good)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46.0" cy="55.6" r="2.4" fill="var(--good)"/><circle cx="63.1" cy="71.4" r="2.4" fill="var(--good)"/><circle cx="80.2" cy="87.2" r="2.4" fill="var(--good)"/><circle cx="97.3" cy="71.4" r="2.4" fill="var(--good)"/><circle cx="114.4" cy="87.2" r="2.4" fill="var(--good)"/><circle cx="131.5" cy="87.2" r="2.4" fill="var(--good)"/><circle cx="148.6" cy="87.2" r="2.4" fill="var(--good)"/><circle cx="165.7" cy="39.8" r="2.4" fill="var(--good)"/><circle cx="182.8" cy="55.6" r="2.4" fill="var(--good)"/><circle cx="199.9" cy="87.2" r="2.4" fill="var(--good)"/><circle cx="217.0" cy="71.4" r="2.4" fill="var(--good)"/><circle cx="234.1" cy="39.8" r="2.4" fill="var(--good)"/><circle cx="251.2" cy="103.0" r="2.4" fill="var(--good)"/><circle cx="268.3" cy="71.4" r="2.4" fill="var(--good)"/><circle cx="285.4" cy="55.6" r="2.4" fill="var(--good)"/><circle cx="302.6" cy="103.0" r="2.4" fill="var(--good)"/><circle cx="319.7" cy="134.6" r="2.4" fill="var(--good)"/><circle cx="336.8" cy="39.8" r="2.4" fill="var(--good)"/><circle cx="353.9" cy="55.6" r="2.4" fill="var(--good)"/><circle cx="371.0" cy="103.0" r="2.4" fill="var(--good)"/><circle cx="388.1" cy="118.8" r="2.4" fill="var(--good)"/><circle cx="405.2" cy="71.4" r="2.4" fill="var(--good)"/><circle cx="422.3" cy="103.0" r="2.4" fill="var(--good)"/><circle cx="439.4" cy="55.6" r="2.4" fill="var(--good)"/><circle cx="456.5" cy="87.2" r="2.4" fill="var(--good)"/><circle cx="473.6" cy="39.8" r="2.4" fill="var(--good)"/><circle cx="490.7" cy="71.4" r="2.4" fill="var(--good)"/><circle cx="507.8" cy="55.6" r="2.4" fill="var(--good)"/><circle cx="524.9" cy="71.4" r="2.4" fill="var(--good)"/><circle cx="542.0" cy="39.8" r="2.4" fill="var(--good)"/></svg><div class="legend"><span><i style="background:var(--good)"></i>猫胜率（对脚本鼠）</span></div><div class="chart-note">共 30 代，每代取当代最好的个体评估 10 局（对脚本鼠）。训练时猫速每局在 1.4–1.8 米/秒里随机取一个，鼠速每局在 0.5–0.7 米/秒里随机取一个。</div></div>
+<div><div class="chart-title">猫鼠共进化：各自对固定基线的成绩</div><svg viewBox="0 0 560 210" role="img"><line x1="46" y1="24.0" x2="542" y2="24.0" stroke="var(--line)" stroke-width="1"/><text x="38" y="28.0" text-anchor="end" font-size="10" fill="var(--muted)">100%</text><line x1="46" y1="63.5" x2="542" y2="63.5" stroke="var(--line)" stroke-width="1"/><text x="38" y="67.5" text-anchor="end" font-size="10" fill="var(--muted)">75%</text><line x1="46" y1="103.0" x2="542" y2="103.0" stroke="var(--line)" stroke-width="1"/><text x="38" y="107.0" text-anchor="end" font-size="10" fill="var(--muted)">50%</text><line x1="46" y1="142.5" x2="542" y2="142.5" stroke="var(--line)" stroke-width="1"/><text x="38" y="146.5" text-anchor="end" font-size="10" fill="var(--muted)">25%</text><line x1="46" y1="182.0" x2="542" y2="182.0" stroke="var(--line)" stroke-width="1"/><text x="38" y="186.0" text-anchor="end" font-size="10" fill="var(--muted)">0%</text><text x="46.0" y="202" text-anchor="start" font-size="10" fill="var(--muted)">第 0 代</text><text x="542.0" y="202" text-anchor="end" font-size="10" fill="var(--muted)">第 19 代</text><line x1="359.3" y1="24" x2="359.3" y2="182" stroke="var(--good)" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/><text x="354.3" y="15" text-anchor="end" font-size="11" fill="var(--good)">入选猫 第 12 代</text><line x1="280.9" y1="24" x2="280.9" y2="182" stroke="var(--mid)" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/><text x="285.9" y="15" text-anchor="start" font-size="11" fill="var(--mid)">入选鼠 第 9 代</text><polyline points="46.0,63.5 72.1,63.5 98.2,59.5 124.3,59.5 150.4,63.5 176.5,63.5 202.6,63.5 228.7,63.5 254.8,59.5 280.9,59.5 307.1,63.5 333.2,63.5 359.3,59.5 385.4,59.5 411.5,63.5 437.6,63.5 463.7,63.5 489.8,63.5 515.9,63.5 542.0,63.5" fill="none" stroke="var(--good)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46.0" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="72.1" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="98.2" cy="59.5" r="2.4" fill="var(--good)"/><circle cx="124.3" cy="59.5" r="2.4" fill="var(--good)"/><circle cx="150.4" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="176.5" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="202.6" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="228.7" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="254.8" cy="59.5" r="2.4" fill="var(--good)"/><circle cx="280.9" cy="59.5" r="2.4" fill="var(--good)"/><circle cx="307.1" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="333.2" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="359.3" cy="59.5" r="2.4" fill="var(--good)"/><circle cx="385.4" cy="59.5" r="2.4" fill="var(--good)"/><circle cx="411.5" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="437.6" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="463.7" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="489.8" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="515.9" cy="63.5" r="2.4" fill="var(--good)"/><circle cx="542.0" cy="63.5" r="2.4" fill="var(--good)"/><polyline points="46.0,118.8 72.1,138.6 98.2,138.6 124.3,103.0 150.4,103.0 176.5,99.0 202.6,99.0 228.7,114.8 254.8,114.8 280.9,83.2 307.1,83.2 333.2,83.2 359.3,83.2 385.4,95.1 411.5,95.1 437.6,95.1 463.7,95.1 489.8,95.1 515.9,95.1 542.0,87.2" fill="none" stroke="var(--mid)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46.0" cy="118.8" r="2.4" fill="var(--mid)"/><circle cx="72.1" cy="138.6" r="2.4" fill="var(--mid)"/><circle cx="98.2" cy="138.6" r="2.4" fill="var(--mid)"/><circle cx="124.3" cy="103.0" r="2.4" fill="var(--mid)"/><circle cx="150.4" cy="103.0" r="2.4" fill="var(--mid)"/><circle cx="176.5" cy="99.0" r="2.4" fill="var(--mid)"/><circle cx="202.6" cy="99.0" r="2.4" fill="var(--mid)"/><circle cx="228.7" cy="114.8" r="2.4" fill="var(--mid)"/><circle cx="254.8" cy="114.8" r="2.4" fill="var(--mid)"/><circle cx="280.9" cy="83.2" r="2.4" fill="var(--mid)"/><circle cx="307.1" cy="83.2" r="2.4" fill="var(--mid)"/><circle cx="333.2" cy="83.2" r="2.4" fill="var(--mid)"/><circle cx="359.3" cy="83.2" r="2.4" fill="var(--mid)"/><circle cx="385.4" cy="95.1" r="2.4" fill="var(--mid)"/><circle cx="411.5" cy="95.1" r="2.4" fill="var(--mid)"/><circle cx="437.6" cy="95.1" r="2.4" fill="var(--mid)"/><circle cx="463.7" cy="95.1" r="2.4" fill="var(--mid)"/><circle cx="489.8" cy="95.1" r="2.4" fill="var(--mid)"/><circle cx="515.9" cy="95.1" r="2.4" fill="var(--mid)"/><circle cx="542.0" cy="87.2" r="2.4" fill="var(--mid)"/><polyline points="46.0,87.2 72.1,71.4 98.2,71.4 124.3,95.1 150.4,99.0 176.5,107.0 202.6,107.0 228.7,95.1 254.8,95.1 280.9,114.8 307.1,118.8 333.2,118.8 359.3,114.8 385.4,110.9 411.5,110.9 437.6,110.9 463.7,110.9 489.8,110.9 515.9,110.9 542.0,118.8" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46.0" cy="87.2" r="2.4" fill="var(--warn)"/><circle cx="72.1" cy="71.4" r="2.4" fill="var(--warn)"/><circle cx="98.2" cy="71.4" r="2.4" fill="var(--warn)"/><circle cx="124.3" cy="95.1" r="2.4" fill="var(--warn)"/><circle cx="150.4" cy="99.0" r="2.4" fill="var(--warn)"/><circle cx="176.5" cy="107.0" r="2.4" fill="var(--warn)"/><circle cx="202.6" cy="107.0" r="2.4" fill="var(--warn)"/><circle cx="228.7" cy="95.1" r="2.4" fill="var(--warn)"/><circle cx="254.8" cy="95.1" r="2.4" fill="var(--warn)"/><circle cx="280.9" cy="114.8" r="2.4" fill="var(--warn)"/><circle cx="307.1" cy="118.8" r="2.4" fill="var(--warn)"/><circle cx="333.2" cy="118.8" r="2.4" fill="var(--warn)"/><circle cx="359.3" cy="114.8" r="2.4" fill="var(--warn)"/><circle cx="385.4" cy="110.9" r="2.4" fill="var(--warn)"/><circle cx="411.5" cy="110.9" r="2.4" fill="var(--warn)"/><circle cx="437.6" cy="110.9" r="2.4" fill="var(--warn)"/><circle cx="463.7" cy="110.9" r="2.4" fill="var(--warn)"/><circle cx="489.8" cy="110.9" r="2.4" fill="var(--warn)"/><circle cx="515.9" cy="110.9" r="2.4" fill="var(--warn)"/><circle cx="542.0" cy="118.8" r="2.4" fill="var(--warn)"/></svg><div class="legend"><span><i style="background:var(--good)"></i>猫胜率（对脚本鼠）</span><span><i style="background:var(--mid)"></i>鼠存活率（对本能猫）</span><span><i style="background:var(--warn)"></i>互搏猫胜率（参考）</span></div><div class="chart-note">偶数代只进化猫、奇数代只进化鼠，所以每条线都是「一方更新、另一方原地重复」的阶梯形；每个点 40 局。训练时猫速每局在 1.4–1.8 米/秒里随机取一个，鼠速每局在 0.5–0.7 米/秒里随机取一个。猫用 CMA-ES（λ 24，看不见鼠时用巡游搜索脚本），鼠用精英 + 高斯变异。</div></div>
 </div></section>
-<section class="card"><h2>关键发现</h2><div class="grid findings">
-<div class="finding"><div class="t">真蛇靠身体控制，不靠惯性</div><div class="d">原来 7 个关节没有阻尼、只喂正弦目标，身体像链条：直线时各节横向速度 2.08 m/s（头部前进 1.66），转向后惯性继续甩。改成沿头部轨迹主动跟随（path-following spine）后降为 0.000。</div></div>
-<div class="finding"><div class="t">身体贴到轨迹上，头速反而更高</div><div class="d">头速 1.66 → 1.80 m/s（指令的 100%）；关节不再无谓摆动，能量都用在前进上。</div></div>
-<div class="finding"><div class="t">贴死后暴露了转向力矩不足</div><div class="d">头部顶住障碍时，steer 的 9 N·m 顶不过接触约束：100 步只转 0.33 rad。kv 10 → 20 后卡死局从 2/10 降到 0/20；30 以上会数值发散。</div></div>
-<div class="finding"><div class="t">旧基因仍可用，重训收益有限</div><div class="d">身体动力学变了，但旧基因在新控制器下 44.9 步、成功率 1.0；按新动力学重训的末代反而 106 步，说明进化噪声比收益大。</div></div>
-</div></section>
-<section class="card"><h2>已知问题</h2><ul class="issues">
-<li><strong>evolve 不保存全局最优</strong>：每代覆盖 <code>best_genome.npz</code>，本次训练中间代出现过 53 步的个体，最终文件是末代（106 步）。这是独立的小 bug。</li>
-<li><strong>碰撞 92~138 次/局</strong>：速度快、转向仍只控根节点；碰撞不影响得分，但会让贴墙动作变慢。</li>
-<li><strong>关节限位 ±0.8 rad</strong>：急 S 弯时目标角会顶到限位，身体跟不上轨迹；放宽到 ±1.2 未带来提升，暂不改。</li>
-<li><strong>训练/评测仍有「测量窗口」</strong>：环境默认不限时长，但 eval/evolve 必须给 400 步窗口才能算出指标。</li>
-<li><strong>旧 26 维 checkpoint 不兼容</strong>：load_genome 会明确报错，需重训。</li>
+<section class="card"><h2>换个速度还灵不灵（泛化）</h2><div class="table-scroll"><table class="gen"><thead><tr><th>猫的策略</th><th class="n">快猫慢鼠<span class="detail">猫 1.8 / 鼠 0.5 米/秒</span></th><th class="n">标称<span class="detail">猫 1.8 / 鼠 0.7 米/秒</span></th><th class="n">中间<span class="detail">猫 1.6 / 鼠 0.6 米/秒</span></th><th class="n">慢猫快鼠<span class="detail">猫 1.4 / 鼠 0.7 米/秒</span></th></tr></thead><tbody><tr><td class="name">内置追捕本能<span class="detail">手写规则，没有训练</span></td><td class="n">48.3% <span class="se">± 6</span></td><td class="n">45.0% <span class="se">± 6</span></td><td class="n">56.7% <span class="se">± 6</span></td><td class="n">51.7% <span class="se">± 6</span></td></tr><tr><td class="name">巡游搜索·本能追击<span class="detail">看不见鼠时巡游搜索脚本，看见后本能追击</span></td><td class="n">63.3% <span class="se">± 6</span></td><td class="n">63.3% <span class="se">± 6</span></td><td class="n">56.7% <span class="se">± 6</span></td><td class="n">56.7% <span class="se">± 6</span></td></tr><tr><td class="name">进化猫（CMA + 巡游搜索）<span class="detail">紧凑猫，随机速度 1.4–1.8 / 0.5–0.7，CMA-ES 30 代，基因只管追击</span></td><td class="n">63.3% <span class="se">± 6</span></td><td class="n">65.0% <span class="se">± 6</span></td><td class="n">63.3% <span class="se">± 6</span></td><td class="n">60.0% <span class="se">± 6</span></td></tr><tr><td class="name">进化猫（记忆 + 搜索项）<span class="detail">紧凑猫，加 9 维漏积分器记忆和适应度里的可见性搜索项，CMA-ES 60 代</span></td><td class="n">55.0% <span class="se">± 6</span></td><td class="n">53.3% <span class="se">± 6</span></td><td class="n">55.0% <span class="se">± 6</span></td><td class="n">50.0% <span class="se">± 6</span></td></tr><tr><td class="name">进化猫（线性，旧 ES）<span class="detail">紧凑猫，随机速度 1.4–1.8 / 0.5–0.7，精英 + 高斯变异 30 代（负结果）</span></td><td class="n">58.3% <span class="se">± 6</span></td><td class="n">60.0% <span class="se">± 6</span></td><td class="n">61.7% <span class="se">± 6</span></td><td class="n">35.0% <span class="se">± 6</span></td></tr><tr><td class="name">共进化猫<span class="detail">对学习型鼠和脚本鼠，练 20 代</span></td><td class="n">63.3% <span class="se">± 6</span></td><td class="n">65.0% <span class="se">± 6</span></td><td class="n">63.3% <span class="se">± 6</span></td><td class="n">58.3% <span class="se">± 6</span></td></tr></tbody></table></div><div class="chart-note">每格 60 局。对手都是同一只脚本鼠；速度是 猫的速度上限 / 鼠的逃跑速度，单位米/秒，从易到难排列。同一列用同一组出生位置，所以左右可以比换速度后掉多少，上下可以比哪只猫更稳。每格的标准误最大约 ±6 个百分点（胜率在 50% 附近时），差距不到它的两倍时别下结论。</div></section>
+<section class="card"><h2>对手换成学习型鼠</h2><div class="table-scroll"><table><thead><tr><th>猫的策略</th><th class="n">局数</th><th>猫胜率（100% − 它 = 鼠存活率）</th><th class="n">赢局平均步数</th><th class="n">碰撞 / 局</th><th class="n">看得见鼠的时间</th></tr></thead><tbody><tr title="本能猫对学习鼠(coevolution_catmodel_v2)"><td class="name">本能猫对学习鼠<span class="detail">coevolution_catmodel_v2</span></td><td class="n">300</td><td class="rate"><div class="rate-track"><div class="bar ref"><i style="--w:16.7%"></i></div><span>16.7% <span class="se">± 2.2</span></span></div></td><td class="n">133.5 步</td><td class="n">7.8</td><td class="n">14%</td></tr>
+<tr title="共进化猫对学习鼠(coevolution_catmodel_v2)"><td class="name">共进化猫对学习鼠<span class="detail">coevolution_catmodel_v2</span></td><td class="n">300</td><td class="rate"><div class="rate-track"><div class="bar ref"><i style="--w:33.7%"></i></div><span>33.7% <span class="se">± 2.7</span></span></div></td><td class="n">150.5 步</td><td class="n">0.9</td><td class="n">17%</td></tr></tbody></table></div><div class="chart-note">这一张表的对手是共进化训练出来的鼠，和上一张不是同一个对手，两表的胜率不能互相比。其中「共进化猫对学习鼠」是互搏：双方胜率此消彼长，只说明它们互相适应到了什么程度，不是进步指标。</div></section>
+<section class="card"><h2>怎么读这些数字</h2><ul class="issues">
+<li><strong>先看噪声</strong>：每组 300 局，胜率在 50% 附近时标准误约 3 个百分点；两行相差不到约 6 个百分点时，不能说谁更强。表里的「±」就是按这个公式算的。</li>
+<li><strong>「入选代」是挑出来的最大值</strong>：训练时每代只评估 10 局，单点标准误最高约 16 个百分点；从几十代里挑最大的一代，训练时看到的数字通常比这里的 300 局重测高（赢家诅咒）。要看真实水平，以本页表格为准。</li>
+<li><strong>对手不同就不能比</strong>：对脚本鼠的几行可以互相比，也可以和内置本能比；对学习型鼠的两行只能自己和自己比。</li>
+<li><strong>线性策略的边界</strong>：猫、鼠都是「观测 × 权重」的线性策略，没有记忆。猫看不见老鼠时没有搜索能力，只能靠持续转向扫视碰运气；「看得见鼠的时间」这一列越低，说明越多时间花在盲目找上。</li>
+<li><strong>速度</strong>：训练默认做速度域随机化（每局在区间里随机取速度），评测固定在标称速度（猫 1.8、鼠 0.7 米/秒），这样不同策略才可比。</li>
 </ul></section>
-<section class="card"><h2>下一步选项</h2><div class="grid next">
-<div class="option recommended"><div class="t">A · 修 evolve 的全局最优保存<span class="tag">推荐</span></div><div class="d">每代把最优基因和历史最优分开存，训练结束保存全局最优；本次已看到 53 步个体被覆盖，修好即可白拿。</div></div>
-<div class="option"><div class="t">B · 把身体自由度交给策略</div><div class="d">当前身体由轨迹跟随算法决定，策略只能通过头部的转向/速度间接影响姿态。若要让策略自己决定步态，可把振幅/相位差作为额外动作维度。</div></div>
-<div class="option"><div class="t">C · 碰撞优化</div><div class="d">把碰撞写进奖励或加安全层；但旧物理下安全层把碰撞 44→24 时反而变慢，需要在新控制器下重新验证。</div></div>
-</div></section>
-<section class="card"><h2>实时演示（随机出生，不是录屏）</h2>
-<div class="live"><div class="t">看过程：每次开局都随机，蛇和老鼠的出生位置都不固定</div><div>运行 <code>python run_snake3d_web.py</code> 后打开 <code>http://127.0.0.1:8010</code>（本页对应服务已带 <code>/dashboard</code>）。默认加载训练权重 <code>best_genome.npz</code>，AI 自动追捕；点「复位」即换一组随机蛇头位置+朝向与老鼠位置。本轮起环境不再有步数上限，演示会一直跑。想对比解析本能：<code>--policy instinct</code>（51.4 步 vs 训练基因 44.9 步）。</div></div>
-<div class="grid findings">
-<div class="finding"><div class="t">随机出生已验证</div><div class="d">10 个 seed：头位置标准差 4.19 / 3.82、朝向随机；蛇身逐节检查，最小净空 0.53 m，不会生成在墙或障碍里。</div></div>
-<div class="finding"><div class="t">训练与评测仍固定出生</div><div class="d">只有演示传 <code>randomize_spawn=True</code>；eval_pursuit / evolve 的默认 reset 仍是 (0,0)，保证成绩可复现。</div></div>
-</div></section>
-<section class="card"><h2>复现命令</h2><pre>python -m snake3d.report                     # 重新生成这个看板
-python -m snake3d.eval_pursuit --games 10 --max-episode-steps 400 \
-  --genome artifacts/evolution_mouse_spine/best_genome.npz
-python -m snake3d.evolve --stage full --generations 12 --population 24 --workers 4 \
-  --save-dir artifacts/evolution_mouse_spine
-python _scratch/mpc_probe.py                  # 短程 MPC 验证（旧物理）
-python run_snake3d_web.py                     # 实时 3D 演示（不限时长，训练权重）
-python run_snake3d_web.py --policy instinct   # 实时演示（解析本能）</pre></section>
-<footer>数据文件：pursuit_spine_report.json · pursuit_ablations.json · evolution_mouse_spine/evolution_metrics.json · ppo_mouse_geo_metrics.json<br>身体控制：路径跟随 + 关节阻尼 0.5 · steer kv 10→20 · 取消开环体波 · max_episode_steps 默认 0（不限时）<br>git：4cf12d0 快照 → 84ceffa 几何观测 → baff812 看板 → 111bcfe 实时演示 → 6403814 物理修正 · 生成器：snake3d/report.py</footer>
+<section class="card"><h2>复现命令（项目根目录）</h2><pre>
+.venv\Scripts\python.exe -m snake3d.eval_pursuit --games 300      # 策略对比：每个策略一个进程并行，约 3 分钟
+
+.venv\Scripts\python.exe -m snake3d.eval_generalization --games 60  # 换速度泛化：4 档 × 4 只猫，约 1 分钟
+
+.venv\Scripts\python.exe -m snake3d.evolve                          # 只训猫，约 15 分钟
+
+.venv\Scripts\python.exe -m snake3d.coevolve                        # 猫鼠共进化，约 5 分钟
+
+.venv\Scripts\python.exe -m snake3d.report                          # 重新生成这个看板
+
+双击项目根目录的「猫抓老鼠.lnk」→「3D 网页演示」                      # 边看边玩
+</pre></section>
+<footer>数据文件：catmouse_report.json · evolution_catmodel_v2/evolution_metrics.json · coevolution_catmodel_v2/coevolution_metrics.json · catmouse_generalization.json<br>git：46b2279（工作区可能有未提交改动）· 生成器：snake3d/report.py</footer>
 </div></body></html>

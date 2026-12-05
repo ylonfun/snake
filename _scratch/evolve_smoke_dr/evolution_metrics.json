@@ -1,0 +1,53 @@
+{
+  "stage": "full",
+  "prey_type": "mouse",
+  "seed": 0,
+  "rules": {
+    "map": "catmouse_v1",
+    "episode_steps": 240,
+    "prep_steps": 96,
+    "fov_deg": 120.0,
+    "view_range": 8.0,
+    "mouse_fov_deg": 270.0,
+    "mouse_view_range": 6.0,
+    "mouse_threat_memory": 2.0,
+    "mouse_alert_distance": 3.0,
+    "mouse_flee_speed": 0.7,
+    "cat_speed": 1.8,
+    "cat_speed_range": [
+      1.4,
+      1.8
+    ],
+    "mouse_speed_range": [
+      0.5,
+      0.7
+    ],
+    "prey_radius": 0.08,
+    "capture_distance": 0.22,
+    "nest_shape": "circle",
+    "nest_max_stay": 5.0,
+    "nest_min_outside": 5.0,
+    "observation_dim": 33
+  },
+  "selected_generation": 1,
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": 8.028027600444887,
+      "mean_fitness": -1.1083173464183051,
+      "eval_success_rate": 0.3333333333333333,
+      "eval_mean_captures": 0.3333333333333333,
+      "eval_mean_first_capture_steps": 195.33333333333334,
+      "eval_mean_collisions": 26.666666666666668
+    },
+    {
+      "generation": 1,
+      "best_fitness": 3.1019989739323814,
+      "mean_fitness": -1.21457669874573,
+      "eval_success_rate": 0.6666666666666666,
+      "eval_mean_captures": 0.6666666666666666,
+      "eval_mean_first_capture_steps": 177.33333333333334,
+      "eval_mean_collisions": 8.0
+    }
+  ]
+}

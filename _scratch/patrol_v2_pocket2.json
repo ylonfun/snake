@@ -1,0 +1,57 @@
+[
+ {
+  "name": "T1-顺时针扫-等舵",
+  "plan": "spin -6.283; steer 0.40",
+  "games": 300,
+  "win_rate": 0.7366666666666667,
+  "wins": 221,
+  "never_saw": 0.15,
+  "first_visible_median_seen": 19.0,
+  "steps_mean_win": 164.76923076923077,
+  "collisions_mean": 1.6066666666666667
+ },
+ {
+  "name": "T2-半圈-西行-3π-回心",
+  "plan": "spin -3.1416; goto -3.5 0; spin 9.4248; goto 0 0; steer 0.40",
+  "games": 300,
+  "win_rate": 0.6233333333333333,
+  "wins": 187,
+  "never_saw": 0.08333333333333333,
+  "first_visible_median_seen": 25.0,
+  "steps_mean_win": 160.47058823529412,
+  "collisions_mean": 1.5633333333333332
+ },
+ {
+  "name": "T3-半圈-西行-2π-回心",
+  "plan": "spin 3.1416; goto -3.5 0; spin 6.283; goto 0 0; steer 0.40",
+  "games": 300,
+  "win_rate": 0.57,
+  "wins": 171,
+  "never_saw": 0.22666666666666666,
+  "first_visible_median_seen": 23.0,
+  "steps_mean_win": 159.61988304093566,
+  "collisions_mean": 9.313333333333333
+ },
+ {
+  "name": "T4-顺时针-西行-顺时针-回心",
+  "plan": "spin -6.283; goto -3.5 0; spin -6.283; goto 0 0; steer 0.40",
+  "games": 300,
+  "win_rate": 0.59,
+  "wins": 177,
+  "never_saw": 0.24,
+  "first_visible_median_seen": 14.0,
+  "steps_mean_win": 158.6045197740113,
+  "collisions_mean": 8.843333333333334
+ },
+ {
+  "name": "T5-顺时针-西行-不回心",
+  "plan": "spin -6.283; goto -3.5 0; spin -6.283; steer 0.40",
+  "games": 300,
+  "win_rate": 0.59,
+  "wins": 177,
+  "never_saw": 0.3,
+  "first_visible_median_seen": 12.5,
+  "steps_mean_win": 158.6045197740113,
+  "collisions_mean": 8.113333333333333
+ }
+]

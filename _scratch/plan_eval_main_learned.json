@@ -1,0 +1,121 @@
+[
+ {
+  "name": "A场心",
+  "plan": "spin 6.283; steer auto",
+  "mouse": "artifacts\\coevolution_catmodel_v2\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.33666666666666667,
+  "wins": 101,
+  "never_saw": 0.65,
+  "saw_but_lost": 0.013333333333333334,
+  "first_visible_median_seen": 15.0,
+  "first_visible_p90_seen": 72.0,
+  "steps_mean_win": 148.03960396039605,
+  "collisions_mean": 0.15,
+  "nav_replans_mean": 0.0,
+  "mouse_quadrant_when_lost": {
+   "右下": 130,
+   "左下": 66,
+   "右上": 3
+  },
+  "mouse_dist_center_median_never_saw": 10.86031497936382
+ },
+ {
+  "name": "B无条件",
+  "plan": "spin 6.283; nav 0 -5; spin 6.283; steer auto",
+  "mouse": "artifacts\\coevolution_catmodel_v2\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.6966666666666667,
+  "wins": 209,
+  "never_saw": 0.26666666666666666,
+  "saw_but_lost": 0.03666666666666667,
+  "first_visible_median_seen": 52.0,
+  "first_visible_p90_seen": 66.0,
+  "steps_mean_win": 180.4641148325359,
+  "collisions_mean": 1.5233333333333334,
+  "nav_replans_mean": 0.7266666666666667,
+  "mouse_quadrant_when_lost": {
+   "左上": 11,
+   "左下": 66,
+   "右下": 8,
+   "右上": 6
+  },
+  "mouse_dist_center_median_never_saw": 7.300252426966375
+ },
+ {
+  "name": "B条件",
+  "plan": "spin 6.283; navif 0 -5; spin 6.283; steer auto",
+  "mouse": "artifacts\\coevolution_catmodel_v2\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.6966666666666667,
+  "wins": 209,
+  "never_saw": 0.26666666666666666,
+  "saw_but_lost": 0.03666666666666667,
+  "first_visible_median_seen": 52.0,
+  "first_visible_p90_seen": 66.0,
+  "steps_mean_win": 180.4641148325359,
+  "collisions_mean": 1.55,
+  "nav_replans_mean": 0.7166666666666667,
+  "mouse_quadrant_when_lost": {
+   "左上": 11,
+   "左下": 66,
+   "右下": 8,
+   "右上": 6
+  },
+  "mouse_dist_center_median_never_saw": 7.300252426966375
+ },
+ {
+  "name": "B条件回目击",
+  "plan": "spin 6.283; navif 0 -5; navlast; spin 6.283; steer auto",
+  "mouse": "artifacts\\coevolution_catmodel_v2\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.7066666666666667,
+  "wins": 212,
+  "never_saw": 0.26666666666666666,
+  "saw_but_lost": 0.02666666666666667,
+  "first_visible_median_seen": 52.0,
+  "first_visible_p90_seen": 66.0,
+  "steps_mean_win": 180.54716981132074,
+  "collisions_mean": 1.5233333333333334,
+  "nav_replans_mean": 0.7266666666666667,
+  "mouse_quadrant_when_lost": {
+   "左上": 11,
+   "左下": 63,
+   "右下": 8,
+   "右上": 6
+  },
+  "mouse_dist_center_median_never_saw": 7.300252426966375
+ },
+ {
+  "name": "C两半场",
+  "plan": "spin 6.283; navif 0 -5; spin 6.283; navif 0 5; spin 6.283; steer auto",
+  "mouse": "artifacts\\coevolution_catmodel_v2\\mouse_best_genome.npz",
+  "cat_speed": null,
+  "mouse_speed": null,
+  "games": 300,
+  "win_rate": 0.7,
+  "wins": 210,
+  "never_saw": 0.26666666666666666,
+  "saw_but_lost": 0.03333333333333333,
+  "first_visible_median_seen": 52.0,
+  "first_visible_p90_seen": 66.0,
+  "steps_mean_win": 180.73333333333332,
+  "collisions_mean": 1.4666666666666666,
+  "nav_replans_mean": 0.9933333333333333,
+  "mouse_quadrant_when_lost": {
+   "左上": 13,
+   "左下": 66,
+   "右下": 8,
+   "右上": 3
+  },
+  "mouse_dist_center_median_never_saw": 7.301581378688291
+ }
+]

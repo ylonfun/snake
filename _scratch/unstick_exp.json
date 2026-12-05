@@ -1,0 +1,82 @@
+[
+  {
+    "label": "脚本鼠 stuck=0 burst=0",
+    "win_rate": 0.75,
+    "wins": 225,
+    "games": 300,
+    "mean_win_steps": 158.88,
+    "mean_collisions": 0.8266666666666667,
+    "mean_visible": 0.3036467224973388,
+    "bursts_per_game": 0.0
+  },
+  {
+    "label": "脚本鼠 stuck=8 burst=12",
+    "win_rate": 0.7433333333333333,
+    "wins": 223,
+    "games": 300,
+    "mean_win_steps": 160.51121076233184,
+    "mean_collisions": 1.1366666666666667,
+    "mean_visible": 0.29678731689676957,
+    "bursts_per_game": 0.0
+  },
+  {
+    "label": "脚本鼠 stuck=6 burst=10",
+    "win_rate": 0.7466666666666667,
+    "wins": 224,
+    "games": 300,
+    "mean_win_steps": 160.25892857142858,
+    "mean_collisions": 0.97,
+    "mean_visible": 0.2995102907951835,
+    "bursts_per_game": 0.0
+  },
+  {
+    "label": "脚本鼠 stuck=10 burst=16",
+    "win_rate": 0.7433333333333333,
+    "wins": 223,
+    "games": 300,
+    "mean_win_steps": 162.8968609865471,
+    "mean_collisions": 1.19,
+    "mean_visible": 0.2877835465153473,
+    "bursts_per_game": 0.0
+  },
+  {
+    "label": "学习鼠:coevolve_cma40 stuck=0 burst=0",
+    "win_rate": 0.39,
+    "wins": 117,
+    "games": 300,
+    "mean_win_steps": 151.82051282051282,
+    "mean_collisions": 1.2533333333333334,
+    "mean_visible": 0.1647821500512691,
+    "bursts_per_game": 0.0
+  },
+  {
+    "label": "学习鼠:coevolve_cma40 stuck=8 burst=12",
+    "win_rate": 0.38666666666666666,
+    "wins": 116,
+    "games": 300,
+    "mean_win_steps": 154.27586206896552,
+    "mean_collisions": 1.26,
+    "mean_visible": 0.15884728492650443,
+    "bursts_per_game": 0.0
+  },
+  {
+    "label": "学习鼠:coevolve_cma40 stuck=6 burst=10",
+    "win_rate": 0.38333333333333336,
+    "wins": 115,
+    "games": 300,
+    "mean_win_steps": 152.83478260869566,
+    "mean_collisions": 1.2666666666666666,
+    "mean_visible": 0.1597197532245282,
+    "bursts_per_game": 0.0
+  },
+  {
+    "label": "学习鼠:coevolve_cma40 stuck=10 burst=16",
+    "win_rate": 0.38666666666666666,
+    "wins": 116,
+    "games": 300,
+    "mean_win_steps": 153.5948275862069,
+    "mean_collisions": 1.2533333333333334,
+    "mean_visible": 0.15992863620113776,
+    "bursts_per_game": 0.0
+  }
+]

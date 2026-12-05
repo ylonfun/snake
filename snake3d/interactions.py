@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Callable, Literal
 from .controls import InteractionCommand
 
 if TYPE_CHECKING:
-    from .env import Snake3DEnv
+    from .env import CatMouseEnv
 
 
 @dataclass
@@ -19,7 +19,7 @@ class InteractionResult:
 
 
 InteractionHandler = Callable[
-    [InteractionCommand, "Snake3DEnv"],
+    [InteractionCommand, "CatMouseEnv"],
     InteractionResult,
 ]
 
@@ -40,7 +40,7 @@ class InteractionRouter:
     def dispatch(
         self,
         command: InteractionCommand,
-        env: Snake3DEnv,
+        env: CatMouseEnv,
     ) -> InteractionResult:
         handler = self._handlers.get(command.kind)
         if handler is None:

@@ -1,0 +1,149 @@
+[
+ {
+  "label": "解析追击",
+  "games": 300,
+  "win_rate": 0.5333333333333333,
+  "loss_total": 140,
+  "loss_classes": {
+   "A_never_saw": {
+    "count": 98,
+    "share_of_losses": 0.7,
+    "share_of_games": 0.32666666666666666
+   },
+   "B_lost_track": {
+    "count": 7,
+    "share_of_losses": 0.05,
+    "share_of_games": 0.023333333333333334
+   },
+   "C_could_not_reach": {
+    "count": 23,
+    "share_of_losses": 0.16428571428571428,
+    "share_of_games": 0.07666666666666666
+   },
+   "D_in_nest": {
+    "count": 6,
+    "share_of_losses": 0.04285714285714286,
+    "share_of_games": 0.02
+   },
+   "E_other": {
+    "count": 6,
+    "share_of_losses": 0.04285714285714286,
+    "share_of_games": 0.02
+   }
+  },
+  "never_saw_share": 0.32666666666666666,
+  "visible_ratio_mean": 0.410677921898986,
+  "visible_ratio_wins": 0.7291790896717099,
+  "visible_ratio_losses": 0.0466765873015873,
+  "first_visible_median_wins": 7.5,
+  "first_visible_median_losses": 108.0,
+  "nest_frac_mean": 0.012291666666666666,
+  "collisions_mean": 4.266666666666667,
+  "min_dist_median_losses": 6.666006687500161,
+  "final_dist_median_losses": 8.422554366835929,
+  "by_speed": {
+   "1.8/0.7": {
+    "games": 300,
+    "win_rate": 0.5333333333333333
+   }
+  }
+ },
+ {
+  "label": "内置本能",
+  "games": 300,
+  "win_rate": 0.5366666666666666,
+  "loss_total": 139,
+  "loss_classes": {
+   "A_never_saw": {
+    "count": 102,
+    "share_of_losses": 0.7338129496402878,
+    "share_of_games": 0.34
+   },
+   "B_lost_track": {
+    "count": 7,
+    "share_of_losses": 0.050359712230215826,
+    "share_of_games": 0.023333333333333334
+   },
+   "C_could_not_reach": {
+    "count": 22,
+    "share_of_losses": 0.15827338129496402,
+    "share_of_games": 0.07333333333333333
+   },
+   "D_in_nest": {
+    "count": 4,
+    "share_of_losses": 0.02877697841726619,
+    "share_of_games": 0.013333333333333334
+   },
+   "E_other": {
+    "count": 4,
+    "share_of_losses": 0.02877697841726619,
+    "share_of_games": 0.013333333333333334
+   }
+  },
+  "never_saw_share": 0.34,
+  "visible_ratio_mean": 0.4210639359578239,
+  "visible_ratio_wins": 0.7416305224886988,
+  "visible_ratio_losses": 0.049760191846522785,
+  "first_visible_median_wins": 9.0,
+  "first_visible_median_losses": 99.0,
+  "nest_frac_mean": 0.011938004734057366,
+  "collisions_mean": 5.8966666666666665,
+  "min_dist_median_losses": 6.947784223105716,
+  "final_dist_median_losses": 9.337340920540527,
+  "by_speed": {
+   "1.8/0.7": {
+    "games": 300,
+    "win_rate": 0.5366666666666666
+   }
+  }
+ },
+ {
+  "label": "evolution_catmodel_v2/naive_best_genome.npz",
+  "games": 300,
+  "win_rate": 0.55,
+  "loss_total": 135,
+  "loss_classes": {
+   "A_never_saw": {
+    "count": 94,
+    "share_of_losses": 0.6962962962962963,
+    "share_of_games": 0.31333333333333335
+   },
+   "B_lost_track": {
+    "count": 10,
+    "share_of_losses": 0.07407407407407407,
+    "share_of_games": 0.03333333333333333
+   },
+   "C_could_not_reach": {
+    "count": 24,
+    "share_of_losses": 0.17777777777777778,
+    "share_of_games": 0.08
+   },
+   "D_in_nest": {
+    "count": 2,
+    "share_of_losses": 0.014814814814814815,
+    "share_of_games": 0.006666666666666667
+   },
+   "E_other": {
+    "count": 5,
+    "share_of_losses": 0.037037037037037035,
+    "share_of_games": 0.016666666666666666
+   }
+  },
+  "never_saw_share": 0.31333333333333335,
+  "visible_ratio_mean": 0.4217163179604676,
+  "visible_ratio_wins": 0.7219757969651599,
+  "visible_ratio_losses": 0.05473251028806584,
+  "first_visible_median_wins": 13.0,
+  "first_visible_median_losses": 111.0,
+  "nest_frac_mean": 0.014575163398692812,
+  "collisions_mean": 1.5266666666666666,
+  "min_dist_median_losses": 6.860544151284231,
+  "final_dist_median_losses": 9.103236153034238,
+  "by_speed": {
+   "1.8/0.7": {
+    "games": 300,
+    "win_rate": 0.55
+   }
+  }
+ }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "name": "Q1-圈内-右下(2.5,-3.5)转-圈",
+  "plan": "spin 6.283; goto 2.5 -3.5; spin 6.283; steer 0.40",
+  "games": 300,
+  "win_rate": 0.63,
+  "wins": 189,
+  "never_saw": 0.31,
+  "first_visible_median_seen": 15.0,
+  "steps_mean_win": 158.4814814814815,
+  "collisions_mean": 8.79
+ },
+ {
+  "name": "Q2-圈内-右下(3,-3)转-圈",
+  "plan": "spin 6.283; goto 3.0 -3.0; spin 6.283; steer 0.40",
+  "games": 300,
+  "win_rate": 0.6266666666666667,
+  "wins": 188,
+  "never_saw": 0.2866666666666667,
+  "first_visible_median_seen": 15.0,
+  "steps_mean_win": 158.39361702127658,
+  "collisions_mean": 13.486666666666666
+ },
+ {
+  "name": "Q3-圈内-右下转-回心-圈",
+  "plan": "spin 6.283; goto 2.5 -3.5; spin 6.283; goto 0 0; steer 0.40",
+  "games": 300,
+  "win_rate": 0.63,
+  "wins": 189,
+  "never_saw": 0.26666666666666666,
+  "first_visible_median_seen": 17.0,
+  "steps_mean_win": 158.4814814814815,
+  "collisions_mean": 8.8
+ },
+ {
+  "name": "Q4-圈内-右下转-反向圈",
+  "plan": "spin 6.283; goto 2.5 -3.5; spin 6.283; steer -0.40",
+  "games": 300,
+  "win_rate": 0.63,
+  "wins": 189,
+  "never_saw": 0.2966666666666667,
+  "first_visible_median_seen": 15.0,
+  "steps_mean_win": 158.4814814814815,
+  "collisions_mean": 8.79
+ },
+ {
+  "name": "Q5-圈内-(4.5,-4.5)转-圈",
+  "plan": "spin 6.283; goto 4.5 -4.5; spin 6.283; steer 0.40",
+  "games": 300,
+  "win_rate": 0.6,
+  "wins": 180,
+  "never_saw": 0.30333333333333334,
+  "first_visible_median_seen": 15.0,
+  "steps_mean_win": 154.99444444444444,
+  "collisions_mean": 15.016666666666667
+ },
+ {
+  "name": "Q6-圈内-右下转-回心转-圈",
+  "plan": "spin 6.283; goto 2.5 -3.5; spin 6.283; goto 0 0; spin 6.283; steer 0.40",
+  "games": 300,
+  "win_rate": 0.63,
+  "wins": 189,
+  "never_saw": 0.26666666666666666,
+  "first_visible_median_seen": 17.0,
+  "steps_mean_win": 158.4814814814815,
+  "collisions_mean": 8.8
+ }
+]

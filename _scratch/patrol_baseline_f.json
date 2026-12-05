@@ -1,0 +1,65 @@
+{
+ "spin_arc50": {
+  "win_rate": 0.59,
+  "se": 0.028396009109262755,
+  "wins": 177,
+  "mean_first_capture": 159.42372881355934,
+  "mean_collisions": 16.33,
+  "mean_visible_ratio": 0.459165942430003,
+  "never_saw": 0.31333333333333335
+ },
+ "spin_arc20": {
+  "win_rate": 0.5433333333333333,
+  "se": 0.02875889556422628,
+  "wins": 163,
+  "mean_first_capture": 154.87116564417178,
+  "mean_collisions": 12.54,
+  "mean_visible_ratio": 0.4269250234459119,
+  "never_saw": 0.38
+ },
+ "spin_arc15": {
+  "win_rate": 0.5,
+  "se": 0.02886751345948129,
+  "wins": 150,
+  "mean_first_capture": 150.82666666666665,
+  "mean_collisions": 20.026666666666667,
+  "mean_visible_ratio": 0.40314580234180114,
+  "never_saw": 0.48
+ },
+ "spin_arc35r": {
+  "win_rate": 0.51,
+  "se": 0.028861739379323625,
+  "wins": 153,
+  "mean_first_capture": 151.64705882352942,
+  "mean_collisions": 22.416666666666668,
+  "mean_visible_ratio": 0.42492285881621644,
+  "never_saw": 0.4033333333333333
+ },
+ "spinH_arc35": {
+  "win_rate": 0.5033333333333333,
+  "se": 0.02886687195205425,
+  "wins": 151,
+  "mean_first_capture": 149.94039735099338,
+  "mean_collisions": 20.706666666666667,
+  "mean_visible_ratio": 0.4058203959143437,
+  "never_saw": 0.44666666666666666
+ },
+ "spin2_arc35": {
+  "win_rate": 0.6233333333333333,
+  "se": 0.027975518397871192,
+  "wins": 187,
+  "mean_first_capture": 166.12299465240642,
+  "mean_collisions": 1.0633333333333332,
+  "mean_visible_ratio": 0.4647762409979833,
+  "never_saw": 0.25666666666666665
+ },
+ "spin_arc35+ls": {
+  "win_rate": 0.6866666666666666,
+  "se": 0.026780313388479703,
+  "wins": 206,
+  "mean_first_capture": 166.3009708737864,
+  "mean_collisions": 9.15,
+  "mean_visible_ratio": 0.47962998238445587,
+  "never_saw": 0.3
+ }
+}

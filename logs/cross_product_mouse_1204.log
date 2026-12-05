@@ -1,0 +1,2 @@
+artifacts/evolution_catmodel_v2/best_genome.npz: 胜率 0.337 (101/300) 赢局步数 147.7 碰撞 1.6 可见 0.17
+artifacts/coevolution_catmodel_v2/cat_best_genome.npz: 胜率 0.337 (101/300) 赢局步数 150.2 碰撞 2.3 可见 0.17

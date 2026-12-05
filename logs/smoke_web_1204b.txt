@@ -1,0 +1,40 @@
+[PASS] 服务启动 
+[PASS] 快照可 JSON 序列化 (6145 字符)
+[PASS] 快照含 cat 且不含 snake 键 
+[PASS] 默认是紧凑猫：1 节、body_model=cat (节数 1，body_model=cat)
+[PASS] 快照含猫头位置，且在身体中心前方半个身长（0.35 m） (距身体中心 0.350 m)
+[PASS] 巢穴围墙 16 段 (实际 16)
+[PASS] 地形障碍 8 个 
+[PASS] 外围墙 4 面 
+[PASS] 巢穴围墙带朝向（旋转盒子） 
+[PASS] head_yaw 是有限数 
+[PASS] 回合规则字段齐全 {"episode_step_limit": 240, "prep_steps": 96, "fov_deg": 120.0, "view_range": 8.0, "cat_speed": 1.8, "mouse_speed": 0.7}
+[PASS] 鼠的视角参数已下发 {"mouse_fov_deg": 270.0, "mouse_view_range": 6.0}
+[PASS] 快照含鼠的朝向与「看得见猫」 (heading=0.855 sees_cat=False)
+[PASS] 启动即用学习型鼠（命令行指定且鼠基因可用） {"available": true, "name": "学习型鼠（coevolve_smoke）", "error": null, "mode": "learned"}
+[PASS] 切到脚本鼠并重开一局 
+[PASS] 非法的鼠策略名被拒绝 
+[PASS] 切回学习型鼠 
+[PASS] 学习型鼠模式下鼠在动 (一步位移 0.0700 m)
+[PASS] 再切回脚本鼠 
+[PASS] 巢穴信息含形状与围墙 
+[PASS] 策略信息已回填 
+[PASS] AI 模式一局能跑完 (结果 cat，种子 5000+3)
+[PASS] 结束时 phase/outcome 一致 
+[PASS] AI 模式下出现过「看得见老鼠」并且抓到 
+[PASS] 停留期内画面不推进 
+[PASS] 停留期后自动开下一局 
+[PASS] 新一局从准备阶段开始 
+[PASS] 切到手动模式 
+[PASS] 手动模式步数推进 
+[PASS] 越界动作被拒绝 
+[PASS] 复位到新局 
+[PASS] 健康检查 
+[PASS] 首页含新的 HUD 元素 
+[PASS] 首页含鼠视角与换鼠按钮 
+[PASS] app.js / dashboard.js 引用的元素首页都有 (缺 [])
+[PASS] scene.js 已接猫、鼠两个扇形视野与巢穴墙 
+[PASS] 快捷键 P / R / M / Tab 已接线 
+[PASS] 训练曲线按 0–100% 绝对刻度画 
+
+ALL PASS

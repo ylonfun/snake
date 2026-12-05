@@ -1,0 +1,4 @@
+generation=0 best_fitness=3.660075 mean_fitness=3.653408 eval_success_rate=0.500 eval_mean_captures=0.500 first_capture_steps=193.2 collisions=1.8 sigma=0.101 selected=0
+generation=1 best_fitness=-2.040724 mean_fitness=-2.040724 eval_success_rate=0.250 eval_mean_captures=0.250 first_capture_steps=227.5 collisions=12.5 sigma=0.099 selected=0
+重评：4 个归档候选 → 第一阶段各 4 局 → 前 8 名各 100 局；入选第 0 代（重评抓到率 0.450，平均 159.6 步）；旧规则选的是第 0 代
+完成：best_genome.npz 取第 0 代（入选依据见 evolution_metrics.json 的 selection；训练内评估抓到率 0.50 是旧规则的数字）

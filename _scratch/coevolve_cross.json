@@ -1,0 +1,56 @@
+[
+  {
+    "cat": "进化猫·巡游(evolution_catmodel_v2)",
+    "mouse": "学习鼠(coevolve_cma40)",
+    "win_rate": 0.39,
+    "wins": 117,
+    "games": 300,
+    "mean_win_steps": 151.82051282051282,
+    "mean_collisions": 1.2533333333333334
+  },
+  {
+    "cat": "进化猫·巡游(evolution_catmodel_v2)",
+    "mouse": "学习鼠(coevolve_es40_gene)",
+    "win_rate": 0.8833333333333333,
+    "wins": 265,
+    "games": 300,
+    "mean_win_steps": 183.1433962264151,
+    "mean_collisions": 0.6666666666666666
+  },
+  {
+    "cat": "共进化猫·巡游(coevolve_cma40)",
+    "mouse": "学习鼠(coevolve_cma40)",
+    "win_rate": 0.38333333333333336,
+    "wins": 115,
+    "games": 300,
+    "mean_win_steps": 152.6695652173913,
+    "mean_collisions": 1.6066666666666667
+  },
+  {
+    "cat": "共进化猫·巡游(coevolve_cma40)",
+    "mouse": "学习鼠(coevolve_es40_gene)",
+    "win_rate": 0.83,
+    "wins": 249,
+    "games": 300,
+    "mean_win_steps": 185.7991967871486,
+    "mean_collisions": 4.96
+  },
+  {
+    "cat": "共进化猫(coevolve_es40_gene)",
+    "mouse": "学习鼠(coevolve_cma40)",
+    "win_rate": 0.38666666666666666,
+    "wins": 116,
+    "games": 300,
+    "mean_win_steps": 171.86206896551724,
+    "mean_collisions": 1.2833333333333334
+  },
+  {
+    "cat": "共进化猫(coevolve_es40_gene)",
+    "mouse": "学习鼠(coevolve_es40_gene)",
+    "win_rate": 0.46,
+    "wins": 138,
+    "games": 300,
+    "mean_win_steps": 157.59420289855072,
+    "mean_collisions": 1.33
+  }
+]

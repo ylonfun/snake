@@ -1,0 +1,32 @@
+generation=0 best_fitness=9.004539 mean_fitness=0.189968 eval_success_rate=0.600 eval_mean_captures=0.600 first_capture_steps=191.7 collisions=2.3 selected=0
+generation=1 best_fitness=9.010739 mean_fitness=6.214806 eval_success_rate=0.600 eval_mean_captures=0.600 first_capture_steps=185.5 collisions=5.6 selected=1
+generation=2 best_fitness=19.255362 mean_fitness=12.267813 eval_success_rate=0.100 eval_mean_captures=0.100 first_capture_steps=232.0 collisions=8.4 selected=1
+generation=3 best_fitness=13.789295 mean_fitness=5.509312 eval_success_rate=0.600 eval_mean_captures=0.600 first_capture_steps=199.6 collisions=9.8 selected=1
+generation=4 best_fitness=8.890737 mean_fitness=1.976984 eval_success_rate=0.400 eval_mean_captures=0.400 first_capture_steps=214.9 collisions=4.2 selected=1
+generation=5 best_fitness=13.994901 mean_fitness=1.435707 eval_success_rate=0.400 eval_mean_captures=0.400 first_capture_steps=221.5 collisions=10.8 selected=1
+generation=6 best_fitness=19.147596 mean_fitness=3.950043 eval_success_rate=0.200 eval_mean_captures=0.200 first_capture_steps=227.0 collisions=2.0 selected=1
+generation=7 best_fitness=9.041680 mean_fitness=2.406795 eval_success_rate=0.800 eval_mean_captures=0.800 first_capture_steps=181.2 collisions=13.7 selected=7
+generation=8 best_fitness=19.301514 mean_fitness=8.425373 eval_success_rate=0.800 eval_mean_captures=0.800 first_capture_steps=170.2 collisions=0.6 selected=8
+generation=9 best_fitness=13.459537 mean_fitness=6.317451 eval_success_rate=0.400 eval_mean_captures=0.400 first_capture_steps=214.4 collisions=30.2 selected=8
+generation=10 best_fitness=14.295174 mean_fitness=9.873955 eval_success_rate=0.400 eval_mean_captures=0.400 first_capture_steps=219.0 collisions=31.5 selected=8
+generation=11 best_fitness=19.315899 mean_fitness=12.334617 eval_success_rate=0.700 eval_mean_captures=0.700 first_capture_steps=184.4 collisions=4.4 selected=8
+generation=12 best_fitness=9.091873 mean_fitness=6.341019 eval_success_rate=0.400 eval_mean_captures=0.400 first_capture_steps=202.6 collisions=0.4 selected=8
+generation=13 best_fitness=14.180651 mean_fitness=10.003076 eval_success_rate=0.600 eval_mean_captures=0.600 first_capture_steps=198.9 collisions=5.2 selected=8
+generation=14 best_fitness=14.139127 mean_fitness=5.186816 eval_success_rate=0.600 eval_mean_captures=0.600 first_capture_steps=213.5 collisions=5.3 selected=8
+generation=15 best_fitness=19.132693 mean_fitness=5.413869 eval_success_rate=0.300 eval_mean_captures=0.300 first_capture_steps=220.1 collisions=0.7 selected=8
+generation=16 best_fitness=9.045553 mean_fitness=1.054399 eval_success_rate=0.300 eval_mean_captures=0.300 first_capture_steps=216.6 collisions=0.1 selected=8
+generation=17 best_fitness=14.223341 mean_fitness=10.278924 eval_success_rate=0.600 eval_mean_captures=0.600 first_capture_steps=193.1 collisions=0.1 selected=8
+generation=18 best_fitness=9.032110 mean_fitness=4.825514 eval_success_rate=0.700 eval_mean_captures=0.700 first_capture_steps=177.6 collisions=0.4 selected=8
+generation=19 best_fitness=14.206380 mean_fitness=4.314276 eval_success_rate=0.500 eval_mean_captures=0.500 first_capture_steps=201.7 collisions=1.2 selected=8
+generation=20 best_fitness=9.062273 mean_fitness=4.873184 eval_success_rate=0.300 eval_mean_captures=0.300 first_capture_steps=223.5 collisions=2.9 selected=8
+generation=21 best_fitness=9.086887 mean_fitness=6.390322 eval_success_rate=0.600 eval_mean_captures=0.600 first_capture_steps=196.5 collisions=0.1 selected=8
+generation=22 best_fitness=19.204959 mean_fitness=8.380828 eval_success_rate=0.500 eval_mean_captures=0.500 first_capture_steps=200.5 collisions=0.4 selected=8
+generation=23 best_fitness=14.202080 mean_fitness=9.111084 eval_success_rate=0.700 eval_mean_captures=0.700 first_capture_steps=203.6 collisions=3.0 selected=8
+generation=24 best_fitness=19.379355 mean_fitness=10.481690 eval_success_rate=0.500 eval_mean_captures=0.500 first_capture_steps=197.9 collisions=4.0 selected=8
+generation=25 best_fitness=9.049028 mean_fitness=4.391728 eval_success_rate=0.700 eval_mean_captures=0.700 first_capture_steps=190.6 collisions=2.9 selected=8
+generation=26 best_fitness=9.028309 mean_fitness=5.533651 eval_success_rate=0.600 eval_mean_captures=0.600 first_capture_steps=191.9 collisions=0.7 selected=8
+generation=27 best_fitness=14.210218 mean_fitness=11.099408 eval_success_rate=0.800 eval_mean_captures=0.800 first_capture_steps=169.8 collisions=0.2 selected=27
+generation=28 best_fitness=8.968593 mean_fitness=3.018021 eval_success_rate=0.600 eval_mean_captures=0.600 first_capture_steps=208.9 collisions=8.5 selected=27
+generation=29 best_fitness=14.145155 mean_fitness=8.407367 eval_success_rate=0.800 eval_mean_captures=0.800 first_capture_steps=179.8 collisions=2.1 selected=27
+重评：59 个归档候选 → 第一阶段各 20 局 → 前 8 名各 100 局；入选第 7 代（重评抓到率 0.550，平均 183.03636363636363 步）；旧规则选的是第 27 代
+完成：best_genome.npz 取第 7 代（入选依据见 evolution_metrics.json 的 selection；训练内评估抓到率 0.80 是旧规则的数字）

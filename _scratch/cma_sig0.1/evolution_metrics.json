@@ -1,0 +1,266 @@
+{
+  "stage": "full",
+  "prey_type": "mouse",
+  "seed": 0,
+  "rules": {
+    "map": "catmouse_v1",
+    "episode_steps": 240,
+    "prep_steps": 96,
+    "fov_deg": 120.0,
+    "view_range": 8.0,
+    "mouse_fov_deg": 270.0,
+    "mouse_view_range": 6.0,
+    "mouse_threat_memory": 2.0,
+    "mouse_alert_distance": 3.0,
+    "mouse_flee_speed": 0.7,
+    "cat_speed": 1.8,
+    "cat_speed_range": [
+      1.4,
+      1.8
+    ],
+    "mouse_speed_range": [
+      0.5,
+      0.7
+    ],
+    "prey_radius": 0.08,
+    "capture_distance": 0.22,
+    "nest_shape": "circle",
+    "nest_max_stay": 5.0,
+    "nest_min_outside": 5.0,
+    "observation_dim": 19
+  },
+  "policy": {
+    "memory": false,
+    "feature_version": "bearing_v1",
+    "feature_dim": 22
+  },
+  "search_reward": {
+    "mode": "none",
+    "weight": 0.0
+  },
+  "body_revision": "cat_r2",
+  "optimizer": {
+    "name": "cma",
+    "lambda": 24,
+    "mu": 12,
+    "sigma0": 0.1,
+    "sigma_final": 0.11186013685237077
+  },
+  "episodes_per_genome": 8,
+  "selected_generation": 9,
+  "selection": {
+    "method": "reeval",
+    "candidates": 20,
+    "stage1_episodes": 10,
+    "stage2_episodes": 20,
+    "selected_generation": 9,
+    "selected_stage2_rate": 0.55,
+    "selected_stage2_steps": 193.72727272727272,
+    "naive_generation": 1,
+    "naive_training_eval_rate": 0.7,
+    "table": [
+      {
+        "generation": 1,
+        "stage1_rate": 0.5,
+        "stage2_rate": null
+      },
+      {
+        "generation": 0,
+        "stage1_rate": 0.6,
+        "stage2_rate": 0.4
+      },
+      {
+        "generation": 0,
+        "stage1_rate": 0.6,
+        "stage2_rate": 0.35
+      },
+      {
+        "generation": 1,
+        "stage1_rate": 0.5,
+        "stage2_rate": null
+      },
+      {
+        "generation": 2,
+        "stage1_rate": 0.5,
+        "stage2_rate": null
+      },
+      {
+        "generation": 2,
+        "stage1_rate": 0.6,
+        "stage2_rate": null
+      },
+      {
+        "generation": 3,
+        "stage1_rate": 0.6,
+        "stage2_rate": 0.45
+      },
+      {
+        "generation": 3,
+        "stage1_rate": 0.6,
+        "stage2_rate": 0.35
+      },
+      {
+        "generation": 4,
+        "stage1_rate": 0.6,
+        "stage2_rate": 0.45
+      },
+      {
+        "generation": 4,
+        "stage1_rate": 0.4,
+        "stage2_rate": null
+      },
+      {
+        "generation": 5,
+        "stage1_rate": 0.5,
+        "stage2_rate": null
+      },
+      {
+        "generation": 5,
+        "stage1_rate": 0.6,
+        "stage2_rate": null
+      },
+      {
+        "generation": 6,
+        "stage1_rate": 0.5,
+        "stage2_rate": null
+      },
+      {
+        "generation": 6,
+        "stage1_rate": 0.5,
+        "stage2_rate": null
+      },
+      {
+        "generation": 7,
+        "stage1_rate": 0.5,
+        "stage2_rate": null
+      },
+      {
+        "generation": 7,
+        "stage1_rate": 0.6,
+        "stage2_rate": 0.35
+      },
+      {
+        "generation": 8,
+        "stage1_rate": 0.5,
+        "stage2_rate": null
+      },
+      {
+        "generation": 8,
+        "stage1_rate": 0.6,
+        "stage2_rate": 0.45
+      },
+      {
+        "generation": 9,
+        "stage1_rate": 0.6,
+        "stage2_rate": null
+      },
+      {
+        "generation": 9,
+        "stage1_rate": 0.6,
+        "stage2_rate": 0.55
+      }
+    ]
+  },
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": 8.981742972665398,
+      "mean_fitness": 6.635342820153807,
+      "eval_success_rate": 0.6,
+      "eval_mean_captures": 0.6,
+      "eval_mean_first_capture_steps": 191.9,
+      "eval_mean_collisions": 2.3,
+      "sigma": 0.09904283090893252
+    },
+    {
+      "generation": 1,
+      "best_fitness": 11.51208380064315,
+      "mean_fitness": 9.17582524760077,
+      "eval_success_rate": 0.7,
+      "eval_mean_captures": 0.7,
+      "eval_mean_first_capture_steps": 183.4,
+      "eval_mean_collisions": 0.4,
+      "sigma": 0.09972168017172722
+    },
+    {
+      "generation": 2,
+      "best_fitness": 13.947045745956041,
+      "mean_fitness": 10.314414731209162,
+      "eval_success_rate": 0.1,
+      "eval_mean_captures": 0.1,
+      "eval_mean_first_capture_steps": 231.8,
+      "eval_mean_collisions": 14.3,
+      "sigma": 0.10065797541280322
+    },
+    {
+      "generation": 3,
+      "best_fitness": 13.77466704243514,
+      "mean_fitness": 8.566792133431745,
+      "eval_success_rate": 0.6,
+      "eval_mean_captures": 0.6,
+      "eval_mean_first_capture_steps": 196.5,
+      "eval_mean_collisions": 1.7,
+      "sigma": 0.10020270258419013
+    },
+    {
+      "generation": 4,
+      "best_fitness": 8.596920749904461,
+      "mean_fitness": 4.068908228350215,
+      "eval_success_rate": 0.4,
+      "eval_mean_captures": 0.4,
+      "eval_mean_first_capture_steps": 210.9,
+      "eval_mean_collisions": 2.3,
+      "sigma": 0.10029064729133416
+    },
+    {
+      "generation": 5,
+      "best_fitness": 7.562230282209774,
+      "mean_fitness": 5.994907789707931,
+      "eval_success_rate": 0.4,
+      "eval_mean_captures": 0.4,
+      "eval_mean_first_capture_steps": 215.5,
+      "eval_mean_collisions": 3.2,
+      "sigma": 0.10193475356162221
+    },
+    {
+      "generation": 6,
+      "best_fitness": 8.909155543092256,
+      "mean_fitness": 5.723993971435189,
+      "eval_success_rate": 0.7,
+      "eval_mean_captures": 0.7,
+      "eval_mean_first_capture_steps": 184.1,
+      "eval_mean_collisions": 1.6,
+      "sigma": 0.10433192243613654
+    },
+    {
+      "generation": 7,
+      "best_fitness": 11.408522063340685,
+      "mean_fitness": 4.959437387462736,
+      "eval_success_rate": 0.7,
+      "eval_mean_captures": 0.7,
+      "eval_mean_first_capture_steps": 187.7,
+      "eval_mean_collisions": 10.2,
+      "sigma": 0.10635626712658479
+    },
+    {
+      "generation": 8,
+      "best_fitness": 14.2039898018158,
+      "mean_fitness": 12.815466792486069,
+      "eval_success_rate": 0.6,
+      "eval_mean_captures": 0.6,
+      "eval_mean_first_capture_steps": 182.0,
+      "eval_mean_collisions": 0.6,
+      "sigma": 0.10852373784512837
+    },
+    {
+      "generation": 9,
+      "best_fitness": 14.129328169245754,
+      "mean_fitness": 10.100507458228313,
+      "eval_success_rate": 0.7,
+      "eval_mean_captures": 0.7,
+      "eval_mean_first_capture_steps": 185.4,
+      "eval_mean_collisions": 0.3,
+      "sigma": 0.11186013685237077
+    }
+  ]
+}
